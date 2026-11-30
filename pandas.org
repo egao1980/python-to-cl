@@ -40,11 +40,12 @@ The [[https://lisp-journey.gitlab.io/blog/csv-parsing-in-common-lisp/][Lisp Jour
 *** cl-stack
 No data frame. Columnar and tabular I/O only:
 
-| Library                                                        | Version | Verdict                                                                                     |
-|----------------------------------------------------------------+---------+---------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/csv-protocol][csv-protocol]]     | 0.1.0   | RFC 4180 CSV / TSV with dialects, header rows as hash tables, streaming and pull events.    |
-| [[https://github.com/egao1980/arrow-protocol][arrow-protocol]] | 0.1.2   | Pure Lisp Arrow IPC and Parquet (read and write, snappy / zstd / gzip). No compute kernels. |
-| [[https://github.com/egao1980/sql-query-csv][sql-query-csv]]   | 0.1.0   | A sql-query dialect that treats CSV files as tables.                                        |
+| Library                                                          | Version | Verdict                                                                                                                                                                              |
+|------------------------------------------------------------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [[https://github.com/egao1980/csv-protocol][csv-protocol]]       | 0.1.0   | RFC 4180 CSV / TSV with dialects, header rows as hash tables, streaming and pull events.                                                                                             |
+| [[https://github.com/egao1980/arrow-protocol][arrow-protocol]]   | 0.4.3   | Pure Lisp Arrow IPC and Parquet (read and write, snappy / zstd / gzip), cross-checked against pyarrow; Arrow C Data Interface import and export without copying. No compute kernels. |
+| [[https://github.com/egao1980/cl-stack-duckdb][cl-stack-duckdb]] | 2.0.1.5 | DuckDB with ~query-arrow~ over the C Data Interface: one copy inside DuckDB, none in Lisp; appends Arrow tables back.                                                                |
+| [[https://github.com/egao1980/sql-query-csv][sql-query-csv]]     | 0.1.0   | A sql-query dialect that treats CSV files as tables.                                                                                                                                 |
 
 Business days and holidays (~BDay~, ~CustomBusinessDay~, ~bdate_range~, ~np.busday_count~, roll conventions, exchange sessions): cl-stack-calendars. Examples are on the [[file+emacs:dateutils.org][dateutil]] page.
 

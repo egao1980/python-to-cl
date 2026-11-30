@@ -5,6 +5,29 @@
 
 What changed in the libraries these pages review, newest first. Back to the [[file+emacs:alternatives.org][index]].
 
+* 2026-11-28 – 29
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+Every version below is on GHCR.
+
+- [[file+emacs:pandas.org][pandas / pyarrow]]:
+  - arrow-protocol 0.3.0 adds the Arrow C Data Interface. Imported columns are read-only views of the producer's buffers, with no copy; export works the same way the other way round. buffer-protocol 0.2.0 adds the shared owners and 64-byte aligned foreign memory it needs ([[https://github.com/egao1980/arrow-protocol/pull/13][arrow-protocol#13]], [[https://github.com/egao1980/buffer-protocol/pull/2][buffer-protocol#2]]).
+  - arrow-protocol 0.4.0 – 0.4.2: a decimal cell is its exact value (~12.34~ is ~617/50~), the same through IPC, Parquet and C Data. IPC writes decimals little-endian as the format says; before, they were big-endian ([[https://github.com/egao1980/arrow-protocol/issues/14][#14]]).
+  - arrow-protocol 0.4.3 was cross-checked against pyarrow 26 in both directions. It now reads the FlatBuffers defaults Arrow C++ leaves out, so pyarrow's unsigned ints, float16, date64 and ~timestamp[s]~ keep their types. Unsupported types signal ~arrow-unsupported-type~ instead of misreading ([[https://github.com/egao1980/arrow-protocol/issues/12][#12]]).
+  - cl-stack-duckdb 2.0.1.3 – 2.0.1.5: ~query-arrow~ goes through the C Data Interface, so DuckDB copies each chunk once and Lisp copies nothing. DECIMAL and HUGEINT take the same path, and appended tables keep nanoseconds. Demo: [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/data][harness/data]] (PIVOT / UNPIVOT, ASOF JOIN, zero copy).
+- [[file+emacs:sqlalchemy.org][SQLAlchemy]]: sql-orm 0.4.0 reflects DuckDB schemas and folds column types to one spelling, so a snapshot diff doesn't see ~REAL~ and ~FLOAT~ as a change. ~persist~ takes generated keys from ~INSERT … RETURNING~ on DuckDB and PostgreSQL ([[https://github.com/egao1980/sql-orm/pull/15][sql-orm#15]]).
+- [[file+emacs:protobuf.org][protobuf / gRPC]]: cl-protobufs 2.0.3 (egao1980 fork) checks every field length against the end of the data. Before, a field that claimed 200 octets in a 5-octet buffer read past it. protobuf-backend-cl-protobufs 0.3.1 maps the new ~decode-error~ to ~protobuf-decode-error~ ([[https://github.com/egao1980/protobuf-backend-cl-protobufs/issues/9][protobuf-backend-cl-protobufs#9]]).
+- [[file+emacs:openpyxl.org][openpyxl]]: chipz 0.8.1 (egao1980 fork, [[https://github.com/sharplispers/chipz/issues/3][chipz#3]]) decodes a Deflate stream that ends on its last byte; compression-protocol's chipz backend requires it ([[https://github.com/egao1980/compression-protocol/issues/13][compression-protocol#13]]). Whether it also fixes the cl-excel file on the page is still to check ([[https://github.com/egao1980/compression-protocol/issues/12][#12]]).
+- [[file+emacs:tkinter.org][tkinter / PyQt]]: ui-protocol 0.2.0 is the contract for native desktop UIs: an Elm-style program whose view is a tree of canvas-protocol components, a reconciler and a run loop on the main thread. Only the headless backend exists so far ([[https://github.com/egao1980/ui-protocol/pull/7][ui-protocol#7]]; canvas-protocol 0.4.0 exports what backends need).
+- [[file+emacs:packaging.org][pip / uv]]: cl-repo client 0.27.44 – 0.27.51 fix the lock file ([[https://github.com/egao1980/cl-repository/issues/216][cl-repository#216]], [[https://github.com/egao1980/cl-repository/issues/222][#222]], [[https://github.com/egao1980/cl-repository/issues/224][#224]]):
+  - A stale lock no longer mixes lines from two packages.
+  - Whether the lock is current depends on its inputs' content, not file dates.
+  - A package with no version is locked at its tag, not ~latest~.
+  - A registry ~.asd~ with ~#.~ forms is read as data, so its version can decide a floor ([[https://github.com/egao1980/cl-repository/issues/220][#220]]). A pinned system answers for its secondary systems ([[https://github.com/egao1980/cl-repository/issues/208][#208]]).
+
+Open, next: Parquet ~list<list<…>>~ fails to decode ([[https://github.com/egao1980/arrow-protocol/issues/18][arrow-protocol#18]]); pyarrow's large and view types and dictionary fields ([[https://github.com/egao1980/arrow-protocol/issues/19][#19]]); a failed ~append-arrow-table :create~ leaves an empty table ([[https://github.com/egao1980/cl-stack-duckdb/issues/7][cl-stack-duckdb#7]]); commit-hash tags are ordered alphabetically, so the lock can pick an older cl+ssl ([[https://github.com/egao1980/cl-repository/issues/230][cl-repository#230]]).
+
 * 2026-11-26 – 27
 :PROPERTIES:
 :UNNUMBERED: t
