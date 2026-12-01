@@ -55,7 +55,7 @@ Inference only:
 | [[https://github.com/egao1980/llama-cpp][llama-cpp]]                         | 0.2.1   | CFFI to llama.cpp; natives from cl-repo (Metal on macOS; CUDA and Vulkan on linux / windows amd64). GBNF grammars; a C++ exception or a grammar dead end is a ~llama-error~. |
 | [[https://github.com/egao1980/llm-backend-llama-cpp][llm-backend-llama-cpp]] | 0.1.5   | GGUF models behind llm-protocol: ~generate~, streaming, ~embed~, grammar-constrained output and tools, chat templates.                                                       |
 
-Fixed on 2026-11-23: grammar-constrained generation no longer aborts the process ([[https://github.com/egao1980/llama-cpp/issues/17][llama-cpp#17]], llama-cpp 0.2.1). Gaps: no tensors, autograd or training; no GGUF Jinja templates ([[https://github.com/egao1980/llama-cpp/issues/16][llama-cpp#16]]); llm-backend-llama-cpp passes a ~llama-error~ through instead of an ~llm-error~ ([[https://github.com/egao1980/llm-backend-llama-cpp/issues/9][llm-backend-llama-cpp#9]]).
+Fixed on 2026-11-23: grammar-constrained generation no longer aborts the process ([[https://github.com/egao1980/llama-cpp/issues/17][llama-cpp#17]], llama-cpp 0.2.1). Gaps: no tensors, autograd or training; no GGUF Jinja templates ([[https://github.com/egao1980/llama-cpp/issues/16][llama-cpp#16]]). Since 2026-12-01, llm-backend-llama-cpp 0.1.6 signals llm-protocol conditions with the ~llama-error~ as the cause ([[https://github.com/egao1980/llm-backend-llama-cpp/issues/9][llm-backend-llama-cpp#9]]), and llama-cpp 0.2.2 loads on Linux and Windows hosts without a GPU ([[https://github.com/egao1980/llama-cpp/issues/28][llama-cpp#28]]).
 
 ** Python to CL examples
 :PROPERTIES:
