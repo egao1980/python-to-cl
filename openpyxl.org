@@ -50,7 +50,7 @@ Reading only:
 | [[https://github.com/egao1980/doc-extract-backend-libreoffice][doc-extract-backend-libreoffice]] | 0.1.0   | Converts other office formats with LibreOffice, in a sandbox, then extracts.                                                                                                                                                  |
 | [[https://github.com/egao1980/csv-protocol][csv-protocol]]                                       | 0.1.0   | CSV in Excel's dialects (~:excel~, ~:excel-eu~); see [[file:csv.org][csv]].                                                                                                                                                   |
 
-Fixed on 2026-11-23: XLSX worksheets are read and DOCX table cells kept apart ([[https://github.com/egao1980/doc-extract-protocol/issues/6][doc-extract-protocol#6]], doc-extract-protocol 0.4.0 on compression-protocol 0.5.1). Gaps: no ~.xlsx~ / ~.docx~ writing; no number formats, dates or DOCX lists ([[https://github.com/egao1980/doc-extract-protocol/issues/7][doc-extract-protocol#7]]); zip entries whose Deflate data ends in a fixed-Huffman block fail to read, e.g. files written by cl-excel ([[https://github.com/egao1980/compression-protocol/issues/12][compression-protocol#12]]).
+Fixed on 2026-11-23: XLSX worksheets are read and DOCX table cells kept apart ([[https://github.com/egao1980/doc-extract-protocol/issues/6][doc-extract-protocol#6]], doc-extract-protocol 0.4.0 on compression-protocol 0.5.1). Gaps: no ~.xlsx~ / ~.docx~ writing; no number formats, dates or DOCX lists ([[https://github.com/egao1980/doc-extract-protocol/issues/7][doc-extract-protocol#7]]).
 
 ** Python to CL examples
 :PROPERTIES:
@@ -129,14 +129,15 @@ Its own files round-trip:
 #+RESULTS:
 : (("Item" "Count") ("Lisp" 100))
 
-openpyxl reads that file; doc-extract-protocol does not yet ([[https://github.com/egao1980/compression-protocol/issues/12][compression-protocol#12]]):
+doc-extract-protocol reads that file too, since chipz 0.8.1 ([[https://github.com/egao1980/compression-protocol/issues/12][compression-protocol#12]]):
 #+begin_src lisp
 (handler-case (stack-doc-extract:extract-text *extract* #p"output.xlsx" :format :xlsx)
   (stack-doc-extract:doc-extract-error (e) (princ-to-string e)))
 #+end_src
 
 #+RESULTS:
-: doc-extract error (XLSX): damaged package part _rels/.rels: compression error (:DEFLATE): corrupt deflate data: Unexpected EOF
+: Item	Count
+: Lisp	100
 
 *** cl-docx
 Not in cl-repo. From its documentation, not run:
