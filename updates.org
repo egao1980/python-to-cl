@@ -28,8 +28,9 @@ Every version below is on GHCR.
 - [[file+emacs:packaging.org][pip / uv]]: cl-repo client 0.27.52: a package published only at commit tags (cl+ssl) resolves to the commit its ~latest~ anchor names. Before, the alphabetically last tag won, which was the older commit ([[https://github.com/egao1980/cl-repository/issues/230][cl-repository#230]]).
 - [[file+emacs:asyncio.org][asyncio]]: event-backend-libuv 0.2.5: a ~wake-call~ from another thread can no longer race ~close-event-loop~ and touch the freed wake handle; a late one signals ~event-loop-error~ ([[https://github.com/egao1980/event-backend-libuv/issues/33][event-backend-libuv#33]]).
 - [[file+emacs:pandas.org][pandas / pyarrow]]: arrow-protocol 0.4.4 reads Parquet lists nested in lists, maps and structs, from pyarrow's files and its own. Before, ~list<list<…>>~ failed with an index error ([[https://github.com/egao1980/arrow-protocol/issues/18][arrow-protocol#18]]).
+- [[file+emacs:pandas.org][pandas / pyarrow]]: cl-stack-duckdb 2.0.1.6. A failed ~append-arrow-table :create~ drops the table it made. DuckDB has no nanosecond ~INTERVAL~, and its own Arrow scan cuts ~duration[ns]~ to microseconds without a word. Now a value with nanoseconds signals ~duckdb-precision-loss~, with three restarts: cut to microseconds, add a ~<name>_nanos~ column, or store ~BIGINT~ nanoseconds. ~:duration-ns~ picks one up front ([[https://github.com/egao1980/cl-stack-duckdb/issues/7][cl-stack-duckdb#7]]).
 
-Open, next: pyarrow's large and view types and dictionary fields ([[https://github.com/egao1980/arrow-protocol/issues/19][arrow-protocol#19]]); a failed ~append-arrow-table :create~ leaves an empty table ([[https://github.com/egao1980/cl-stack-duckdb/issues/7][cl-stack-duckdb#7]]).
+Open, next: pyarrow's large and view types and dictionary fields ([[https://github.com/egao1980/arrow-protocol/issues/19][arrow-protocol#19]]).
 
 * 2026-11-26 – 27
 :PROPERTIES:
