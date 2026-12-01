@@ -27,8 +27,9 @@ Every version below is on GHCR.
   - A registry ~.asd~ with ~#.~ forms is read as data, so its version can decide a floor ([[https://github.com/egao1980/cl-repository/issues/220][#220]]). A pinned system answers for its secondary systems ([[https://github.com/egao1980/cl-repository/issues/208][#208]]).
 - [[file+emacs:packaging.org][pip / uv]]: cl-repo client 0.27.52: a package published only at commit tags (cl+ssl) resolves to the commit its ~latest~ anchor names. Before, the alphabetically last tag won, which was the older commit ([[https://github.com/egao1980/cl-repository/issues/230][cl-repository#230]]).
 - [[file+emacs:asyncio.org][asyncio]]: event-backend-libuv 0.2.5: a ~wake-call~ from another thread can no longer race ~close-event-loop~ and touch the freed wake handle; a late one signals ~event-loop-error~ ([[https://github.com/egao1980/event-backend-libuv/issues/33][event-backend-libuv#33]]).
+- [[file+emacs:pandas.org][pandas / pyarrow]]: arrow-protocol 0.4.4 reads Parquet lists nested in lists, maps and structs, from pyarrow's files and its own. Before, ~list<list<…>>~ failed with an index error ([[https://github.com/egao1980/arrow-protocol/issues/18][arrow-protocol#18]]).
 
-Open, next: Parquet ~list<list<…>>~ fails to decode ([[https://github.com/egao1980/arrow-protocol/issues/18][arrow-protocol#18]]); pyarrow's large and view types and dictionary fields ([[https://github.com/egao1980/arrow-protocol/issues/19][#19]]); a failed ~append-arrow-table :create~ leaves an empty table ([[https://github.com/egao1980/cl-stack-duckdb/issues/7][cl-stack-duckdb#7]]).
+Open, next: pyarrow's large and view types and dictionary fields ([[https://github.com/egao1980/arrow-protocol/issues/19][arrow-protocol#19]]); a failed ~append-arrow-table :create~ leaves an empty table ([[https://github.com/egao1980/cl-stack-duckdb/issues/7][cl-stack-duckdb#7]]).
 
 * 2026-11-26 – 27
 :PROPERTIES:
