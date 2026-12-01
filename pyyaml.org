@@ -33,11 +33,11 @@ PyYAML is a YAML parser and emitter for Python.
 | [[https://github.com/jasom/nyaml][nyaml]]        | 2026-05     | Pure Lisp YAML 1.2 parser. Parse only. Not in cl-repo.                                    |
 
 *** cl-stack
-| Library                                                      | Version | Verdict                                                                                                                                                  |
-|--------------------------------------------------------------+---------+----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/yaml-protocol][yaml-protocol]] | 0.2.2   | Pure Lisp YAML 1.2 parse and emit. Passes the yaml-test-suite. Anchors keep identity, ~<<~ merges. Same Lisp mapping as ~json-protocol~. No custom tags. |
+| Library                                                      | Version | Verdict                                                                                                                                                                        |
+|--------------------------------------------------------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [[https://github.com/egao1980/yaml-protocol][yaml-protocol]] | 0.3.0   | Pure Lisp YAML 1.2 parse and emit. Passes the yaml-test-suite, parsing and emitting. Anchors keep identity, ~<<~ merges. Same Lisp mapping as ~json-protocol~. No custom tags. |
 
-Fixed on 2026-11-23: block output has no trailing space after a key with a nested value ([[https://github.com/egao1980/yaml-protocol/issues/7][yaml-protocol#7]], 0.2.2). Gaps: the output has no final newline ([[https://github.com/egao1980/yaml-protocol/issues/11][yaml-protocol#11]]); plain scalars starting with ~-~, ~?~, ~%~, ~@~ or a backquote are written unquoted and do not decode back ([[https://github.com/egao1980/yaml-protocol/issues/10][yaml-protocol#10]]).
+Fixed on 2026-11-23: block output has no trailing space after a key with a nested value ([[https://github.com/egao1980/yaml-protocol/issues/7][yaml-protocol#7]], 0.2.2). 2026-12-01 (0.3.0): output ends with a newline ([[https://github.com/egao1980/yaml-protocol/issues/11][#11]]), and strings starting with ~-~, ~?~, ~%~, ~@~ or a backquote, or that YAML 1.1 reads as something else, are quoted, so PyYAML reads them back ([[https://github.com/egao1980/yaml-protocol/issues/10][#10]]). The encoder round-trips all 274 yaml-test-suite values. Gaps: none open.
 
 ** Python to CL examples
 :PROPERTIES:
