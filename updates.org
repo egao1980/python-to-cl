@@ -41,6 +41,7 @@ Every version below is on GHCR.
 - [[file+emacs:pytorch.org][PyTorch]]:
   - llama-cpp 0.2.2 loads on Linux and Windows machines without a GPU. ggml used to be linked to its CUDA and Vulkan backends, so it needed the NVIDIA driver to load, in every release before this one. The backends are now modules loaded when their driver is there, and CI loads the library and runs a small model on GPU-less Linux and Windows ([[https://github.com/egao1980/llama-cpp/issues/28][llama-cpp#28]]).
   - llm-backend-llama-cpp 0.1.6 signals llm-protocol conditions (missing backend, context overflow, unsupported, ~llm-error~) with the ~llama-error~ as the cause, mid-stream too ([[https://github.com/egao1980/llm-backend-llama-cpp/issues/9][llm-backend-llama-cpp#9]]).
+- [[file+emacs:redis.org][redis-py]]: cache-backend-redis 0.2.3: on Windows, a server that accepts the connection and never answers is now a ~cache-connection-error~ after the timeout. SBCL's Windows sockets ignored the timeout, so the call waited forever ([[https://github.com/egao1980/cache-backend-redis/issues/9][cache-backend-redis#9]]). Bounded writes and one shared deadline-aware stream for all backends are next ([[https://github.com/egao1980/cache-backend-redis/issues/13][#13]], [[https://github.com/egao1980/io-protocol/issues/7][io-protocol#7]]).
 
 Open, next: a null column in IPC may misalign the columns after it ([[https://github.com/egao1980/arrow-protocol/issues/25][arrow-protocol#25]]).
 
