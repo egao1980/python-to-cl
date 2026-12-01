@@ -36,6 +36,7 @@ Every version below is on GHCR.
   - An old install at ~latest~ with no anchor is locked at the package's only tag, so ~--locked~ can install it ([[https://github.com/egao1980/cl-repository/issues/236][#236]]).
   - An install directory records the digest it came from. A tag pushed again is pulled again from the lock, without the files the new image dropped. The mixed-lines error names the stale trees ([[https://github.com/egao1980/cl-repository/issues/226][#226]]).
 - [[file+emacs:pandas.org][pandas / pyarrow]]: arrow-protocol 0.5.0 reads more of what pyarrow writes to Arrow IPC files and streams: large and view strings and binaries, large and fixed-size lists, and dictionary-encoded columns, including dictionaries that grow from batch to batch. A compressed IPC batch now signals instead of decoding as garbage ([[https://github.com/egao1980/arrow-protocol/issues/19][arrow-protocol#19]]).
+- [[file+emacs:pdf.org][pypdf / ReportLab]]: doc-extract-backend-pdf 0.2.1 serializes every PDFium call, from load to close. Extracting from several threads at once crashed SBCL with a memory fault; now the calls take turns ([[https://github.com/egao1980/doc-extract-backend-pdf/issues/17][doc-extract-backend-pdf#17]]).
 
 Open, next: a null column in IPC may misalign the columns after it ([[https://github.com/egao1980/arrow-protocol/issues/25][arrow-protocol#25]]).
 
