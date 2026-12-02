@@ -32,7 +32,7 @@ structlog makes logging in Python faster, less painful, and more powerful by add
 | Library                                                    | Last commit | Verdict                                                                                                                                                     |
 |------------------------------------------------------------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/sharplispers/log4cl][log4cl]]         | 2023-03     | 1.1.4 in cl-repo. log4j-style: category hierarchy from packages, appenders (console, file, daily rolling), patterns, SLIME/Sly integration. Quiet upstream. |
-| [[https://github.com/40ants/log4cl-extras][log4cl-extras]] | 2026-11     | Adds JSON output, context fields (~with-fields~), tracebacks to log4cl. Not in cl-repo.                                                                     |
+| [[https://github.com/40ants/log4cl-extras][log4cl-extras]] | 2026-01     | Adds JSON output, context fields (~with-fields~), tracebacks to log4cl. Not in cl-repo.                                                                     |
 | [[https://shinmera.com/projects/verbose][verbose]]         | 2026-07     | Threaded, faceted logging with categories. Moved to Codeberg. Not in cl-repo.                                                                               |
 | [[https://github.com/orthecreedence/vom][vom]]             | 2024-08     | Tiny: levels per package, one stream. In cl-repo.                                                                                                           |
 
