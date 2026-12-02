@@ -48,8 +48,7 @@ Every version below is on GHCR.
   - A raw octet in a mixed continuation, a repeated parameter, VT and DEL are handled as Python's ~email~ does, or refused with a restart.
   - mail-protocol, http-protocol, cl-stack-http, canvas-protocol and rpc-backend-htmx pass on 0.3.7.
 - [[file+emacs:boto3.org][boto3]]: object-store-backend-s3 0.3.0 picks the AWS profile exactly as botocore 1.44 does. That's checked against botocore in 50 cases: environment variable order, ~[profile x]~ vs ~[x]~ sections, ~[profile default]~, file overrides with ~~~ and ~$VAR~, and keys never mixed across the two files. A named profile that neither file has now signals ~s3-profile-not-found~ (restart ~use-profile~). Before, the backend quietly fell back to environment keys ([[https://github.com/egao1980/object-store-backend-s3/issues/9][object-store-backend-s3#9]]).
-
-Open, next: a null column in IPC may misalign the columns after it ([[https://github.com/egao1980/arrow-protocol/issues/25][arrow-protocol#25]]).
+- [[file+emacs:pandas.org][pandas / pyarrow]]: arrow-protocol 0.5.1: a null column in Arrow IPC has no buffers, only its node. The decoder took two buffers for it and failed on pyarrow's files. The encoder wrote two, and pyarrow then read the next column as all nulls without any error. Parquet and the C Data Interface were not affected ([[https://github.com/egao1980/arrow-protocol/issues/25][arrow-protocol#25]]).
 
 * 2026-11-26 – 27
 :PROPERTIES:
