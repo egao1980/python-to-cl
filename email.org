@@ -36,6 +36,7 @@ The email package is a library for managing email messages.
 | [[https://github.com/mishoo/copimap.lisp][copimap]]         | 2025-12     | IMAP and Maildir synchronisation. Not in cl-repo.                                                                         |
 | [[https://github.com/vindarel/cl-sendgrid][cl-sendgrid]]    | 2026-03     | Send through SendGrid's API. Not in cl-repo.                                                                              |
 | [[https://github.com/40ants/mailgun][mailgun]]              | 2026-08     | v0.2.0. Send HTML mail through Mailgun's API. Not in cl-repo.                                                             |
+| [[https://github.com/40ants/resend][resend]]                | 2026-08     | Send HTML mail through Resend's API; the body is written with Spinneret. Not in cl-repo.                                  |
 
 Address parsing: [[https://github.com/fosskers/parcom][parcom/email]] (RFC 5322).
 
