@@ -42,6 +42,11 @@ Every version below is on GHCR.
   - llama-cpp 0.2.2 loads on Linux and Windows machines without a GPU. ggml used to be linked to its CUDA and Vulkan backends, so it needed the NVIDIA driver to load, in every release before this one. The backends are now modules loaded when their driver is there, and CI loads the library and runs a small model on GPU-less Linux and Windows ([[https://github.com/egao1980/llama-cpp/issues/28][llama-cpp#28]]).
   - llm-backend-llama-cpp 0.1.6 signals llm-protocol conditions (missing backend, context overflow, unsupported, ~llm-error~) with the ~llama-error~ as the cause, mid-stream too ([[https://github.com/egao1980/llm-backend-llama-cpp/issues/9][llm-backend-llama-cpp#9]]).
 - [[file+emacs:redis.org][redis-py]]: cache-backend-redis 0.2.3: on Windows, a server that accepts the connection and never answers is now a ~cache-connection-error~ after the timeout. SBCL's Windows sockets ignored the timeout, so the call waited forever ([[https://github.com/egao1980/cache-backend-redis/issues/9][cache-backend-redis#9]]). Bounded writes and one shared deadline-aware stream for all backends are next ([[https://github.com/egao1980/cache-backend-redis/issues/13][#13]], [[https://github.com/egao1980/io-protocol/issues/7][io-protocol#7]]).
+- [[file+emacs:email.org][email]]: mime-protocol 0.3.7 closes the second list of review leftovers ([[https://github.com/egao1980/mime-protocol/issues/25][mime-protocol#25]]):
+  - A header that is not UTF-8 keeps its octets through copy and print / read, and reading it gives a fresh string.
+  - Long ~Content-Type~ parameters are written as RFC 2231 continuations and joined back on read (never ~boundary~ or ~charset~). A short non-ASCII parameter is now ~name*=UTF-8''…~, as in Python.
+  - A raw octet in a mixed continuation, a repeated parameter, VT and DEL are handled as Python's ~email~ does, or refused with a restart.
+  - mail-protocol, http-protocol, cl-stack-http, canvas-protocol and rpc-backend-htmx pass on 0.3.7.
 
 Open, next: a null column in IPC may misalign the columns after it ([[https://github.com/egao1980/arrow-protocol/issues/25][arrow-protocol#25]]).
 
