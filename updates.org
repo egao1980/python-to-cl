@@ -5,7 +5,7 @@
 
 What changed in the libraries these pages review, newest first. Back to the [[file+emacs:alternatives.org][index]].
 
-* 2026-11-28 – 12-01
+* 2026-11-28 – 12-02
 :PROPERTIES:
 :UNNUMBERED: t
 :END:
@@ -56,6 +56,7 @@ Every version below is on GHCR.
   - [[file+emacs:jupyter.org][Jupyter]]: repl-protocol 0.3.0 bounds connect (30 s) and sends (60 s) to a Swank / Slynk image. Evaluations keep their own per-request timeout.
   - io-socket 0.2.1: on Linux, SBCL could fire io-socket's own deadline a clock tick early, and the timeout escaped as a bare ~deadline-timeout~ ([[https://github.com/egao1980/io-protocol/issues/10][io-protocol#10]]). Open: a TLS stream shared by two threads with timeouts set can stall ([[https://github.com/egao1980/io-protocol/issues/12][#12]]).
 - [[file+emacs:pandas.org][pandas / pyarrow]]: arrow-protocol 0.5.1: a null column in Arrow IPC has no buffers, only its node. The decoder took two buffers for it and failed on pyarrow's files. The encoder wrote two, and pyarrow then read the next column as all nulls without any error. Parquet and the C Data Interface were not affected ([[https://github.com/egao1980/arrow-protocol/issues/25][arrow-protocol#25]]).
+- 2026-12-02: 40ants libraries added to the pages: [[file+emacs:flask.org][Flask / FastAPI]], [[file+emacs:langchain.org][LangChain / MCP SDK]], [[file+emacs:email.org][email]], [[file+emacs:celery.org][Celery]], [[file+emacs:pandas.org][pandas]], [[file+emacs:markdown.org][Markdown]], [[file+emacs:dateutils.org][dateutil]], [[file+emacs:pytest.org][pytest]], [[file+emacs:mypy.org][mypy]]. They are routing, Clack middleware, JSON-RPC, MCP, mail APIs, scheduling, data frames, HTML to Markdown, CI and lint tools. None of them is in cl-repo.
 
 * 2026-11-26 – 27
 :PROPERTIES:

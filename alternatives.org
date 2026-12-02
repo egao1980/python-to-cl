@@ -10,7 +10,7 @@ Each page: the Python package's features, the third-party Common Lisp libraries,
 
 Looking for a job rather than a package? [[file+emacs:usecases.org][Use cases]] maps "I want to …" to the Common Lisp route, one line each, with links to the pages.
 
-What changed since the review: [[file+emacs:updates.org][Updates]] (latest 2026-11-26).
+What changed since the review: [[file+emacs:updates.org][Updates]] (latest 2026-12-02).
 
 * Summary
 :PROPERTIES:
@@ -30,7 +30,7 @@ One line per page. Numbers are PyPI download ranks ([[https://hugovk.github.io/t
 ** HTTP and web
 - [[file+emacs:requests.org][Requests]] (#8). Mature: Dexador (0.9.16; pooling, cookies, multipart, restarts), Drakma (v2.0.10). Both HTTP/1.1 only; http2 is low level. On macOS load ~cl-stack-ssl~ first: Homebrew's OpenSSL 4 breaks cl+ssl.
 - [[file+emacs:httpx.org][HTTPX / aiohttp]] (#31, #58). Gaps: Dexador has no async API (use threads). cl-async gets occasional fixes, carrier is dormant. http2 does HTTP/2, blackbird promises. cl-stack: ~-async~ calls with ~run-promise~ / ~gather~ (cl-stack-http 0.2.1, event-protocol 0.3.0).
-- [[file+emacs:flask.org][Flask / FastAPI]] (#162, #65). Servers mature: Hunchentoot (the default), Clack / Woo. Frameworks: easy-routes, Radiance, Reblocks, CLOG; Ningle and Caveman2 quiet since 2024. Gap: no framework derives validation and OpenAPI from types.
+- [[file+emacs:flask.org][Flask / FastAPI]] (#162, #65). Servers mature: Hunchentoot (the default), Clack / Woo. Frameworks: easy-routes, Radiance, Reblocks (LLGPL), CLOG; Ningle and Caveman2 quiet since 2024. 40ants adds Clack middleware (CORS, Prometheus metrics, server-sent events), 40ants-routes, and openrpc for JSON-RPC with an OpenRPC spec built from the code. Gap: no framework derives validation and OpenAPI from types.
 - [[file+emacs:boto3.org][boto3]] (#1). Weak beyond S3: ZS3 (S3, mature, small); aws-sdk-lisp generates one system per service from botocore but is alpha. cl-stack: object-store-backend-s3 0.2.1 (S3 / MinIO, botocore's credential chain).
 - [[file+emacs:websockets.org][websockets]] (#64). Usable: websocket-driver (client and server, the base of most others), Hunchensocket, Portal; Awesome-CL notes no full-featured implementation. cl-stack: ws-protocol (HTTP/1.1 and HTTP/2, deflate).
 - [[file+emacs:scrapy.org][Scrapy / Selenium / Playwright]] (#1779, #634, #253). Static scraping is easy (Dexador + Plump + lQuery, scrapycl); browser automation is weak: cl-webdriver-client (2024-09), cl-cdp (new). cl-stack: browser-protocol over CDP launches Chrome and waits for pages (0.2.0).
@@ -45,7 +45,7 @@ One line per page. Numbers are PyPI download ranks ([[https://hugovk.github.io/t
 - [[file+emacs:csv.org][csv]] (stdlib). Mature: cl-csv (the usual pick), fare-csv; cl-duckdb for big files. cl-stack: csv-protocol (dialects, streaming), sql-query-csv.
 - [[file+emacs:msgpack.org][msgpack / pickle]] (#145, stdlib). Pickle role mature: cl-store, cl-marshal, cl-binary-store; cl-messagepack and cbor.lisp are small. Nothing reads Python pickles.
 - [[file+emacs:protobuf.org][protobuf / gRPC]] (#34, #92). Usable: cl-protobufs (Google's, protoc plugin), qitab/grpc (C core), ag-gRPC (pure CL, new). The 2024 survey asks for "a better gRPC story". cl-stack: pure-Lisp gRPC over HTTP/2.
-- [[file+emacs:markdown.org][Markdown / markdown-it-py / mistune]] (#265, #56, #358). Usable: 3bmd (the usual pick), cl-cmark and cl-commonmark-gfm (bindings), commondoc-markdown. cl-stack: markdown-protocol (a CommonMark subset) + html-markdown.
+- [[file+emacs:markdown.org][Markdown / markdown-it-py / mistune]] (#265, #56, #358). Usable: 3bmd (the usual pick), cl-cmark and cl-commonmark-gfm (bindings), commondoc-markdown; html2text goes from HTML to Markdown. cl-stack: markdown-protocol (a CommonMark subset) + html-markdown.
 - [[file+emacs:pyparsing.org][pyparsing / Lark]] (#91, #321). Mature: esrap (PEG), cl-yacc (LALR), parcom, MaxPC, smug.
 - [[file+emacs:dotenv.org][python-dotenv / pydantic-settings]] (#35, #74). Usable: TOML parsers (tomlet, pp-toml, clop), envy, ubiquitous; the .env loaders are dormant. cl-stack: cl-stack-config 0.3.1 (TOML / INI as configparser / .env + env, typed settings).
 
@@ -67,7 +67,7 @@ One line per page. Numbers are PyPI download ranks ([[https://hugovk.github.io/t
 
 ** AI and machine learning
 - [[file+emacs:openai.org][OpenAI / Anthropic SDKs]] (#97, #164). Third-party clients are small (cl-completions, openai-openapi-client, Ollama clients). cl-stack is strong: llm-protocol with OpenAI-compatible and Anthropic wires, streaming, tools, embeddings, llama.cpp in-process.
-- [[file+emacs:langchain.org][LangChain / LlamaIndex / MCP SDK]] (#198, #2737, #116). Third-party: MCP servers for a live image (cl-mcp, 40ants-mcp, mcp-lisp) and image-resident agents (Autolith, nodecode). cl-stack: ai-agent-protocol, mcp-protocol, rag-protocol, A2A, AG-UI.
+- [[file+emacs:langchain.org][LangChain / LlamaIndex / MCP SDK]] (#198, #2737, #116). Third-party: MCP servers for a live image (cl-mcp, 40ants-lisp-dev-mcp), MCP frameworks (40ants-mcp, mcp-lisp) and image-resident agents (Autolith, nodecode). cl-stack: ai-agent-protocol, mcp-protocol, rag-protocol, A2A, AG-UI.
 - [[file+emacs:pytorch.org][PyTorch / TensorFlow / transformers]] (#397, #1040, #269). Weak: MGL (active, small), Caten (WIP), cl-waffe2 archived, cl-torch early; py4cl2 calls Python. cl-stack runs GGUF models through llama.cpp.
 - [[file+emacs:sklearn.org][scikit-learn]] (#155). Weak: CLML (compatibility fixes), cl-random-forest, cl-online-learning, cl-libsvm; no shared fit / predict toolkit.
 
@@ -79,7 +79,7 @@ One line per page. Numbers are PyPI download ranks ([[https://hugovk.github.io/t
 ** Messaging and jobs
 - [[file+emacs:kafka.org][Kafka / RabbitMQ / NATS clients]] (confluent-kafka #494, pika #1092). Weak: cl-rdkafka (2024-11), cl-rabbit (2021), cl-bunny (2020); cl-nats (2026-03). cl-stack: mq-protocol backends for RabbitMQ (pure CL) and Kafka (librdkafka from cl-repo) since 2026-11-24.
 - [[file+emacs:celery.org][Celery / RQ / APScheduler]] (#452, #1120, #513). Weak: psychiq (Sidekiq-compatible, 2024-04), cl-cron, clerk; jobs usually run as threads in the image. cl-stack: task-protocol (durable steps, cron timers).
-- [[file+emacs:email.org][smtplib / email / imaplib]] (stdlib). Usable: cl-smtp (TLS, AUTH), cl-mime, post-office / trivial-imap. cl-stack: mail-protocol 0.3.2 (attachments, SMTP AUTH / STARTTLS, IMAP over your stream).
+- [[file+emacs:email.org][smtplib / email / imaplib]] (stdlib). Usable: cl-smtp (TLS, AUTH), cl-mime, post-office / trivial-imap; mailgun, resend and cl-sendgrid send through hosted APIs. cl-stack: mail-protocol 0.3.2 (attachments, SMTP AUTH / STARTTLS, IMAP over your stream).
 
 ** System
 - [[file+emacs:pathlib.org][pathlib / os.path / shutil]] (stdlib). Mature: UIOP first, then cl-fad, pathname-utils, filepaths, osicat.
