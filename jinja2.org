@@ -37,7 +37,7 @@ Jinja is a fast, expressive, extensible templating engine.
 | [[https://shinmera.com/projects/clip][Clip]]           | 2025-11     | Attribute-driven HTML templates on Plump. Moved to Codeberg. Not in cl-repo.                        |
 
 *** cl-stack
-No template engine. ~CL:FORMAT~ covers text templates; ~html-protocol~ builds and serializes HTML trees but has no inheritance or filters.
+~template-protocol~ 0.1.0 is the core: templates are s-expressions (a structural IR), checked by a validator with trust profiles and compiled to Lisp, or interpreted. Output goes through emitters; the core ships a text emitter and ~deftemplate~ for templates written in Lisp. No Jinja syntax yet: the Jinja parser comes next, chat templates first ([[https://github.com/egao1980/cl-stack/blob/main/docs/capabilities/template.md][brief]]). ~CL:FORMAT~ covers small text templates; ~html-protocol~ builds and serializes HTML trees.
 
 ** Python to CL examples
 :PROPERTIES:
