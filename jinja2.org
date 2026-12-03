@@ -37,7 +37,7 @@ Jinja is a fast, expressive, extensible templating engine.
 | [[https://shinmera.com/projects/clip][Clip]]           | 2025-11     | Attribute-driven HTML templates on Plump. Moved to Codeberg. Not in cl-repo.                        |
 
 *** cl-stack
-~template-protocol~ 0.2.0 is the core: templates are s-expressions (a structural IR), checked by a validator with trust profiles and compiled to Lisp, or interpreted. Template variables have Jinja's scoping and compile to plain Lisp variables. Output goes through emitters; the core ships a text emitter and ~deftemplate~ for templates written in Lisp. No Jinja syntax yet: the Jinja parser comes next, chat templates first ([[https://github.com/egao1980/cl-stack/blob/main/docs/capabilities/template.md][brief]]). ~CL:FORMAT~ covers small text templates; ~html-protocol~ builds and serializes HTML trees.
+~template-protocol~ 0.2.3 is the core: templates are s-expressions (a structural IR), checked by a validator with trust profiles and compiled to Lisp, or interpreted. Template variables have Jinja's scoping and compile to plain Lisp variables. Output goes through emitters; the core ships a text emitter and ~deftemplate~ for templates written in Lisp. Jinja syntax works through ~template-backend-jinja~ 0.1.0. It parses Jinja 3.1 into the IR, which then compiles to Lisp. It keeps Jinja's scoping (~set~ in a loop, ~namespace()~, macros, call blocks, recursive loops) and the rules of Jinja's sandbox. Its ~:hf-chat~ syntax renders Hugging Face chat templates byte for byte as transformers' ~apply_chat_template~ does ([[https://github.com/egao1980/template-backend-jinja][template-backend-jinja]], [[https://github.com/egao1980/cl-stack/blob/main/docs/capabilities/template.md][brief]]). ~CL:FORMAT~ covers small text templates; ~html-protocol~ builds and serializes HTML trees.
 
 ** Python to CL examples
 :PROPERTIES:
@@ -58,6 +58,47 @@ The standard has a small template language:
 
 #+RESULTS:
 : Hello World! A, B
+
+*** template-backend-jinja
+The same Jinja source, rendered in Lisp. The context is a hash table, as Jinja's is a dict:
+#+begin_src lisp
+(asdf:load-system "template-backend-jinja")
+(let ((context (make-hash-table :test 'equal)))
+  (setf (gethash "name" context) "World"
+        (gethash "items" context) '("a" "b"))
+  (template-protocol:render-string
+   :jinja
+   "Hello {{ name }}! {% for i in items %}{{ i|upper }}{% if not loop.last %}, {% endif %}{% endfor %}"
+   context
+   :env (template-backend-jinja:make-jinja-environment)))
+#+end_src
+
+#+RESULTS:
+: Hello World! A, B
+
+~render-chat-template~ renders a chat template over a list of messages, as transformers' ~apply_chat_template~ does. Here is a small ChatML-style template:
+#+begin_src lisp
+(flet ((message (role content)
+         (let ((m (make-hash-table :test 'equal)))
+           (setf (gethash "role" m) role
+                 (gethash "content" m) content)
+           m)))
+  (template-backend-jinja:render-chat-template
+   "{% for m in messages %}<|im_start|>{{ m.role }}
+{{ m.content }}<|im_end|>
+{% endfor %}{% if add_generation_prompt %}<|im_start|>assistant
+{% endif %}"
+   (vector (message "system" "You are terse.")
+           (message "user" "Hi!"))
+   :add-generation-prompt t))
+#+end_src
+
+#+RESULTS:
+: <|im_start|>system
+: You are terse.<|im_end|>
+: <|im_start|>user
+: Hi!<|im_end|>
+: <|im_start|>assistant
 
 *** Djula
 Not in cl-repo. From its documentation, not run.
