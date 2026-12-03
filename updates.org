@@ -5,6 +5,14 @@
 
 What changed in the libraries these pages review, newest first. Back to the [[file+emacs:alternatives.org][index]].
 
+* 2026-12-03
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+Every version below is on GHCR.
+
+- [[file+emacs:openpyxl.org][openpyxl / python-docx]]: doc-extract-protocol 0.5.0 shows XLSX cells in their number format, as Excel does: dates in the 1900 or 1904 system (with Excel's 29 February 1900), percentages, currency, fractions. The typed value is kept as openpyxl reads it. DOCX numbered paragraphs become lists with their markers; headers, footers and notes come out separately from the body; ~extract-metadata~ gives the core properties (title, author, dates) ([[https://github.com/egao1980/doc-extract-protocol/issues/7][doc-extract-protocol#7]]).
+
 * 2026-11-28 – 12-02
 :PROPERTIES:
 :UNNUMBERED: t
