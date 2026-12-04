@@ -12,6 +12,7 @@ What changed in the libraries these pages review, newest first. Back to the [[fi
 Every version below is on GHCR.
 
 - [[file+emacs:dateutils.org][dateutil]]: cl-stack-calendars 0.51.0: ~"SG"~ now follows the Ministry of Manpower's yearly lists for 2008–2027. A holiday on a Sunday gives the next free day off, as the Holidays Act says. Some Hari Raya dates were a day off; they are now right. Before 2008, Singapore holidays are still estimates. The new ~"MY-KUL"~ calendar adds the Kuala Lumpur days to the federal Malaysian ones: Federal Territory Day, Thaipusam and Nuzul Al-Quran. Bursa Malaysia (XKLS) uses it for years with no exchange list ([[https://github.com/egao1980/cl-stack-calendars/pull/153][cl-stack-calendars#153]]).
+- [[file+emacs:dateutils.org][dateutil]]: datetime-protocol 0.5.0 adds ~lunar-longitude~, the Moon's position along the ecliptic, from Meeus's /Astronomical Algorithms/ ch. 47 with the whole term table. It matches Meeus's worked example and JPL's DE421 ephemeris to within 0.01°, which is enough for nakshatra and tithi festivals. cl-stack-calendars 0.51.1 uses it for the Thaipusam estimate, with the same dates as before ([[https://github.com/egao1980/datetime-protocol/issues/14][datetime-protocol#14]], [[https://github.com/egao1980/cl-stack-calendars/pull/155][cl-stack-calendars#155]]).
 
 * 2026-12-03
 :PROPERTIES:
