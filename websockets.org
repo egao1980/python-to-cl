@@ -39,8 +39,8 @@ Awesome-CL's note: "it seems we don't have a full-featured websocket implementat
 *** cl-stack
 | Library                                                                                  | Version | Verdict                                                                                                                                                                                                      |
 |------------------------------------------------------------------------------------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/ws-protocol][ws-protocol]]                                 | 0.4.2   | Browser-shaped client (~connect~, ~send~, ~on :message~, ~ping~, ~close~) and server (~make-server~, ~accept~ from a Clack env). HTTP/1.1 Upgrade or HTTP/2 Extended CONNECT (RFC 8441); permessage-deflate. |
-| [[https://github.com/egao1980/ws-backend-websocket-driver][ws-backend-websocket-driver]] | 0.4.3   | HTTP/1.1 client and server, HTTP/2 Extended CONNECT server. Also ~http-backend-async~ (HTTP/2 client) and ~http-backend-winhttp~ (Windows).                                                                  |
+| [[https://github.com/egao1980/ws-protocol][ws-protocol]]                                 | 0.6.0   | Browser-shaped client (~connect~, ~send~, ~on :message~, ~ping~, ~close~) and server (~make-server~, ~accept~ from a Clack env, ~upgrade~ inside your own Clack app). HTTP/1.1 Upgrade or HTTP/2 Extended CONNECT (RFC 8441); permessage-deflate. |
+| [[https://github.com/egao1980/ws-backend-websocket-driver][ws-backend-websocket-driver]] | 0.8.0   | HTTP/1.1 client and server, HTTP/2 Extended CONNECT server. Also ~http-backend-async~ (HTTP/2 client) and ~http-backend-winhttp~ (Windows).                                                                  |
 
 [[https://github.com/egao1980/ws-parity][ws-parity]] checks echo and close against Python websockets and Node ~ws~.
 
@@ -77,6 +77,17 @@ Server:
                                 (ws:on conn :message
                                        (lambda (m) (ws:send conn (string-upcase m)))))))
 (ws-protocol:start-ws-server *server* :background t)
+#+end_src
+
+A websocket next to your other routes, in one Clack app:
+#+begin_src lisp :eval no
+(defun app (env)
+  (if (string= (getf env :path-info) "/ws")
+      (ws:upgrade env :backend *backend*
+                      :on-connect (lambda (conn)
+                                    (ws:on conn :message
+                                           (lambda (m) (ws:send conn m)))))
+      '(200 (:content-type "text/plain") ("hello"))))
 #+end_src
 
 Client:
