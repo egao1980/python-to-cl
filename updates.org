@@ -5,6 +5,14 @@
 
 What changed in the libraries these pages review, newest first. Back to the [[file+emacs:alternatives.org][index]].
 
+* 2026-12-04
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+Every version below is on GHCR.
+
+- [[file+emacs:dateutils.org][dateutil]]: cl-stack-calendars 0.51.0: ~"SG"~ now follows the Ministry of Manpower's yearly lists for 2008–2027. A holiday on a Sunday gives the next free day off, as the Holidays Act says. Some Hari Raya dates were a day off; they are now right. Before 2008, Singapore holidays are still estimates. The new ~"MY-KUL"~ calendar adds the Kuala Lumpur days to the federal Malaysian ones: Federal Territory Day, Thaipusam and Nuzul Al-Quran. Bursa Malaysia (XKLS) uses it for years with no exchange list ([[https://github.com/egao1980/cl-stack-calendars/pull/153][cl-stack-calendars#153]]).
+
 * 2026-12-03
 :PROPERTIES:
 :UNNUMBERED: t
