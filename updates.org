@@ -5,6 +5,24 @@
 
 What changed in the libraries these pages review, newest first. Back to the [[file+emacs:alternatives.org][index]].
 
+* 2026-12-05
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+Every version below is on GHCR.
+
+- [[file+emacs:packaging.org][pip / uv]]: CCL 1.14 runs natively on Apple silicon with the whole stack. Roswell's ~ccl-bin~ now installs the arm64 build (Roswell HEAD). http-backend-async 0.2.37 compiles on it: one closure over more than thirty values hit a CCL compiler limit ([[https://github.com/egao1980/http-backend-async/issues/101][http-backend-async#101]]). http2 2.1.11 gives its slots types CCL accepts. With these, ~cl-repo install~ and ~cl-repo test~ on CCL use the async backend; before, they fell back to dexador. cl-repo client 0.27.76 still falls back if an older backend fails to compile, and a load error on CCL now exits 1 instead of 0 ([[https://github.com/egao1980/cl-repository/issues/309][cl-repository#309]], [[https://github.com/egao1980/cl-repository/issues/310][#310]]).
+- [[file+emacs:packaging.org][pip / uv]]: the cl-repo client ships prebuilt, as ~cl-repo-bin:<version>-<os>-<arch>~ on GHCR, with compiled files for each Lisp. CI jobs pull it in one step. On the macOS runner the client setup went from 144 s to 4 s, and nothing of the client compiles during install ([[https://github.com/egao1980/cl-repository/pull/311][cl-repository#311]], [[https://github.com/egao1980/cl-repository/pull/315][#315]]). The dependency cache falls back to the newest cache of the same Lisp ([[https://github.com/egao1980/cl-repository/pull/312][#312]]).
+- [[file+emacs:requests.org][Requests]], [[file+emacs:httpx.org][HTTPX]]: http-backend-async 0.2.38 and http2 2.1.12 compile with no warnings on CCL as well as SBCL: a function defined twice in each, and test helpers loaded in the middle of the test run. The http2 fixes this stack carries (RFC 9113 flow control, SETTINGS, header limits, HPACK state after a stream error, CCL slot types, a linear-time body reader) are offered upstream as [[https://github.com/zellerin/http2/pulls][zellerin/http2#18–#35]].
+- [[file+emacs:openai.org][OpenAI / Anthropic]]: llm-protocol-anthropic 0.6.1: a bare ~anthropic~ provider now uses ~claude-opus-5-5~. The old default was a retired model, so every call failed with 404. A live test checks the default model is still served ([[https://github.com/egao1980/llm-protocol-anthropic/issues/15][llm-protocol-anthropic#15]]).
+- [[file+emacs:langchain.org][LangChain / MCP SDK]]: cl-stack-code 0.18.2 – 0.18.3, the coding-agent CLI:
+  - A model that keeps repeating a refused tool call is told which forms are allowed, and the run stops after eight refusals in a row with ~error_repeated_refusals~ ([[https://github.com/egao1980/cl-stack-code/issues/84][cl-stack-code#84]]).
+  - ~cd PATH && cmd~ is checked as ~cmd~ in ~PATH~, so ~bash(cd:*)~ rules work as in Claude Code ([[https://github.com/egao1980/cl-stack-code/issues/85][#85]]).
+  - SIGTERM during a ~-p~ run writes a result line and exits 143. Before, it exited 0 with no result ([[https://github.com/egao1980/cl-stack-code/issues/86][#86]]).
+  - In Zed, every message chunk reaches the editor within 0.5 s of the agent writing it. Claude 5.5 models send the text after a tool result in one burst; that is the API, not the client ([[https://github.com/egao1980/cl-stack-demos/issues/117][cl-stack-demos#117]]).
+
+In progress: vllm.cpp on Apple silicon runs Qwen3 on the GPU (prefill about 7 times the CPU's), but its tool turns never end; the upstream fix is being carried in our build ([[https://github.com/localai-org/vllm.cpp/pull/3363][vllm.cpp#3363]]).
+
 * 2026-12-04
 :PROPERTIES:
 :UNNUMBERED: t
