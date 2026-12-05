@@ -60,7 +60,7 @@ Python has one implementation most people run, CPython. Common Lisp has a standa
 
 | Implementation | Latest                  | Pick it for                                                                                                | Limits                                                                                                                        |
 |----------------+-------------------------+------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------|
-| SBCL           | 2.6.10 (2026-10-29)     | The default. Native code, among the fastest in the Lisp family; a release a month; what libraries test on. | Compiles more slowly than CCL; images are large (36 MB for the hello world below).                                            |
+| SBCL           | 2.6.11 (2026-11-29)     | The default. Native code, among the fastest in the Lisp family; a release a month; what libraries test on. | Compiles more slowly than CCL; images are large (36 MB for the hello world below).                                            |
 | CCL            | 1.14 (2026-10-28)       | Very fast compiles. Native on Apple silicon and ARM64 Linux since 1.14.                                    | Before 1.14, ARM Macs ran the Intel build under Rosetta 2 (the roundup, revised before 1.14, still says so). Revived in 2024. |
 | ECL            | 26.5.5 (2026-05)        | Embedding in C programs: compiles Lisp to C and links as a library; the route to Android and iOS apps (LQML, see [[file+emacs:tkinter.org][tkinter]]). A WebAssembly port is in development.  | Slower code than SBCL.                                                                                                        |
 | ABCL           | 1.9.3                   | The JVM: calls Java directly; ANSI conformance and MOP support have improved.                              | JVM start-up; Unicode lagged the others in 2015.                                                                              |
@@ -72,7 +72,7 @@ Python has one implementation most people run, CPython. Common Lisp has a standa
 
 The roundup no longer recommends CMUCL (still 32-bit only). Secondary use in the 2024 survey: ECL 13%, CCL 13%, ABCL 5%, LispWorks 5%, Allegro 3%, Clasp 2%. Borretti's 2015 review gave the same split: SBCL or CCL for new users, ECL for embedding, ABCL for the JVM. The [[https://common-lisp.net/implementations/][common-lisp.net list]] adds experimental implementations new in 2026: dotcl (.NET) and Clysm (WebAssembly GC).
 
-The examples on this site run on SBCL. ~cl-repo ros -L ccl-bin~ and ~-L abcl-bin~ fail before the first form on cl-repo 0.27.39: the startup form uses SBCL-only ~#A~ string syntax ([[https://github.com/egao1980/cl-repository/issues/203][cl-repository#203]]).
+The examples on this site run on SBCL. ~cl-repo ros -L ccl-bin~ works since cl-repo 0.27.40 ([[https://github.com/egao1980/cl-repository/issues/203][cl-repository#203]]), and since 2026-12-05 CCL 1.14 runs natively on Apple silicon with the async HTTP backend (see [[file+emacs:updates.org][Updates]]).
 
 ** Python to CL examples
 :PROPERTIES:
