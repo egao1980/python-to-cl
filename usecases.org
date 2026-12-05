@@ -97,7 +97,7 @@ I want to … in Python → in Common Lisp. Third-party libraries first, then cl
 | build a terminal UI             | Rich, Textual, tqdm | cl-tuition, cl-ansi-text; tui-protocol       | [[file:rich.org][Rich]]             |
 | build a desktop GUI             | tkinter, PyQt       | nodgui (Tk), CLOG (browser), McCLIM, cl-gtk4 | [[file:tkinter.org][tkinter]]       |
 | write tests                     | pytest              | FiveAM, Parachute, Rove                      | [[file:pytest.org][pytest]]         |
-| test properties                 | Hypothesis          | FiveAM ~for-all~, check-it                   | [[file:hypothesis.org][Hypothesis]] |
+| test properties                 | Hypothesis          | FiveAM ~for-all~, check-it; rove/property    | [[file:hypothesis.org][Hypothesis]] |
 | check types                     | mypy                | SBCL's compiler, Coalton                     | [[file:mypy.org][mypy]]             |
 | install dependencies, lock them | pip, uv, Poetry     | Quicklisp, Qlot, ocicl; cl-repo              | [[file:packaging.org][pip / uv]]    |
 | ship a binary                   | PyInstaller         | ~save-lisp-and-die~, ~ros build~, Deploy     | [[file:packaging.org][pip / uv]]    |
