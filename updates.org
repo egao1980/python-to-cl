@@ -20,8 +20,7 @@ Every version below is on GHCR.
   - ~cd PATH && cmd~ is checked as ~cmd~ in ~PATH~, so ~bash(cd:*)~ rules work as in Claude Code ([[https://github.com/egao1980/cl-stack-code/issues/85][#85]]).
   - SIGTERM during a ~-p~ run writes a result line and exits 143. Before, it exited 0 with no result ([[https://github.com/egao1980/cl-stack-code/issues/86][#86]]).
   - In Zed, every message chunk reaches the editor within 0.5 s of the agent writing it. Claude 5.5 models send the text after a tool result in one burst; that is the API, not the client ([[https://github.com/egao1980/cl-stack-demos/issues/117][cl-stack-demos#117]]).
-
-In progress: vllm.cpp on Apple silicon runs Qwen3 on the GPU (prefill about 7 times the CPU's), but its tool turns never end; the upstream fix is being carried in our build ([[https://github.com/localai-org/vllm.cpp/pull/3363][vllm.cpp#3363]]).
+- [[file+emacs:openai.org][OpenAI / Anthropic]]: vllm-cpp 0.2.4, llm-backend-vllm-cpp 0.4.1, cl-stack-code 0.18.4: our vllm.cpp build carries the upstream fix [[https://github.com/localai-org/vllm.cpp/pull/3363][vllm.cpp#3363]]. A Qwen tool turn now makes one call and stops; before, it ran to the token limit repeating the call. The build fetches from the project's new home, [[https://github.com/localai-org/vllm.cpp][localai-org/vllm.cpp]]. On Apple silicon Qwen3 runs on the GPU, with prefill about 7 times the CPU's.
 
 * 2026-12-04
 :PROPERTIES:
