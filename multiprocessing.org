@@ -44,12 +44,12 @@ No GIL: SBCL, CCL, LispWorks and ECL threads run Lisp code on all cores, so the 
 *** cl-stack
 | Library                                                                  | Version | Verdict                                                                                                               |
 |--------------------------------------------------------------------------+---------+-----------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/cl-stack-executors][cl-stack-executors]]   | 0.1.0   | Thread pools: ~executor-submit~, ~executor-shutdown~. No futures.                                                     |
+| [[https://github.com/egao1980/cl-stack-executors][cl-stack-executors]]   | 0.2.0   | Thread pools and futures: ~executor-submit~, ~future-value~ (~:timeout~), ~pmap~, ~wait-all~, ~as-completed~.          |
 | [[https://github.com/egao1980/process-protocol][process-protocol]]       | 0.4.1   | Worker processes: ~launch~ / ~wait~, process groups, ~kill :tree~ (the process-pool role).                            |
 | [[https://github.com/egao1980/supervisor-protocol][supervisor-protocol]] | 0.5.0   | Supervised processes with restarts and capped logs.                                                                   |
 | [[https://github.com/egao1980/event-protocol][event-protocol]]           | 0.3.0   | ~submit-promise~: blocking work off the event loop; ~gather~ collects the results, see [[file:asyncio.org][asyncio]]. |
 
-Gap: cl-stack-executors has no futures or ~pmap~; results come back through your own lock or channel. On the loop side event-protocol 0.3.0 gathers ~submit-promise~ results ([[https://github.com/egao1980/event-protocol/issues/26][event-protocol#26]], fixed).
+Fixed on 2026-12-05: cl-stack-executors 0.2.0 has futures, ~pmap~ and ~as-completed~; a timeout signals ~future-timeout~ with restarts ([[https://github.com/egao1980/cl-stack-executors/issues/2][cl-stack-executors#2]]). On the loop side event-protocol 0.3.0 gathers ~submit-promise~ results ([[https://github.com/egao1980/event-protocol/issues/26][event-protocol#26]], fixed).
 
 ** Python to CL examples
 :PROPERTIES:

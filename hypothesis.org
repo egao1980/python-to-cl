@@ -36,7 +36,7 @@ Hypothesis is a Python library for creating unit tests which are simpler to writ
 Testing in general: see [[file:pytest.org][pytest]].
 
 *** cl-stack
-No property-based testing library. [[https://github.com/egao1980/spec-protocol][spec-protocol]] (0.1.1) does model-based testing instead: a ~defspec~ is checked with Quint, and the random traces it generates are replayed against the implementation (the Hypothesis stateful-testing role, from a formal model). The [[https://github.com/egao1980/rove][Rove fork]] (0.11.0) has ~deftest-parametrize~ for fixed tables.
+The [[https://github.com/egao1980/rove][Rove fork]] (0.12.0) has property tests in ~rove/property~: ~gen-*~ generators, ~for-all~ and ~defproperty~, shrinking, seed replay and a deadline. On 15 test cases a failing input shrinks to the same minimal example Hypothesis finds. No example database. It also has ~deftest-parametrize~ for fixed tables. [[https://github.com/egao1980/spec-protocol][spec-protocol]] (0.1.1) does model-based testing: a ~defspec~ is checked with Quint, and the random traces it generates are replayed against the implementation (the Hypothesis stateful-testing role, from a formal model).
 
 ** Python to CL examples
 :PROPERTIES:

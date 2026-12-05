@@ -43,7 +43,7 @@ CL has no async/await. Concurrency is threads, futures, promises or actors.
 |--------------------------------------------------------------------------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/egao1980/event-protocol][event-protocol]]           | 0.3.0   | Event loop protocol: ~defer~, ~sleep*~, ~register-io~, ~submit~, ~wake-call~. ~event-protocol/promises~: ~run-promise~, ~gather~, ~await~ (a promise, ~:timeout~), ~sleep-promise~, ~submit-promise~. |
 | [[https://github.com/egao1980/event-backend-libuv][event-backend-libuv]] | 0.2.3   | Default backend, libuv 1.53 natives through cl-repo. Also ~event-backend-libev~ (Unix), ~event-backend-nio~ (ABCL).                                                                                   |
-| [[https://github.com/egao1980/cl-stack-executors][cl-stack-executors]]   | 0.1.0   | Thread pools for ~submit~ (~run_in_executor~). No futures.                                                                                                                                            |
+| [[https://github.com/egao1980/cl-stack-executors][cl-stack-executors]]   | 0.2.0   | Thread pools for ~submit~ (~run_in_executor~), futures; ~future-promise~ turns a future into a promise.                                                                                               |
 
 Fixed on 2026-11-23: ~await~ takes a promise, ~gather~ and ~run-promise~ exist ([[https://github.com/egao1980/event-protocol/issues/26][event-protocol#26]], event-protocol 0.3.0). Gap: no async/await syntax; callbacks chain with Blackbird.
 
