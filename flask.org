@@ -57,7 +57,7 @@ No CL framework derives validation and OpenAPI from types like FastAPI.
 |----------------------------------------------------------------------------+---------+-------------------------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/egao1980/http-server-protocol][http-server-protocol]] | 0.2.0   | ~serve~ / ~with-server~ for Clack-env apps; backends Hunchentoot (default), Woo, HTTP/2 over TLS. No router.                        |
 | [[https://github.com/egao1980/openapi-protocol][openapi-protocol]]         | 0.1.0   | OpenAPI 3.1 documents from ~defschema~ models, JSON or YAML, served next to the app (~wrap-app~). No request validation or codegen. |
-| [[https://github.com/egao1980/middleware-cors][middleware-cors]]                   | 0.1.0   | Clack middleware; ~cors-handler~ sets the CORS headers as Flask-CORS does (18 matching cases).                                      |
+| [[https://github.com/egao1980/middleware-cors][middleware-cors]]                   | 0.2.1   | Clack middleware; ~cors-handler~ sets the CORS headers per the Fetch spec, decided on policy-protocol.                              |
 | [[https://github.com/egao1980/telemetry-protocol][telemetry-protocol]]     | 0.3.0   | ~render-prometheus~: metrics in Prometheus or OpenMetrics text, SBCL garbage collector stats.                                       |
 | ~sse-backend-clack~, ~ws-protocol~                                         |         | Server-sent events and WebSocket servers.                                                                                           |
 
