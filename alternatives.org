@@ -61,7 +61,7 @@ One line per page. Numbers are PyPI download ranks ([[https://hugovk.github.io/t
 - [[file+emacs:scipy.org][SciPy / statsmodels]] (#95, #570). Weak: Lisp-Stat (distributions, statistics, numerical-utilities) is active; GSLL is dormant since 2018 and needed a CFFI patch to install in 2025; linear-programming, Napa-FFT3.
 - [[file+emacs:sympy.org][SymPy]] (#218). Mature: Maxima is a full CAS written in CL (5.50.0), with maxima-interface for calling it from Lisp.
 - [[file+emacs:matplotlib.org][matplotlib / Plotly]] (#172, #413). Weak: Lisp-Stat plot (Vega-Lite in a browser), gnuplot wrappers (vgplot, eazy-gnuplot, clgplot), cl-matplotlib (Python bridge, new). cl-stack: canvas-protocol SVG charts.
-- [[file+emacs:jupyter.org][Jupyter / IPython]] (#1016, #277). Usable: common-lisp-jupyter (kernel, widgets), maxima-jupyter, icl; SLIME / SLY / org-babel cover much of it.
+- [[file+emacs:jupyter.org][Jupyter / IPython]] (#1016, #277). Usable: common-lisp-jupyter (kernel, widgets), maxima-jupyter, icl; SLIME / SLY / org-babel cover much of it. Gaps: no cl-stack notebook. cl-stack: repl-protocol 0.4.1 drives Lisp, Python, Node.js, shell and PowerShell sessions from Lisp (repl-backend-python 0.1.1 and the other new backends are alpha).
 - [[file+emacs:redis.org][redis-py]] (#140). Usable: cl-redis (full command set, RESP2, 2025-02); cl-redis-kit (new). cl-stack: cache-protocol + RESP3 backend (connects by URL, AUTH, TLS), cache commands only.
 - [[file+emacs:cachetools.org][cachetools / functools.lru_cache]] (#127). Usable: function-cache (LRU, TTL), fare-memoization; a memo macro is a few lines.
 

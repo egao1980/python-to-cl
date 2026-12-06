@@ -42,12 +42,13 @@ A Lisp image is interactive already: SLIME / SLY, Lem and Emacs org-babel (these
 The 2023–2024 review has a section on Jupyter; [[https://aliquote.org/post/cl-tooling-in-2025/][Common Lisp tooling in 2025]] reports that common-lisp-jupyter needed a CFFI patch to install and then worked with Quarto.
 
 *** cl-stack
-No notebook. Two related pieces:
+No notebook. Related pieces:
 
 | Library                                                          | Version | Verdict                                                                                                                                                        |
 |------------------------------------------------------------------+---------+----------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/egao1980/canvas-protocol][canvas-protocol]] | 0.1.1   | Live HTML views of a running image: ~render~ is the ~_repr_html_~ of a class, charts, forms, ~freeze~ to static HTML. Jupyter is its stated prior art.         |
-| [[https://github.com/egao1980/repl-protocol][repl-protocol]]     | 0.2.9   | Drives a live image over Swank / Slynk: eval, debugger, inspector (what a kernel does); used by [[https://github.com/egao1980/lisp-mcp][lisp-mcp]] for agents. |
+| [[https://github.com/egao1980/repl-protocol][repl-protocol]] | 0.4.1 | Drives a live session: eval, debugger, inspector, trace (what a kernel does). Each connection reports its capabilities. Backends for Swank / Slynk images, Python, Node.js and browser pages, shells and PowerShell; the four non-Lisp ones are new and alpha. [[https://github.com/egao1980/lisp-mcp][lisp-mcp]] uses the Lisp backends for agents. |
+| [[https://github.com/egao1980/repl-backend-python][repl-backend-python]] | 0.1.1 | A Python session driven from Lisp: an error keeps its frames, you fix the function and retry; ~breakpoint()~ stops can be stepped. Values come back as text. Alpha. |
 
 ** Python to CL examples
 :PROPERTIES:
@@ -77,6 +78,37 @@ class Point:
 
 #+RESULTS:
 : <p><b>Point</b>(1, 2)</p><figure data-chart="scatter"><svg id="chart-points" viewBox="0 0 640 360" role="img" aria-la...
+
+*** A Python session from Lisp
+repl-backend-python 0.1.1 (alpha) starts ~python3~ and talks to a small helper in it. From its README, not run here:
+#+begin_src lisp :eval no
+(asdf:load-system "repl-backend-python")
+(asdf:load-system "process-backend-uiop")
+(process-backend-uiop:use-uiop-process-backend)
+
+(defvar *py* (stack-repl:repl-spawn (repl-backend-python:make-python-backend)))
+
+(stack-repl:repl-eval *py* "x = 41")
+(stack-repl:repl-eval *py* "x + 1")              ; → #<EVAL-RESULT 42>
+
+(stack-repl:repl-compile-string *py* "def ratio(a, b):
+    return a / b")
+
+(stack-repl:repl-eval *py* "ratio(1, 0) + 1")
+;; → #<PYTHON-DEBUGGER-STATE level 1 thread MainThread: ZeroDivisionError: division by zero>
+;;   restarts: 0 ABORT, 1 RETRY
+
+(stack-repl:repl-frame-locals *py* 0)       ; a = 1, b = 0
+
+;; fix the function while the stop is open
+(stack-repl:repl-compile-string *py* "def ratio(a, b):
+    return a / b if b else 0")
+
+(stack-repl:repl-invoke-restart *py* 1)     ; RETRY → #<EVAL-RESULT 1>
+(stack-repl:repl-disconnect *py* :kill t)
+#+end_src
+
+The same calls work on a Lisp image, Node.js, a browser page, a shell and PowerShell. Capability table measured on live sessions: [[https://github.com/egao1980/cl-stack/blob/main/docs/capabilities/repl.md][repl brief]].
 
 *** common-lisp-jupyter
 Not in cl-repo. From its documentation, not run:
