@@ -39,8 +39,8 @@ Pydantic is the most widely used data validation library for Python.
 *** cl-stack
 | Library                                                                    | Version | Verdict                                                                                                                                                    |
 |----------------------------------------------------------------------------+---------+------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/schema-protocol][schema-protocol]]           | 0.2.2   | ~defschema~: CLOS models with types, constraints, defaults, enums, tagged unions, computed fields, ~:extra :forbid~, per-field restarts. ~parse~ / ~dump~. |
-| [[https://github.com/egao1980/schema-protocol-json][schema-protocol-json]] | 0.1.1   | JSON Schema (draft-07) emit and compile. Also ~-xsd~, ~-arrow~, ~-avro~.                                                                                   |
+| [[https://github.com/egao1980/schema-protocol][schema-protocol]]           | 0.2.3   | ~defschema~: CLOS models with types, constraints, defaults, enums, tagged unions, computed fields, ~:extra :forbid~, per-field restarts. ~parse~ / ~dump~. |
+| [[https://github.com/egao1980/schema-protocol-json][schema-protocol-json]] | 0.1.4   | JSON Schema (draft-07) emit and compile. Also ~-xsd~, ~-arrow~, ~-avro~.                                                                                   |
 | [[https://github.com/egao1980/cl-stack-config][cl-stack-config]]           | 0.2.0   | Settings from env, TOML, INI (pydantic-settings role).                                                                                                     |
 
 ** Python to CL examples

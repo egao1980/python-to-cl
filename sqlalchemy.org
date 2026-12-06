@@ -38,7 +38,7 @@ SQLAlchemy is the Python SQL toolkit and Object Relational Mapper that gives app
 *** cl-stack
 | Library                                                    | Version | Verdict                                                                                                                                                      |
 |------------------------------------------------------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/sql-protocol][sql-protocol]] | 0.1.0   | Connections, transactions, pools over SQLite3 and PostgreSQL backends (Engine role).                                                                         |
+| [[https://github.com/egao1980/sql-protocol][sql-protocol]] | 0.3.0   | Connections, transactions, pools over SQLite3 and PostgreSQL backends (Engine role).                                                                         |
 | [[https://github.com/egao1980/sql-query][sql-query]]       | 0.2.0   | CLOS SQL AST (Core role): DML, DDL, fragments; dialects for SQLite3, PostgreSQL, CSV files.                                                                  |
 | [[https://github.com/egao1980/sql-orm][sql-orm]]           | 0.4.0   | ~defmodel~, ~persist~, ~select-instances~, relations, computed fields, schema snapshots and diffs, reflection (SQLite, PostgreSQL, DuckDB). No identity map. |
 | [[https://github.com/egao1980/sql-migrate][sql-migrate]]   | 0.2.1   | Alembic-style revisions over sql-orm schema ops; linear history.                                                                                             |

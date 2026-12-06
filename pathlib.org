@@ -39,7 +39,7 @@ CL has pathnames in the standard. They are portable and awkward (~:name~ / ~:typ
 *** cl-stack
 | Library                                                            | Version | Verdict                                                                                                                                                                                                                                                                                 |
 |--------------------------------------------------------------------+---------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/cl-stack-pathlib][cl-stack-pathlib]] | 0.10.0  | pathlib as CLOS: path values bound to a filesystem (local, memory, read-only ~zip://~). ~join~, ~stem~, ~suffix~, ~glob~, ~rglob~, ~walk~ (gitignore aware), ~read-text~, atomic writes, ~stat~, SHA-256, ~copytree~, ~rmtree~, ~which~, temp files. Restarts such as ~create-parents~. |
+| [[https://github.com/egao1980/cl-stack-pathlib][cl-stack-pathlib]] | 0.10.3  | pathlib as CLOS: path values bound to a filesystem (local, memory, read-only ~zip://~). ~join~, ~stem~, ~suffix~, ~glob~, ~rglob~, ~walk~ (gitignore aware), ~read-text~, atomic writes, ~stat~, SHA-256, ~copytree~, ~rmtree~, ~which~, temp files. Restarts such as ~create-parents~. |
 
 ** Python to CL examples
 :PROPERTIES:

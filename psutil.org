@@ -33,7 +33,7 @@ psutil (process and system utilities) is a cross-platform library for retrieving
 | [[https://www.sbcl.org/manual/][SBCL]]                         |             | ~sb-posix~, ~sb-ext:*runtime-pathname*~, ~sb-kernel:dynamic-usage~, ~room~: this image only. Built in.                                                                                                                                                      |
 
 *** cl-stack
-No system monitoring. [[https://github.com/egao1980/process-protocol][process-protocol]] (0.4.1) knows the processes it starts (~process-pid~, process groups, ~kill :tree~); [[https://github.com/egao1980/supervisor-protocol][supervisor-protocol]] (0.5.0) keeps state for supervised units.
+[[https://github.com/egao1980/sysinfo-protocol][sysinfo-protocol]] (0.1.1) has the psutil role: ~cpu-count~, ~cpu-percent~, ~virtual-memory~, ~swap-memory~, ~disk-usage~, ~net-io-counters~, ~boot-time~, ~pids~, ~process-info~, ~process-iterate~. Backends for macOS, Linux and Windows (0.1.0, 2026-12-06) set ~*sysinfo-backend*~ when loaded; tests compare with psutil on the same machine. Gaps: no sensors, battery, users or GPU (machine-state has them); alpha. [[https://github.com/egao1980/process-protocol][process-protocol]] (0.4.2) knows the processes it starts (~process-pid~, process groups, ~kill :tree~); [[https://github.com/egao1980/supervisor-protocol][supervisor-protocol]] (0.5.0) keeps state for supervised units.
 
 ** Python to CL examples
 :PROPERTIES:

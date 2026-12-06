@@ -42,7 +42,7 @@ The 2024 community survey: FiveAM 28%, Parachute 11%, Rove/Prove 7%, Fiasco 2%, 
 *** cl-stack
 | Library                                             | Version | Verdict                                                                                                                                                                                                                                            |
 |-----------------------------------------------------+---------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/rove][egao1980/rove]] | 0.12.0  | The ~rove~ in cl-repo. Rove plus pytest features: ~deftest-parametrize~, ~deffixture~ (test / suite / session scope), ~:marks~ selection, per-test ~:timeout~, failure diffs, JUnit XML, CI shards; property tests in ~rove/property~ (see [[file:hypothesis.org][Hypothesis]]). Open upstream as fukamachi/rove #76, #78, #79. |
+| [[https://github.com/egao1980/rove][egao1980/rove]] | 0.12.2  | The ~rove~ in cl-repo. Rove plus pytest features: ~deftest-parametrize~, ~deffixture~ (test / suite / session scope), ~:marks~ selection, per-test ~:timeout~, failure diffs, JUnit XML, CI shards; property tests in ~rove/property~ (see [[file:hypothesis.org][Hypothesis]]). Open upstream as fukamachi/rove #76, #78, #79. |
 
 ** Python to CL examples
 :PROPERTIES:

@@ -35,7 +35,7 @@ A Python library for the Docker Engine API. It lets you do anything the docker c
 |--------------------------------------------------------------------------------+---------+---------------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/egao1980/compute-protocol][compute-protocol]]             | 0.4.0   | Sandboxed commands: ~run-sandboxed~ / ~with-sandbox~, network off by default, egress policies, mounts, wall-clock limits. |
 | [[https://github.com/egao1980/compute-backend-podman][compute-backend-podman]] | 0.3.0   | Rootless ~podman run~ / ~exec~, warm sessions, ~cp~, ~build~. ~:program "docker"~ drives Docker with the same arguments.  |
-| [[https://github.com/egao1980/process-protocol][process-protocol]]             | 0.4.1   | The ~docker~ CLI as a subprocess, see [[file:subprocess.org][subprocess]].                                                |
+| [[https://github.com/egao1980/process-protocol][process-protocol]]             | 0.4.2   | The ~docker~ CLI as a subprocess, see [[file:subprocess.org][subprocess]].                                                |
 
 Gaps: no Engine API client: no events, stats or image pushes without the CLI.
 
