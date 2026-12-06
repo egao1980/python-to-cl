@@ -46,7 +46,7 @@ The 2024 community survey: cl-json 23%, jzon 19%, yason 7%, shasht 4%, jonathan 
 | Library                                                                            | Version | Verdict                                                                                       |
 |------------------------------------------------------------------------------------+---------+-----------------------------------------------------------------------------------------------|
 | [[https://github.com/egao1980/json-protocol][json-protocol]] + ~json-backend-jzon~ | 0.3.0   | One ~encode~ / ~decode~ API over jzon (default) or yason. Also used by HTTP, logging, serdes. ~:style :python~ with ~:indent~, ~:sort-keys~, ~:ensure-ascii~ and separators writes the same bytes as ~json.dumps~. |
-| [[https://github.com/egao1980/serdes-protocol][serdes-protocol]]                   | 0.2.2   | JSONL, pull events, one ~:format~ switch for JSON / YAML / CSV / XML.                         |
+| [[https://github.com/egao1980/serdes-protocol][serdes-protocol]]                   | 0.4.0   | JSONL, pull events, one ~:format~ switch for JSON / YAML / CSV / XML.                         |
 
 ** Python to CL examples
 :PROPERTIES:
