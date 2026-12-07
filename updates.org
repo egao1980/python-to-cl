@@ -5,6 +5,14 @@
 
 What changed in the libraries these pages review, newest first. Back to the [[file+emacs:alternatives.org][index]].
 
+* 2026-12-07
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+Every version below is on GHCR.
+
+- Solvers you can check, part 3 ([[https://github.com/egao1980/cl-stack/issues/615][cl-stack#615]]). Quint models now describe how the solvers should behave, and saved traces from those models are replayed against the real code. sat-protocol 0.6.0 models incremental sessions (push, pop, assumptions, models and cores); the same 12 traces replay clean on both SAT backends. sat-backend-cdcl 0.4.0 models the CDCL search and adds ~:trace-hook~, which reports every decide, propagate, conflict, learn, backjump, restart and forget; turning it on changes no answer or statistic. logic-backend-datalog 0.4.3 models incremental updates (DRed); every step of every trace matches a recompute from scratch. The model checker found no bugs in the solvers. Demo: [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/quint-models][harness/quint-models]] ([[https://github.com/egao1980/sat-protocol/issues/13][sat-protocol#13]], [[https://github.com/egao1980/sat-backend-cdcl/issues/6][sat-backend-cdcl#6]], [[https://github.com/egao1980/logic-backend-datalog/issues/10][logic-backend-datalog#10]]). Open: an empty clause under a push level breaks the session replay ([[https://github.com/egao1980/sat-protocol/issues/18][sat-protocol#18]]); the CDCL and DRed replays are only reachable through the test systems ([[https://github.com/egao1980/sat-backend-cdcl/issues/9][sat-backend-cdcl#9]], [[https://github.com/egao1980/logic-backend-datalog/issues/16][logic-backend-datalog#16]]).
+
 * 2026-12-06
 :PROPERTIES:
 :UNNUMBERED: t
