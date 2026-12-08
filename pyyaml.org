@@ -36,7 +36,7 @@ PyYAML is a YAML parser and emitter for Python.
 *** cl-stack
 | Library                                                      | Version | Verdict                                                                                                                                                                        |
 |--------------------------------------------------------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/yaml-protocol][yaml-protocol]] | 0.4.0   | Pure Lisp YAML 1.2 parse and emit. Passes the yaml-test-suite, parsing and emitting. Anchors keep identity, ~<<~ merges. Same Lisp mapping as ~json-protocol~. Custom tags: kept for round-trip, and handlers like PyYAML's ~add_constructor~ / ~add_representer~. |
+| [[https://github.com/egao1980/yaml-protocol][yaml-protocol]] | 0.5.0   | Pure Lisp YAML 1.2 parse and emit. Passes the yaml-test-suite, parsing and emitting. Anchors keep identity, ~<<~ merges. Same Lisp mapping as ~json-protocol~. Custom tags: kept for round-trip, and handlers like PyYAML's ~add_constructor~ / ~add_representer~. |
 
 Output ends with a newline, and strings starting with ~-~, ~?~, ~%~, ~@~ or a backquote, or that YAML 1.1 reads as something else, are quoted, so PyYAML reads them back. The encoder round-trips all 274 yaml-test-suite values. Gaps: none open.
 
@@ -87,6 +87,42 @@ A handler for one tag:
 : ")
 
 Tags are matched by their full name: ~!!binary~ and ~tag:yaml.org,2002:binary~ are the same tag, and ~%TAG~ directives are applied.
+
+Since 0.5.0 a tagged scalar is written back in the style it was read in (plain, quoted, ~|~ or ~>~), and keys that are lists or mappings are written as ~? key~, as PyYAML does:
+#+begin_src lisp
+(yaml-protocol:encode
+ (yaml-protocol:decode
+  (format nil "Name: !Sub |~%  ${AWS::StackName}~%  data~%Id: !Ref 'x: y'~%? !Pt [1, 2]~%: corner~%")))
+#+end_src
+
+#+RESULTS:
+: "Id: !Ref 'x: y'
+: Name: !Sub |
+:   ${AWS::StackName}
+:   data
+: ? !Pt
+:   - 1
+:   - 2
+: : corner
+: "
+
+A node that refers to itself needs its object before its content, like PyYAML's two-step constructor (~yield obj~, then fill it). Register ~:make~ and ~:fill~ instead of ~:decode~. A plain ~:decode~ handler on such a node signals ~yaml-tag-error~, as PyYAML signals "found unconstructable recursive node".
+#+begin_src lisp
+(defstruct node name next)
+
+(yaml-protocol:register-yaml-tag "!Node"
+  :make (lambda (tag) (declare (ignore tag)) (make-node))
+  :fill (lambda (n content tag)
+          (declare (ignore tag))
+          (setf (node-name n) (gethash "name" content)
+                (node-next n) (gethash "next" content))))
+
+(let ((n (yaml-protocol:decode "&a !Node {name: loop, next: *a}")))
+  (list (node-name n) (eq n (node-next n))))
+#+end_src
+
+#+RESULTS:
+: ("loop" T)
 
 *** Speed and the test suite
 Parsing only. [[https://github.com/yaml/yaml-test-suite][yaml-test-suite]] data-2022-01-17, 402 cases: a parser passes a valid case when its documents equal ~in.json~ (floats to 1e-6), and an invalid case when it signals. 29 cases have neither file and are not scored.
