@@ -36,16 +36,64 @@ PyYAML is a YAML parser and emitter for Python.
 *** cl-stack
 | Library                                                      | Version | Verdict                                                                                                                                                                        |
 |--------------------------------------------------------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/yaml-protocol][yaml-protocol]] | 0.3.3   | Pure Lisp YAML 1.2 parse and emit. Passes the yaml-test-suite, parsing and emitting. Anchors keep identity, ~<<~ merges. Same Lisp mapping as ~json-protocol~. No custom tags. |
+| [[https://github.com/egao1980/yaml-protocol][yaml-protocol]] | 0.4.0   | Pure Lisp YAML 1.2 parse and emit. Passes the yaml-test-suite, parsing and emitting. Anchors keep identity, ~<<~ merges. Same Lisp mapping as ~json-protocol~. Custom tags: kept for round-trip, and handlers like PyYAML's ~add_constructor~ / ~add_representer~. |
 
 Output ends with a newline, and strings starting with ~-~, ~?~, ~%~, ~@~ or a backquote, or that YAML 1.1 reads as something else, are quoted, so PyYAML reads them back. The encoder round-trips all 274 yaml-test-suite values. Gaps: none open.
+
+*** Custom tags
+PyYAML's ~add_constructor~ / ~add_representer~, and files with tags such as CloudFormation's ~!Ref~ / ~!GetAtt~ or Home Assistant's ~!secret~:
+#+begin_src python
+class Ref:
+    def __init__(self, name): self.name = name
+
+yaml.add_constructor("!Ref", lambda loader, node: Ref(loader.construct_scalar(node)), Loader=yaml.SafeLoader)
+yaml.add_representer(Ref, lambda dumper, r: dumper.represent_scalar("!Ref", r.name), Dumper=yaml.SafeDumper)
+#+end_src
+
+yaml-protocol keeps every tag that isn't a JSON type. Unregistered tags stay as ~yaml-tagged~ values, so a template you didn't write handlers for still comes back the same. ~decode~ returns two values: the tagged graph, and the plain JSON graph with no tags.
+#+begin_src lisp :exports source :results silent
+(asdf:load-system "yaml-protocol")
+#+end_src
+
+#+begin_src lisp
+(multiple-value-bind (typed raw)
+    (yaml-protocol:decode (format nil "Bucket: !Ref MyBucket~%Arn: !GetAtt [Role, Arn]"))
+  (list (yaml-protocol:encode typed) (gethash "Arn" raw)))
+#+end_src
+
+#+RESULTS:
+: ("Arn: !GetAtt
+:   - Role
+:   - Arn
+: Bucket: !Ref MyBucket
+: "
+:  #("Role" "Arn"))
+
+A handler for one tag:
+#+begin_src lisp
+(defstruct ref name)
+
+(yaml-protocol:register-yaml-tag "!Ref"
+  :decode (lambda (content tag) (declare (ignore tag)) (make-ref :name content))
+  :encode #'ref-name
+  :type 'ref)
+
+(let ((v (yaml-protocol:decode "!Ref MyBucket")))
+  (list v (yaml-protocol:encode v)))
+#+end_src
+
+#+RESULTS:
+: (#S(REF :NAME "MyBucket") "!Ref MyBucket
+: ")
+
+Tags are matched by their full name: ~!!binary~ and ~tag:yaml.org,2002:binary~ are the same tag, and ~%TAG~ directives are applied.
 
 *** Speed and the test suite
 Parsing only. [[https://github.com/yaml/yaml-test-suite][yaml-test-suite]] data-2022-01-17, 402 cases: a parser passes a valid case when its documents equal ~in.json~ (floats to 1e-6), and an invalid case when it signals. 29 cases have neither file and are not scored.
 
 | Parser              | Valid (279) | Invalid refused (94) |
 |---------------------+-------------+----------------------|
-| yaml-protocol 0.3.3 |         279 |                   94 |
+| yaml-protocol 0.4.0 |         279 |                   94 |
 | nyaml               |         274 |                   94 |
 | yamson              |         163 |                   36 |
 
