@@ -30,15 +30,38 @@ PyYAML is a YAML parser and emitter for Python.
 | Library                                          | Last commit | Verdict                                                                                   |
 |--------------------------------------------------+-------------+-------------------------------------------------------------------------------------------|
 | [[https://github.com/eudoxia0/cl-yaml][cl-yaml]] | 2022-10     | libyaml binding; parse and emit. Archived on GitHub. Needs the C library. Not in cl-repo. |
-| [[https://github.com/bohonghuang/yamson][yamson]] | 2026-05     | Pure Lisp YAML 1.2 parser, plus a fast JSON mode; streaming input. Parse only. Fast: a 300-line file in under a second, where nyaml took tens of seconds ([[https://github.com/egao1980/python-to-cl/issues/9][#9]]). Apache-2.0. Not in cl-repo. |
-| [[https://github.com/jasom/nyaml][nyaml]]        | 2026-05     | Pure Lisp YAML 1.2 parser. Parse only. Slow on larger files ([[https://github.com/egao1980/python-to-cl/issues/9][#9]]). Not in cl-repo. |
+| [[https://github.com/bohonghuang/yamson][yamson]] | 2026-05     | Pure Lisp YAML 1.2 parser, plus a fast JSON mode; streaming input. Parse only. Fast (below), but it passes 163 of 279 valid yaml-test-suite cases and refuses 36 of 94 invalid ones. Its parse error is not an ~error~, so ~(handler-case … (error …))~ misses it. Apache-2.0. Not in cl-repo; in Quicklisp. |
+| [[https://github.com/jasom/nyaml][nyaml]]        | 2026-05     | Pure Lisp YAML 1.2 parser. Parse only. Accurate (274 of 279, 94 of 94) but slow: 2.3 s for a 265-line file. In Quicklisp, not in cl-repo. |
 
 *** cl-stack
 | Library                                                      | Version | Verdict                                                                                                                                                                        |
 |--------------------------------------------------------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/yaml-protocol][yaml-protocol]] | 0.3.0   | Pure Lisp YAML 1.2 parse and emit. Passes the yaml-test-suite, parsing and emitting. Anchors keep identity, ~<<~ merges. Same Lisp mapping as ~json-protocol~. No custom tags. |
+| [[https://github.com/egao1980/yaml-protocol][yaml-protocol]] | 0.3.3   | Pure Lisp YAML 1.2 parse and emit. Passes the yaml-test-suite, parsing and emitting. Anchors keep identity, ~<<~ merges. Same Lisp mapping as ~json-protocol~. No custom tags. |
 
 Output ends with a newline, and strings starting with ~-~, ~?~, ~%~, ~@~ or a backquote, or that YAML 1.1 reads as something else, are quoted, so PyYAML reads them back. The encoder round-trips all 274 yaml-test-suite values. Gaps: none open.
+
+*** Speed and the test suite
+Parsing only. [[https://github.com/yaml/yaml-test-suite][yaml-test-suite]] data-2022-01-17, 402 cases: a parser passes a valid case when its documents equal ~in.json~ (floats to 1e-6), and an invalid case when it signals. 29 cases have neither file and are not scored.
+
+| Parser              | Valid (279) | Invalid refused (94) |
+|---------------------+-------------+----------------------|
+| yaml-protocol 0.3.3 |         279 |                   94 |
+| nyaml               |         274 |                   94 |
+| yamson              |         163 |                   36 |
+
+yamson's misses are mostly line folding and tabs in quoted and multi-line scalars; it also reads a comment-only file as one null document.
+
+Speed: a generated config (a list of services with nested maps, lists, flow mappings, block text), median of several runs, SBCL 2.6.11 and Python 3.15 on an Apple M-series Mac. Every result equals PyYAML's.
+
+| Parser                            | 265 lines, 7 KB | 3.9k lines, 100 KB | 98k lines, 2.6 MB |
+|-----------------------------------+-----------------+--------------------+-------------------|
+| yaml-protocol 0.3.3               | 0.27 ms         | 3.7 ms             | 92 ms             |
+| yamson                            | 0.90 ms         | 3.6 ms             | 75 ms             |
+| nyaml                             | 2,270 ms        | 34,400 ms          | not run (~15 min) |
+| PyYAML 6.0.4 ~CSafeLoader~ (libyaml) | 0.71 ms      | 11.6 ms            | 430 ms            |
+| PyYAML 6.0.4 ~SafeLoader~         | 5.7 ms          | 89 ms              | 2,470 ms          |
+
+The run found a yaml-protocol bug: it sized every mapping by the file length, so the 2.6 MB file ran out of an 8 GB heap. 0.3.3 fixes it ([[https://github.com/egao1980/yaml-protocol/issues/15][yaml-protocol#15]]). Thanks to vindarel for the nudge ([[https://github.com/egao1980/python-to-cl/issues/9][#9]]).
 
 ** Python to CL examples
 :PROPERTIES:

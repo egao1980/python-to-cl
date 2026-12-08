@@ -40,7 +40,7 @@ One line per page. Numbers are PyPI download ranks ([[https://hugovk.github.io/t
 
 ** Data formats and validation
 - [[file+emacs:json.org][json / orjson]] (stdlib, #152). Mature: jzon (v1.1.4; correct, safe, fast), shasht, yason, jsown, st-json. cl-json, the most used, last changed 2022-05 and reads ~[]~, ~{}~, ~null~, ~false~ all as ~nil~.
-- [[file+emacs:pyyaml.org][PyYAML]] (#12). Gaps: cl-yaml (libyaml binding) is archived; yamson and nyaml (pure Lisp) only parse, and yamson is the fast one.
+- [[file+emacs:pyyaml.org][PyYAML]] (#12). Gaps: cl-yaml (libyaml binding) is archived; yamson and nyaml (pure Lisp) only parse: yamson is fast but fails a third of the yaml-test-suite, nyaml is accurate but thousands of times slower. cl-stack: yaml-protocol 0.3.3 passes the whole suite at yamson's speed.
 - [[file+emacs:pydantic.org][Pydantic]] (#18). Gaps: json-mop checks slot types, no constraints; clavier validates, no models; json-schema is dormant.
 - [[file+emacs:lxml.org][lxml / Beautiful Soup]] (#81, #110). Mature: Plump with CLSS and lQuery (the Beautiful Soup role), CXML (validating; XPath through Plexippus), xmls. cl-html5-parser is archived.
 - [[file+emacs:csv.org][csv]] (stdlib). Mature: cl-csv (the usual pick), fare-csv; cl-duckdb for big files. cl-stack: csv-protocol (dialects, streaming), sql-query-csv.
