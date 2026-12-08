@@ -36,9 +36,23 @@ PyYAML is a YAML parser and emitter for Python.
 *** cl-stack
 | Library                                                      | Version | Verdict                                                                                                                                                                        |
 |--------------------------------------------------------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/yaml-protocol][yaml-protocol]] | 0.5.0   | Pure Lisp YAML 1.2 parse and emit. Passes the yaml-test-suite, parsing and emitting. Anchors keep identity, ~<<~ merges. Same Lisp mapping as ~json-protocol~. Custom tags: kept for round-trip, and handlers like PyYAML's ~add_constructor~ / ~add_representer~. |
+| [[https://github.com/egao1980/yaml-protocol][yaml-protocol]] | 0.6.0   | Pure Lisp YAML 1.2 parse and emit. Passes the yaml-test-suite, parsing and emitting. Anchors keep identity, ~<<~ merges. Same Lisp mapping as ~json-protocol~. Custom tags: kept for round-trip, and handlers like PyYAML's ~add_constructor~ / ~add_representer~. |
 
 Output ends with a newline, and strings starting with ~-~, ~?~, ~%~, ~@~ or a backquote, or that YAML 1.1 reads as something else, are quoted, so PyYAML reads them back. The encoder round-trips all 274 yaml-test-suite values. Gaps: none open.
+
+*** Key order
+PyYAML loads mappings into ~dict~s, which keep the file's order; ~yaml.dump~ sorts keys unless you pass ~sort_keys=False~.
+
+yaml-protocol decodes to hash-tables and writes their keys sorted. With ~:ordered t~ it decodes to [[https://github.com/slburson/fset][FSet]] ~replay-map~s, which keep the file's order, and ~encode~ writes them in that order. Decoding is about 16% slower that way.
+#+begin_src lisp
+(let ((v (yaml-protocol:decode (format nil "zeta: 1~%alpha: 2~%") :ordered t)))
+  (list (fset:lookup v "alpha") (yaml-protocol:encode v)))
+#+end_src
+
+#+RESULTS:
+: (2 "zeta: 1
+: alpha: 2
+: ")
 
 *** Custom tags
 PyYAML's ~add_constructor~ / ~add_representer~, and files with tags such as CloudFormation's ~!Ref~ / ~!GetAtt~ or Home Assistant's ~!secret~:
