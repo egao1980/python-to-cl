@@ -50,7 +50,7 @@ Reading only:
 | [[https://github.com/egao1980/doc-extract-backend-libreoffice][doc-extract-backend-libreoffice]] | 0.1.0   | Converts other office formats with LibreOffice, in a sandbox, then extracts.                                                                                                                                                  |
 | [[https://github.com/egao1980/csv-protocol][csv-protocol]]                                       | 0.1.0   | CSV in Excel's dialects (~:excel~, ~:excel-eu~); see [[file:csv.org][csv]].                                                                                                                                                   |
 
-Fixed on 2026-11-23: XLSX worksheets are read and DOCX table cells kept apart ([[https://github.com/egao1980/doc-extract-protocol/issues/6][doc-extract-protocol#6]], doc-extract-protocol 0.4.0 on compression-protocol 0.5.1). Fixed on 2026-12-03: XLSX number formats and dates, DOCX lists, headers, footers and core properties ([[https://github.com/egao1980/doc-extract-protocol/issues/7][doc-extract-protocol#7]], doc-extract-protocol 0.5.0). Gap: no ~.xlsx~ / ~.docx~ writing.
+Gap: no ~.xlsx~ / ~.docx~ writing.
 
 ** Python to CL examples
 :PROPERTIES:

@@ -49,7 +49,7 @@ No GIL: SBCL, CCL, LispWorks and ECL threads run Lisp code on all cores, so the 
 | [[https://github.com/egao1980/supervisor-protocol][supervisor-protocol]] | 0.5.0   | Supervised processes with restarts and capped logs.                                                                   |
 | [[https://github.com/egao1980/event-protocol][event-protocol]]           | 0.4.0   | ~submit-promise~: blocking work off the event loop; ~gather~ collects the results, see [[file:asyncio.org][asyncio]]. |
 
-Fixed on 2026-12-05: cl-stack-executors 0.2.0 has futures, ~pmap~ and ~as-completed~; a timeout signals ~future-timeout~ with restarts ([[https://github.com/egao1980/cl-stack-executors/issues/2][cl-stack-executors#2]]). On the loop side event-protocol 0.3.0 gathers ~submit-promise~ results ([[https://github.com/egao1980/event-protocol/issues/26][event-protocol#26]], fixed).
+cl-stack-executors 0.2.0 has futures, ~pmap~ and ~as-completed~; a timeout signals ~future-timeout~ with restarts. On the loop side event-protocol gathers ~submit-promise~ results.
 
 ** Python to CL examples
 :PROPERTIES:

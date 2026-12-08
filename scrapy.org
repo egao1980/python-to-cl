@@ -47,7 +47,7 @@ Static pages are easy: an HTTP client plus Plump and lQuery. Browser automation 
 | [[https://github.com/egao1980/websearch-protocol][websearch-protocol]]                                                      | 0.1.1        | ~search-web~ (SearXNG) and ~fetch-page~.                                                                                                                                                                                                     |
 | [[https://github.com/egao1980/html-protocol][html-protocol]] + [[https://github.com/egao1980/cl-stack-http][cl-stack-http]] | 0.1.2, 0.2.0 | Fetch and select, for static pages.                                                                                                                                                                                                          |
 
-Fixed on 2026-11-23 in browser-protocol 0.2.0: it starts a browser, matches CDP replies by id and ~navigate~ waits for the page ([[https://github.com/egao1980/browser-protocol/issues/2][browser-protocol#2]]); Chrome's JSON and base64 go through json-protocol and encoding-protocol ([[https://github.com/egao1980/browser-protocol/issues/1][browser-protocol#1]]). Gap: no crawler: scheduling, ~robots.txt~, throttling.
+Gap: no crawler: scheduling, ~robots.txt~, throttling.
 
 ** Python to CL examples
 :PROPERTIES:

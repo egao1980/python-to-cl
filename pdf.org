@@ -41,7 +41,7 @@ pypdf is a free and open-source pure-python PDF library capable of splitting, me
 | [[https://github.com/egao1980/doc-extract-protocol][doc-extract-protocol]]       | 0.4.0   | The block model the PDF backend fills; also DOCX, XLSX, HTML ([[file:openpyxl.org][openpyxl]]).                                                          |
 | [[https://github.com/egao1980/doc-extract-render-pdf][doc-extract-render-pdf]]   | 0.1.0   | Renders an extracted document to PDF through headless Chrome (~browser-protocol:print-pdf~, see [[file:scrapy.org][Playwright]]).                        |
 
-Fixed on 2026-11-23: the default backend reads unencrypted files with no password ([[https://github.com/egao1980/doc-extract-backend-pdf/issues/9][doc-extract-backend-pdf#9]], 0.1.5). Gaps: no PDF writer in cl-stack (output goes through Chrome; cl-pdf writes, below); no merge, split or encryption. Since doc-extract-backend-pdf 0.2.1 (2026-12-01), PDFium calls are serialized, so extracting from several threads at once is safe; they run one at a time ([[https://github.com/egao1980/doc-extract-backend-pdf/issues/17][doc-extract-backend-pdf#17]]).
+PDFium calls are serialized, so extracting from several threads at once is safe; they run one at a time. Gaps: no PDF writer in cl-stack (output goes through Chrome; cl-pdf writes, below); no merge, split or encryption.
 
 ** Python to CL examples
 :PROPERTIES:
