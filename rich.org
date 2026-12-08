@@ -56,7 +56,7 @@ The 2023–2024 review highlights cl-ansi-term's tables. "tui" is among the libr
 | [[https://github.com/egao1980/tui-markdown][tui-markdown]]                 | 0.2.1   | Markdown and diffs to styled terminal lines, streaming (~rich.markdown~).                                                                                          |
 | [[https://github.com/egao1980/terminal-protocol][terminal-protocol]]       | 0.2.0   | Headless terminal emulator (libghostty-vt or pure Lisp).                                                                                                           |
 
-Gaps: the widget set (text input, lists, dialogs) has a contract and tests but no implementation yet; no progress bar or table helpers.
+~tui-protocol/widgets~ (0.2.0) has text input with history and completion, a scrolling viewport, select lists, confirm dialogs, a spinner and a status line. Gaps: no progress bar or table helpers ([[https://github.com/egao1980/tui-protocol/issues/6][tui-protocol#6]]).
 
 ** Python to CL examples
 :PROPERTIES:
