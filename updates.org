@@ -5,6 +5,13 @@
 
 What changed in the libraries these pages review, newest first. Back to the [[file+emacs:alternatives.org][index]].
 
+* 2026-12-08
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+- New page: [[file+emacs:webui.org][htmx / React / Streamlit]]. htmx from Hunchentoot + CL-WHO, React components from Parenscript, CLOG for the NiceGUI shape, and cl-stack's view functions served as htmx pages and fragments (canvas-protocol 0.5.0, rpc-backend-htmx 0.7.0). Gaps: no maintained React bindings, no Streamlit or Gradio.
+- [[file+emacs:jinja2.org][Jinja]]: CL-WHO is in cl-repo (v1.1.5).
+
 * 2026-12-07
 :PROPERTIES:
 :UNNUMBERED: t
