@@ -78,14 +78,7 @@ def search(q: str = ""):
 (asdf:load-system "hunchentoot")
 (asdf:load-system "cl-who")
 (asdf:load-system "parenscript")
-(asdf:load-system "cl-stack-http")
-(asdf:load-system "http-backend-async")
-(asdf:load-system "event-backend-libuv")
-
-(defpackage #:webui-demo
-  (:use #:cl)
-  (:local-nicknames (#:http #:cl-stack-http)))
-(in-package #:webui-demo)
+(asdf:load-system "dexador")
 #+end_src
 
 #+begin_src lisp :results silent
@@ -107,9 +100,8 @@ def search(q: str = ""):
 #+end_src
 
 #+begin_src lisp
-(list (http:response-text (http:get "http://127.0.0.1:4251/search"))
-      (http:response-text (http:get "http://127.0.0.1:4251/search?q=ap"
-                                    :headers '(("HX-Request" . "true")))))
+(list (dex:get "http://127.0.0.1:4251/search")
+      (dex:get "http://127.0.0.1:4251/search?q=ap" :headers '(("HX-Request" . "true"))))
 #+end_src
 
 #+RESULTS:
@@ -178,6 +170,14 @@ A view function, served with htmx. The button posts to the same function with ~n
 #+begin_src lisp :exports source :results silent
 (asdf:load-system "rpc-backend-htmx/canvas")
 (asdf:load-system "http-server-backend-hunchentoot")
+(asdf:load-system "cl-stack-http")
+(asdf:load-system "http-backend-async")
+(asdf:load-system "event-backend-libuv")
+
+(defpackage #:webui-demo
+  (:use #:cl)
+  (:local-nicknames (#:http #:cl-stack-http)))
+(in-package #:webui-demo)
 #+end_src
 
 #+begin_src lisp :results silent
