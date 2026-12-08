@@ -46,7 +46,7 @@ Shared caches: see [[file:redis.org][redis-py]] (also cl-memcached).
 |----------------------------------------------------------------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/egao1980/cache-protocol][cache-protocol]] | 0.2.0   | ~cache-get~ / ~cache-put~ (~:ttl~) / ~cache-delete~ / ~cache-incr~ / ~cache-cas~; in-memory TTL cache on a monotonic clock, atomic ~incr~ / ~cas~; Redis backend. |
 
-Fixed on 2026-11-23: sub-second TTLs, atomic ~cache-incr~ / ~cache-cas~, ~incr~ keeps the TTL ([[https://github.com/egao1980/cache-protocol/issues/1][cache-protocol#1]], cache-protocol 0.2.0). Gaps: no LRU or size bound, no memoizing macro.
+Gaps: no LRU or size bound, no memoizing macro.
 
 ** Python to CL examples
 :PROPERTIES:

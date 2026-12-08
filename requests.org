@@ -470,7 +470,7 @@ You can tell Dexador to stop waiting for a connection after ~connect-timeout~ an
 #+RESULTS:
 : (200 5)
 
-cl-stack's ~http-backend-dexador~ 0.2.0 enforces it on HTTPS ([[https://github.com/egao1980/http-backend-dexador/issues/24][http-backend-dexador#24]], fixed), below.
+cl-stack's ~http-backend-dexador~ 0.2.0 enforces it on HTTPS below.
 
 *** Drakma
 Drakma is not in cl-repo. Examples from its documentation, not run.
@@ -491,9 +491,9 @@ Drakma is not in cl-repo. Examples from its documentation, not run.
 *** cl-stack
 https://github.com/egao1980/cl-stack/blob/main/docs/cookbooks/http-client.md
 
-~cl-stack-http~ 0.2.0 returns a response object; its readers and conditions are exported from ~cl-stack-http~ ([[https://github.com/egao1980/cl-stack-http/issues/26][cl-stack-http#26]], fixed).
+~cl-stack-http~ 0.2.0 returns a response object; its readers and conditions are exported from ~cl-stack-http~.
 
-~:auto~ sends blocking calls through Dexador (~http-backend-dexador~) and ~-async~ calls through the libuv backend. ~(with-backend (:async) ...)~ needs no event-loop setup ([[https://github.com/egao1980/cl-stack-http/issues/27][cl-stack-http#27]], fixed). Blocking calls stay on Dexador until the libuv backend is safe from several threads ([[https://github.com/egao1980/cl-stack-http/issues/32][cl-stack-http#32]]).
+~:auto~ sends blocking calls through Dexador (~http-backend-dexador~) and ~-async~ calls through the libuv backend. ~(with-backend (:async) ...)~ needs no event-loop setup. Blocking calls stay on Dexador until the libuv backend is safe from several threads ([[https://github.com/egao1980/cl-stack-http/issues/32][cl-stack-http#32]]).
 
 #+begin_src lisp :exports source :results silent
 (asdf:load-system "cl-stack-http")
@@ -534,7 +534,7 @@ requests.post("https://httpbin.org/post", json={"key": "value"}).json()["json"]
 #+RESULTS:
 : (("key" . "value"))
 
-Form data, request headers, response headers. Dexador sends form posts since http-backend-dexador 0.2.1 ([[https://github.com/egao1980/http-backend-dexador/issues/32][http-backend-dexador#32]], fixed; before, it failed with ~SIMPLE-TYPE-ERROR~). Not re-run here (no network): demo [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/dexador-http][harness/dexador-http]] posts it to a loopback origin, which gets ~key1=value1~.
+Form data, request headers, response headers. Not re-run here (no network): demo [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/dexador-http][harness/dexador-http]] posts it to a loopback origin, which gets ~key1=value1~.
 
 On the async backend:
 #+begin_src lisp
@@ -618,7 +618,7 @@ Redirect history, the number of hops. On 2026-11-23 Dexador's was empty and the 
 #+RESULTS:
 : (0 2)
 
-Fixed in http-backend-dexador 0.2.1: it follows redirects itself and records the hops. Not re-run here (no network); in demo 5 of [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/dexador-http][harness/dexador-http]] two redirects give two hops on Dexador. Both backends pick the method as RFC 9110 says: 301 and 302 turn only POST into GET, 303 everything but HEAD, 307 and 308 keep it (http-backend-async 0.2.31, http-backend-dexador 0.2.4).
+http-backend-dexador follows redirects itself and records the hops. Not re-run here (no network); in demo 5 of [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/dexador-http][harness/dexador-http]] two redirects give two hops on Dexador. Both backends pick the method as RFC 9110 says: 301 and 302 turn only POST into GET, 303 everything but HEAD, 307 and 308 keep it.
 
 Proxies, ~proxies=~ and ~Session.proxies~. A request's ~:proxy~ wins over the session's, the session's over ~http_proxy~ / ~https_proxy~ (cl-stack-http 0.2.1, [[https://github.com/egao1980/cl-stack-http/issues/34][cl-stack-http#34]]). An ~https://~ proxy is reached over TLS on the async backend; Dexador refuses it with ~proxy-tls-unsupported~ ([[https://github.com/egao1980/http-protocol/issues/53][http-protocol#53]]). Not run (needs a proxy); from demo [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/http-facade][harness/http-facade]]:
 #+begin_src lisp :eval no
