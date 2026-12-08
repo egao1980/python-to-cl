@@ -49,7 +49,7 @@ Many options, none dominant. The 2024 survey's free-form answers name GUI more t
 Commercial: LispWorks CAPI and Allegro CL's Common Graphics, both with free editions. The [[https://zenn.dev/g000001/articles/e4eb6ab1c9040f03eafa][2026 Zenn roundup]] calls LispWorks the realistic choice for one desktop app on Windows, macOS and Linux (GTK): Hobbyist licence $750 (64-bit); the free Personal Edition stops after 5 hours and caps the heap. See [[file+emacs:packaging.org][Which implementation]].
 
 *** cl-stack
-No native GUI yet: [[https://github.com/egao1980/ui-protocol][ui-protocol]] 0.2.0 has the contract (an Elm-style program over canvas-protocol components) and a headless backend; the webview and IUP backends come next. Terminal UIs: [[file:rich.org][tui-protocol]]. Browser views of a live image: [[https://github.com/egao1980/canvas-protocol][canvas-protocol]] (0.4.0, htmx, no client JavaScript of its own).
+No native GUI yet: [[https://github.com/egao1980/ui-protocol][ui-protocol]] 0.2.0 has the contract (an Elm-style program over canvas-protocol components) and a headless backend; the webview and IUP backends come next. Terminal UIs: [[file:rich.org][tui-protocol]]. Browser views of a live image: [[https://github.com/egao1980/canvas-protocol][canvas-protocol]] (0.5.0, htmx, no client JavaScript of its own; see [[file:webui.org][htmx / React]]).
 
 ** Python to CL examples
 :PROPERTIES:

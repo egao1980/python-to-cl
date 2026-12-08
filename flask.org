@@ -52,6 +52,8 @@ The 2024 community survey. Web server: Hunchentoot 36%, Clack/Woo 7%, Clack 2%. 
 
 No CL framework derives validation and OpenAPI from types like FastAPI.
 
+htmx, React and Streamlit-style front ends: [[file:webui.org][htmx / React / Streamlit]].
+
 *** cl-stack
 | Library                                                                    | Version | Verdict                                                                                                                             |
 |----------------------------------------------------------------------------+---------+-------------------------------------------------------------------------------------------------------------------------------------|

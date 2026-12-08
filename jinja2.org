@@ -32,7 +32,7 @@ Jinja is a fast, expressive, extensible templating engine.
 | [[https://github.com/mmontone/djula][Djula]]           | 2026-09     | Django templates: inheritance, filters, autoescape, gettext i18n. Closest to Jinja. Not in cl-repo. |
 | [[https://github.com/mmontone/ten][TEN]]               | 2024-07     | Jinja-like syntax with Lisp expressions, compiled to functions. Not in cl-repo.                     |
 | [[https://github.com/ruricolist/spinneret][Spinneret]] | 2026-08     | HTML5 from s-expressions, escapes by default, Markdown, Parenscript. Popular. Not in cl-repo.       |
-| [[https://github.com/edicl/cl-who][CL-WHO]]            | 2025-11     | Classic HTML from s-expressions. No auto-escaping: call ~esc~. Not in cl-repo.                      |
+| [[https://github.com/edicl/cl-who][CL-WHO]]            | 2025-11     | Classic HTML from s-expressions. No auto-escaping: call ~esc~. v1.1.5 in cl-repo.                 |
 | [[https://github.com/kanru/cl-mustache][cl-mustache]]  | 2024-09     | Mustache templates. Not in cl-repo.                                                                 |
 | [[https://shinmera.com/projects/clip][Clip]]           | 2025-11     | Attribute-driven HTML templates on Plump. Moved to Codeberg. Not in cl-repo.                        |
 

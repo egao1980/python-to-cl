@@ -6,7 +6,7 @@ Each page: the Python package's features, the third-party Common Lisp libraries,
 | Area | Pages |
 |------|-------|
 | Use cases | [I want to … → in Common Lisp](usecases.org) |
-| HTTP and web | [Requests](requests.org), [HTTPX / aiohttp](httpx.org), [Flask / FastAPI](flask.org), [boto3](boto3.org), [websockets](websockets.org), [Scrapy / Selenium / Playwright](scrapy.org), [Google Cloud / Azure](cloud.org), [Paramiko](paramiko.org) |
+| HTTP and web | [Requests](requests.org), [HTTPX / aiohttp](httpx.org), [Flask / FastAPI](flask.org), [htmx / React / Streamlit](webui.org), [boto3](boto3.org), [websockets](websockets.org), [Scrapy / Selenium / Playwright](scrapy.org), [Google Cloud / Azure](cloud.org), [Paramiko](paramiko.org) |
 | Data formats | [json / orjson](json.org), [PyYAML](pyyaml.org), [Pydantic](pydantic.org), [lxml / Beautiful Soup](lxml.org), [csv](csv.org), [msgpack / pickle](msgpack.org), [protobuf / gRPC](protobuf.org), [Markdown](markdown.org), [pyparsing / Lark](pyparsing.org), [python-dotenv](dotenv.org) |
 | Text and time | [Dateutil](dateutils.org), [re / regex](regex.org), [Jinja](jinja2.org) |
 | Data | [SQLAlchemy](sqlalchemy.org), [pandas / pyarrow](pandas.org), [NumPy](numpy.org), [SciPy](scipy.org), [SymPy](sympy.org), [matplotlib / Plotly](matplotlib.org), [Jupyter](jupyter.org), [redis-py](redis.org), [cachetools](cachetools.org) |

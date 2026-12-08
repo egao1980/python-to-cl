@@ -1,0 +1,215 @@
+#+TITLE: htmx / React / Streamlit
+#+AUTHOR: Nikolai Matiushev
+#+EMAIL: egao1980@gmail.com
+#+OPTIONS: author:t email:t toc:t
+#+PROPERTY: header-args:lisp  :session *lisp* :exports both :async
+
+* htmx / React / Streamlit
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+https://htmx.org/
+
+https://react.dev/
+
+https://streamlit.io/
+
+Web UIs from Python come in three shapes. The server sends HTML and htmx swaps fragments (django-htmx, FastHTML). A JavaScript front end (React, Vue) talks to a Python JSON API, or Python writes the components (Reflex, ReactPy). Or the whole UI is Python and the framework runs the browser side (Streamlit, Gradio, NiceGUI, Dash).
+
+** Features
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
++ htmx: ~hx-get~ / ~hx-post~ attributes, fragment swaps, ~HX-*~ request and response headers, SSE and WebSocket extensions; django-htmx, FastHTML
++ React: components, hooks, JSX; Python serves the API ([[file:flask.org][Flask / FastAPI]]) or writes the components (Reflex, ReactPy)
++ Streamlit, Gradio, Dash, NiceGUI: a data app or demo from one script, widgets bound to Python values, charts, live updates over a websocket
++ Asset tooling: bundling, CSS frameworks (Tailwind), hot reload
+
+** Common Lisp alternatives
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+htmx needs nothing special: any CL server and HTML generator works, and that is the common route today. Server-driven UIs are the Lisp strength (CLOG, Reblocks), and a live image gives hot reload for free. The React route is weak: Parenscript compiles Lisp to JavaScript, but the React wrappers on top are unmaintained. There is no Streamlit or Gradio.
+
+| Library                                                          | Last commit | Verdict                                                                                                                                                                       |
+|------------------------------------------------------------------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [[https://github.com/rabbibotton/clog][CLOG]]                    | 2026-10     | v2.4. The page is driven from Lisp over a websocket: create elements, bind events, all server side. GUI builder and IDE; plugins for Plotly and others. The NiceGUI shape. Not in cl-repo. |
+| [[https://github.com/40ants/reblocks][Reblocks]]                 | 2026-11     | v0.66.0. Server-side widgets that re-render themselves over AJAX (Weblocks revival). LLGPL licence. Not in cl-repo.                                                           |
+| [[https://github.com/40ants/reblocks-ui2][reblocks-ui2]]         | 2026-11     | Themed (Tailwind) widgets for Reblocks: inputs, charts, CRUD table. Work in progress. Not in cl-repo.                                                                         |
+| [[https://github.com/edicl/cl-who][CL-WHO]]                      | 2025-11     | HTML from s-expressions; htmx attributes are plain keywords. No auto-escaping: call ~esc~. v1.1.5 in cl-repo.                                                                 |
+| [[https://github.com/ruricolist/spinneret][Spinneret]]          | 2026-08     | HTML5 from s-expressions, escapes by default, Parenscript inside. See [[file:jinja2.org][Jinja]]. Not in cl-repo.                                                              |
+| [[https://github.com/biruh/cl-htmx][cl-htmx]]                    | 2024-05     | Macros for htmx endpoints and components. Small (14 stars), quiet. Not in cl-repo.                                                                                            |
+| [[https://gitlab.common-lisp.net/parenscript/parenscript][Parenscript]] | 2025-09 | 2.7.1. Lisp to JavaScript at macro-expansion time, no runtime. Mature, the usual way to write browser code from CL. In cl-repo.                                           |
+| [[https://github.com/helmutkian/cl-react][cl-react]]             | 2020-11     | React helpers for Parenscript (JSX-like ~psx~ forms). Unmaintained; [[https://github.com/michaeljforster-zz/panic][Panic]] (2016) and [[https://github.com/jasom/parenscriptx][parenscriptx]] (2015) likewise. Not in cl-repo. |
+| [[https://github.com/BnMcGn/paren6][paren6]]                     | 2024-11     | ES6 forms for Parenscript: classes, arrow functions, ~import~ / ~export~, destructuring. Not in cl-repo.                                                                     |
+| [[https://github.com/jscl-project/jscl][JSCL]]                   | 2026-11     | A Common Lisp that runs in the browser (compiled to JS, with a REPL there). GPL-3.0. Not in cl-repo.                                                                          |
+| [[https://github.com/cxxxr/valtan][Valtan]]                      | 2026-11     | CL to JavaScript compiler; has a React example. Not in cl-repo.                                                                                                               |
+| [[https://codeberg.org/shinmera/LASS][LASS]]                     | 2026-05     | CSS from s-expressions. In cl-repo.                                                                                                                                           |
+
+For Streamlit-style data apps the nearest is CLOG with [[https://github.com/rabbibotton/clog-plotly][clog-plotly]] (see [[file:matplotlib.org][matplotlib]]); [[file:jupyter.org][Jupyter]] covers notebooks. For a React or Vue front end over a CL JSON API, any server on the [[file:flask.org][Flask]] page works; the front end stays JavaScript.
+
+*** cl-stack
+| Library                                                                  | Version | Verdict                                                                                                                                                                                                                         |
+|--------------------------------------------------------------------------+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [[https://github.com/egao1980/canvas-protocol][canvas-protocol]]         | 0.5.0   | A view is a plain CL function: keyword arguments in, an HTML tree out. Components (cards, grids, tabs, sortable and paged tables, forms with typed params, uploads), ~hx-get~ / ~hx-post~ links to other view functions, SSE live regions, SVG charts. Ships htmx 2.0.11; no inline scripts, so a strict CSP holds. |
+| [[https://github.com/egao1980/rpc-backend-htmx][rpc-backend-htmx]]       | 0.7.0   | Serves those views as a Clack app: full page on a plain GET, a fragment on an htmx request, SSE streams, uploads, downloads, sessions, CSP, a token gate, an allowlist of callable functions. Test client with a cookie jar.       |
+| [[https://github.com/egao1980/html-protocol][html-protocol]]             | 0.1.3   | HTML parse / serialize / select; escapes text by construction.                                                                                                                                                                  |
+| [[https://github.com/egao1980/css-protocol][css-protocol]]               | 0.1.0   | CSS as CLOS objects, written out; [[https://github.com/egao1980/css-backend-lass][css-backend-lass]] reads LASS forms.                                                                                                          |
+| [[https://github.com/egao1980/template-protocol][template-protocol]]     | 0.2.4   | Templates (Lisp or Jinja syntax) checked against a trust profile. See [[file:jinja2.org][Jinja]].                                                                                                                              |
+| [[https://github.com/egao1980/ag-ui-protocol][ag-ui-protocol]]           | 0.4.1   | The AG-UI event stream that agent front ends (CopilotKit and others) read; served over SSE by ag-ui-backend-sse.                                                                                                                |
+
+Gaps: no React bindings, no JavaScript build tooling, no Streamlit-style widget-to-variable binding; the canvas stylesheet is a placeholder. Native windows: [[file:tkinter.org][ui-protocol]].
+
+** Python to CL examples
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+*** htmx with Hunchentoot and CL-WHO
+Live search, as in the htmx docs:
+#+begin_src python
+@app.get("/search")
+def search(q: str = ""):
+    if request.headers.get("HX-Request"):
+        return "<ul>" + "".join(f"<li>{x}</li>" for x in FRUITS if q in x) + "</ul>"
+    return '<input type="search" name="q" hx-get="/search" hx-trigger="input changed delay:300ms" hx-target="#results"><div id="results"></div>'
+#+end_src
+
+#+begin_src lisp :exports source :results silent
+(asdf:load-system "hunchentoot")
+(asdf:load-system "cl-who")
+(asdf:load-system "parenscript")
+(asdf:load-system "cl-stack-http")
+(asdf:load-system "http-backend-async")
+(asdf:load-system "event-backend-libuv")
+
+(defpackage #:webui-demo
+  (:use #:cl)
+  (:local-nicknames (#:http #:cl-stack-http)))
+(in-package #:webui-demo)
+#+end_src
+
+#+begin_src lisp :results silent
+(hunchentoot:define-easy-handler (search-page :uri "/search") ((q :init-form ""))
+  (cl-who:with-html-output-to-string (s)
+    (if (hunchentoot:header-in* "HX-Request")
+        (cl-who:htm
+         (:ul (dolist (x (remove-if-not (lambda (x) (search q x)) '("apple" "banana" "grape")))
+                (cl-who:htm (:li (cl-who:esc x))))))
+        (cl-who:htm
+         (:input :type "search" :name "q" :hx-get "/search"
+                 :hx-trigger "input changed delay:300ms" :hx-target "#results")
+         (:div :id "results")))))
+
+(defvar *acceptor*
+  (hunchentoot:start (make-instance 'hunchentoot:easy-acceptor
+                                    :address "127.0.0.1" :port 4251
+                                    :access-log-destination nil)))
+#+end_src
+
+#+begin_src lisp
+(list (http:response-text (http:get "http://127.0.0.1:4251/search"))
+      (http:response-text (http:get "http://127.0.0.1:4251/search?q=ap"
+                                    :headers '(("HX-Request" . "true")))))
+#+end_src
+
+#+RESULTS:
+: ("<input type='search' name='q' hx-get='/search' hx-trigger='input changed delay:300ms' hx-target='#results' /><div id='results'></div>"
+:  "<ul><li>apple</li><li>grape</li></ul>")
+
+#+begin_src lisp :results silent
+(hunchentoot:stop *acceptor*)
+#+end_src
+
+*** React from Parenscript
+#+begin_src javascript
+function Counter() {
+  const [n, setN] = React.useState(0);
+  return <button onClick={() => setN(n + 1)}>clicked {n}</button>;
+}
+#+end_src
+
+Parenscript writes the JavaScript; JSX becomes ~React.createElement~:
+#+begin_src lisp
+(ps:ps
+  (defun counter ()
+    (let* ((state (ps:chain -react (use-state 0)))
+           (n (aref state 0))
+           (set-n (aref state 1)))
+      (ps:chain -react (create-element "button" (ps:create on-click (lambda () (set-n (1+ n))))
+                                       "clicked " n)))))
+#+end_src
+
+#+RESULTS:
+#+begin_example
+function counter() {
+    var state = React.useState(0);
+    var n = state[0];
+    var setN = state[1];
+    return React.createElement('button', { onClick : function () {
+        __PS_MV_REG = [];
+        return setN(n + 1);
+    } }, 'clicked ', n);
+};
+#+end_example
+
+~__PS_MV_REG~ is Parenscript's multiple-values register; harmless.
+
+*** CLOG
+The NiceGUI shape. Not in cl-repo, not run:
+#+begin_src python
+from nicegui import ui
+ui.button("Click", on_click=lambda: ui.notify("hi"))
+ui.run()
+#+end_src
+
+#+begin_src lisp :eval no
+(defun on-new-window (body)
+  (let ((b (clog:create-button body :content "Click")))
+    (clog:set-on-click b (lambda (obj) (clog:alert (clog:window body) "hi")))))
+(clog:initialize 'on-new-window)
+(clog:open-browser)
+#+end_src
+
+#+RESULTS:
+: not run: CLOG is not in cl-repo
+
+*** cl-stack
+A view function, served with htmx. The button posts to the same function with ~n+1~ and htmx swaps the card:
+#+begin_src lisp :exports source :results silent
+(asdf:load-system "rpc-backend-htmx/canvas")
+(asdf:load-system "http-server-backend-hunchentoot")
+#+end_src
+
+#+begin_src lisp :results silent
+(defun counter (&key (n "0"))
+  (let ((n (canvas:coerce-param n :integer :default 0)))
+    (canvas:card (list (canvas:el :p nil (princ-to-string n))
+                       (canvas:el :button (canvas:hx-post (canvas:canvas-link 'counter :n (1+ n))
+                                                          :target "#counter" :swap :outer-html)
+                                  "+1"))
+                 :id "counter" :title "Counter")))
+
+(defparameter *app*
+  (rpc-backend-htmx:htmx-app
+   (rpc-backend-htmx/canvas:make-canvas-htmx-transport :index 'counter)
+   (rpc-backend-htmx:make-htmx-handlers '(counter :title "Counter"))))
+#+end_src
+
+A plain GET gets the full page, with htmx; the button's request gets the card alone:
+#+begin_src lisp
+(stack-http-server:with-server (s *app* :host "127.0.0.1" :port 4250)
+  (let ((r (http:post "http://127.0.0.1:4250/canvas/WEBUI-DEMO::COUNTER?n=1"
+                      :headers '(("HX-Request" . "true")))))
+    (list (http:response-text (http:get "http://127.0.0.1:4250/canvas/"))
+          (http:response-text r)
+          (http:response-header r "content-security-policy"))))
+#+end_src
+
+#+RESULTS:
+#+begin_example
+("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"htmx-config\" content=\"{&quot;allowEval&quot;:false,&quot;allowScriptTags&quot;:false,&quot;historyCacheSize&quot;:0,&quot;includeIndicatorStyles&quot;:false,&quot;refreshOnHistoryMiss&quot;:true,&quot;selfRequestsOnly&quot;:true}\"><title>Counter</title><link rel=\"stylesheet\" href=\"/canvas-assets/canvas.css\"><script src=\"/canvas-assets/htmx.min.js\"></script><script src=\"/canvas-assets/htmx-ext-sse.min.js\"></script></head><body><article id=\"counter\"><header><h3>Counter</h3></header><p>0</p><button hx-post=\"/canvas/WEBUI-DEMO::COUNTER?n=1\" hx-target=\"#counter\" hx-swap=\"outerHTML\">+1</button></article></body></html>"
+ "<article id=\"counter\"><header><h3>Counter</h3></header><p>1</p><button hx-post=\"/canvas/WEBUI-DEMO::COUNTER?n=2\" hx-target=\"#counter\" hx-swap=\"outerHTML\">+1</button></article>"
+ "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'")
+#+end_example
+
+Redefine ~counter~ in the running image and the next click uses the new code.
