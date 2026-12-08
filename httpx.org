@@ -43,12 +43,12 @@ See [[file:requests.org][requests]] for the synchronous clients (Dexador, Drakma
 *** cl-stack
 | Library                                                                | Version | Verdict                                                                                                                                                           |
 |------------------------------------------------------------------------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/cl-stack-http][cl-stack-http]]           | 0.2.1   | Every verb has an ~-async~ twin returning a Blackbird promise. ~:auto~ sends them to the async backend, no setup. A session ~:proxy~ wins over the environment.   |
+| [[https://github.com/egao1980/cl-stack-http][cl-stack-http]]           | 0.3.0   | Every verb has an ~-async~ twin returning a Blackbird promise. ~:auto~ sends blocking and ~-async~ calls to the async backend, Dexador as fallback. A session ~:proxy~ wins over the environment. |
 | [[https://github.com/egao1980/http-backend-async][http-backend-async]] | 0.3.1  | Non-blocking HTTP/1.1 + HTTP/2 (ALPN, multiplexed streams on one pooled connection) on ~event-protocol~. TLS to ~https://~ proxies; redirect hops routed per URL. Blocking calls share one I/O loop (0.3.0). |
 | [[https://github.com/egao1980/event-protocol][event-protocol]]         | 0.4.0   | ~run-promise~ (~asyncio.run~), ~gather~, ~await~ on a promise with ~:timeout~ (~wait_for~).                                                                       |
 | [[https://github.com/egao1980/ws-protocol][ws-protocol]]               | 0.4.2   | WebSocket client and server, HTTP/1.1 Upgrade and HTTP/2 (RFC 8441).                                                                                              |
 
-Gap: blocking calls under ~:auto~ still go to Dexador (HTTP/1.1); the switch back to the async backend is [[https://github.com/egao1980/cl-stack-http/issues/32][cl-stack-http#32]].
+Since cl-stack-http 0.3.0, blocking calls under ~:auto~ go to the async backend too, so they get HTTP/2 when the server offers it; 8 threads × 3 blocking GETs all pass ([[https://github.com/egao1980/cl-stack-http/issues/32][cl-stack-http#32]]). On Windows ~:auto~ keeps WinHTTP first. A bound ~*http-backend*~ now wins over ~*preferred-backend*~. Gaps: none open.
 
 ** Python to CL examples
 :PROPERTIES:
