@@ -30,7 +30,8 @@ PyYAML is a YAML parser and emitter for Python.
 | Library                                          | Last commit | Verdict                                                                                   |
 |--------------------------------------------------+-------------+-------------------------------------------------------------------------------------------|
 | [[https://github.com/eudoxia0/cl-yaml][cl-yaml]] | 2022-10     | libyaml binding; parse and emit. Archived on GitHub. Needs the C library. Not in cl-repo. |
-| [[https://github.com/jasom/nyaml][nyaml]]        | 2026-05     | Pure Lisp YAML 1.2 parser. Parse only. Not in cl-repo.                                    |
+| [[https://github.com/bohonghuang/yamson][yamson]] | 2026-05     | Pure Lisp YAML 1.2 parser, plus a fast JSON mode; streaming input. Parse only. Fast: a 300-line file in under a second, where nyaml took tens of seconds ([[https://github.com/egao1980/python-to-cl/issues/9][#9]]). Apache-2.0. Not in cl-repo. |
+| [[https://github.com/jasom/nyaml][nyaml]]        | 2026-05     | Pure Lisp YAML 1.2 parser. Parse only. Slow on larger files ([[https://github.com/egao1980/python-to-cl/issues/9][#9]]). Not in cl-repo. |
 
 *** cl-stack
 | Library                                                      | Version | Verdict                                                                                                                                                                        |
