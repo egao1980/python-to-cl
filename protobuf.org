@@ -44,7 +44,7 @@ The 2024 survey summary: "gRPC, lots of people want a better gRPC story".
 | [[https://github.com/egao1980/grpc-backend-native][grpc-backend-native]]                                                                                            | 0.1.0         | The gRPC C core through qitab/grpc (linux, darwin).                                                                                                      |
 | [[https://github.com/egao1980/rpc-protocol-grpc][rpc-protocol-grpc]]                                                                                                | 0.2.0         | gRPC as an rpc-protocol transport (A2A uses it).                                                                                                         |
 
-Gap: ~load-schema~ takes generated Lisp only; you run ~protoc~ yourself.
+Gap: ~load-schema~ takes generated Lisp only; you run ~protoc~ yourself. [[https://github.com/egao1980/schema-protocol-proto][schema-protocol-proto]] 0.3.0 already reads ~.proto~ files (proto2 and proto3) into schema classes with no ~protoc~; loading them into protobuf-protocol is next ([[https://github.com/egao1980/protobuf-protocol/issues/8][protobuf-protocol#8]]).
 
 ** Python to CL examples
 :PROPERTIES:
