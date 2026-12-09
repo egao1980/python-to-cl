@@ -16,7 +16,7 @@ SQLAlchemy is the Python SQL toolkit and Object Relational Mapper that gives app
 :PROPERTIES:
 :UNNUMBERED: t
 :END:
-+ Engine, connection pool, transactions over DB-API drivers (sqlite3, psycopg, mysqlclient)
++ Engine, connection pool, transactions over DB-API drivers (sqlite3, psycopg, mysqlclient, PyMySQL)
 + Core: SQL expression language, DDL, dialects
 + ORM: declarative models, sessions, relationships, unit of work
 + Reflection of existing schemas
@@ -38,10 +38,14 @@ SQLAlchemy is the Python SQL toolkit and Object Relational Mapper that gives app
 *** cl-stack
 | Library                                                    | Version | Verdict                                                                                                                                                      |
 |------------------------------------------------------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/sql-protocol][sql-protocol]] | 0.3.0   | Connections, transactions, pools over SQLite3 and PostgreSQL backends (Engine role).                                                                         |
-| [[https://github.com/egao1980/sql-query][sql-query]]       | 0.2.0   | CLOS SQL AST (Core role): DML, DDL, fragments; dialects for SQLite3, PostgreSQL, CSV files.                                                                  |
+| [[https://github.com/egao1980/sql-protocol][sql-protocol]] | 0.4.0   | Connections, transactions, pools over SQLite3, PostgreSQL and MySQL / MariaDB backends (Engine role). sql-backend-mysql 0.1.0: ~:driver :mysql~ / ~:mariadb~, pool, transactions, SQLSTATE mapped to conditions. |
+| [[https://github.com/egao1980/sql-query][sql-query]]       | 0.3.0   | CLOS SQL AST (Core role): DML, DDL, fragments; dialects for SQLite3, PostgreSQL, MySQL, MariaDB, CSV files. |
+| [[https://github.com/egao1980/sql-query-mysql][sql-query-mysql]] | 0.1.0 | MySQL dialect: backtick quoting, ~ON DUPLICATE KEY UPDATE~, ~INSERT IGNORE~, ~REPLACE~; a MariaDB dialect with ~RETURNING~. String literals are written as hex, so backslashes are safe. |
+| [[https://github.com/egao1980/mysql-protocol][mysql-protocol]] | 0.1.0 | Pure-Lisp MySQL / MariaDB client, no libmysqlclient: both password methods, TLS, prepared statements, multiple result sets. The PyMySQL role. |
 | [[https://github.com/egao1980/sql-orm][sql-orm]]           | 0.4.0   | ~defmodel~, ~persist~, ~select-instances~, relations, computed fields, schema snapshots and diffs, reflection (SQLite, PostgreSQL, DuckDB). No identity map. |
 | [[https://github.com/egao1980/sql-migrate][sql-migrate]]   | 0.2.1   | Alembic-style revisions over sql-orm schema ops; linear history.                                                                                             |
+
+mysql-protocol agrees with PyMySQL 2.2.8 in 226 of 226 cases on MySQL 8.4 and 26.10, and 226 of 226 on MariaDB 11.4 and 13.1 ([[https://github.com/egao1980/cl-stack/issues/284][cl-stack#284]]). Gaps: sql-orm and sql-migrate don't target MySQL yet ([[https://github.com/egao1980/sql-orm/issues/17][sql-orm#17]], [[https://github.com/egao1980/sql-migrate/issues/8][sql-migrate#8]]). TLS is ~:preferred~ and unverified by default; secure defaults are [[https://github.com/egao1980/mysql-protocol/issues/4][mysql-protocol#4]]. Over plain TCP the ~caching_sha2_password~ full login needs RSA, which is not there yet ([[https://github.com/egao1980/mysql-protocol/issues/2][mysql-protocol#2]], [[https://github.com/egao1980/crypto-protocol/issues/29][crypto-protocol#29]]). No streamed results, CA file or ~LOAD DATA~ ([[https://github.com/egao1980/mysql-protocol/issues/3][mysql-protocol#3]]).
 
 ** Python to CL examples
 :PROPERTIES:
