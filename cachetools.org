@@ -44,9 +44,9 @@ Shared caches: see [[file:redis.org][redis-py]] (also cl-memcached).
 *** cl-stack
 | Library                                                        | Version | Verdict                                                                                                                                                           |
 |----------------------------------------------------------------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/cache-protocol][cache-protocol]] | 0.2.0   | ~cache-get~ / ~cache-put~ (~:ttl~) / ~cache-delete~ / ~cache-incr~ / ~cache-cas~; in-memory TTL cache on a monotonic clock, atomic ~incr~ / ~cas~; Redis backend. |
+| [[https://github.com/egao1980/cache-protocol][cache-protocol]] | 0.3.1   | ~cache-get~ / ~cache-put~ (~:ttl~) / ~cache-delete~ / ~cache-incr~ / ~cache-cas~; in-memory TTL cache on a monotonic clock, atomic ~incr~ / ~cas~; Redis backend. LRU eviction by ~:max-entries~ or ~:max-weight~ (with a ~:weigher~), an ~:on-evict~ callback, ~cache-stats~, and ~memoize~ / ~defmemo~ over any store. Every put drops expired entries, as ~TTLCache~ does. |
 
-Gaps: no LRU or size bound, no memoizing macro.
+69 of 69 seeded runs of cachetools 8.0.5 ~LRUCache~ / ~TTLCache~, ~functools.lru_cache~ and ~cachetools.cached~ agree: every result, hits, misses, evictions and what is left in the cache ([[https://github.com/egao1980/cache-protocol/issues/5][cache-protocol#5]], [[https://github.com/egao1980/cache-protocol/issues/8][#8]]; demo [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/cache-ttl][harness/cache-ttl]]). Gaps: no LFU, FIFO or RR policies; stats are not sent to telemetry yet ([[https://github.com/egao1980/cache-protocol/issues/6][cache-protocol#6]]).
 
 ** Python to CL examples
 :PROPERTIES:

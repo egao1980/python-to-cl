@@ -46,7 +46,9 @@ The 2024 community survey: clingon 9%, unix-opts 7%, adopt 2%, clon 2% of respon
 *** cl-stack
 | Library                                                    | Version | Verdict                                                                                                                                               |
 |------------------------------------------------------------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/cli-protocol][cli-protocol]] | 0.2.1   | One command tree over clingon (default) or adopt. Accepts POSIX, PowerShell (~-Count 2~) and CMD (~/Count:2~) argv. ~main~ maps errors to exit codes. |
+| [[https://github.com/egao1980/cli-protocol][cli-protocol]] | 0.3.0   | One command tree over clingon (cli-backend-clingon 0.3.0, default) or adopt (cli-backend-adopt 0.2.0). Accepts POSIX, PowerShell (~-Count 2~) and CMD (~/Count:2~) argv. ~main~ maps errors to exit codes. ~emit-completion~ writes shell completion for bash, zsh, fish and PowerShell: subcommands, options, ~:choices~, files and directories. |
+
+Completion matches Click 8.5 in 21 of 23 bash cases. The two misses are options already on the line, which Click hides. PowerShell gets 17 of 23, where an empty word falls back to paths ([[https://github.com/egao1980/cli-protocol/issues/14][cli-protocol#14]], demo [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/cli-completion][harness/cli-completion]]). Gaps: the scripts are static, so there is no completion computed at run time like Click's ~shell_complete~ callbacks.
 
 ** Python to CL examples
 :PROPERTIES:

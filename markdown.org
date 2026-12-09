@@ -41,12 +41,12 @@ Python-Markdown is a Python implementation of John Gruber's Markdown.
 *** cl-stack
 | Library                                                              | Version | Verdict                                                                                                                                 |
 |----------------------------------------------------------------------+---------+-----------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/markdown-protocol][markdown-protocol]] | 0.2.0   | CommonMark-subset parser, GFM tables and strike, images. Returns a plain-list AST that compares with ~EQUAL~; streams completed blocks. |
+| [[https://github.com/egao1980/markdown-protocol][markdown-protocol]] | 0.3.0   | Full CommonMark 0.31.2 parser plus GFM tables, strikethrough, autolinks, task lists and footnotes. Returns a plain-list AST that compares with ~EQUAL~; streams completed blocks. ~write-markdown~ turns the AST back into Markdown. |
 | [[https://github.com/egao1980/html-markdown][html-markdown]]         | 0.1.0   | AST to html-protocol nodes or an HTML string. URL hook (unsafe schemes dropped by default), heading ids.                                |
 | [[https://github.com/egao1980/org-markup][org-markup]]               | 0.1.0   | Org-mode subset to the same AST, plus ~#+KEY~ keywords.                                                                                 |
 | [[https://github.com/egao1980/tui-markdown][tui-markdown]]           | 0.2.1   | AST to styled terminal lines, streaming (the ~rich.markdown~ role).                                                                     |
 
-Gaps: a subset. Setext headings, indented code, raw HTML, reference links, footnotes and task lists stay text.
+It passes 652 of 652 CommonMark spec examples and 23 of 23 GFM extension examples ([[https://github.com/egao1980/markdown-protocol/issues/2][markdown-protocol#2]], demo [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/markdown-gfm][harness/markdown-gfm]]). Against markdown-it-py, 34 of 38 GFM extras agree; the 4 others follow GFM. Gaps: no plugin API like markdown-it's; code blocks keep only the first word of the info string ([[https://github.com/egao1980/markdown-protocol/issues/4][markdown-protocol#4]]).
 
 ** Python to CL examples
 :PROPERTIES:
