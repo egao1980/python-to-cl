@@ -42,15 +42,14 @@ openpyxl is a Python library to read/write Excel 2010 xlsx/xlsm/xltx/xltm files.
 Nothing writes ~.pptx~.
 
 *** cl-stack
-Reading only:
-
 | Library                                                                                          | Version | Verdict                                                                                                                                                                                                                       |
 |--------------------------------------------------------------------------------------------------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/egao1980/doc-extract-protocol][doc-extract-protocol]]                       | 0.5.0   | Reads DOCX, XLSX, HTML and Markdown into one block model (sections, text, lists, tables): one line per paragraph and table row, cells separated by Tab; one section per sheet. Cells show their number format, dates in the 1900 or 1904 system, with the typed value as openpyxl reads it. DOCX lists, headers, footers, notes and core properties. |
+| [[https://github.com/egao1980/doc-extract-render-ooxml][doc-extract-render-ooxml]]               | 0.3.0   | Writes the same block model as ~.xlsx~ and ~.docx~ (~render-document doc :xlsx~). XLSX: one sheet per table, typed cells with number formats, dates in the 1900 or 1904 system, bold header rows, merged cells, column widths. DOCX: paragraphs, headings, lists, tables. Deflated, byte-stable zips. |
 | [[https://github.com/egao1980/doc-extract-backend-libreoffice][doc-extract-backend-libreoffice]] | 0.1.0   | Converts other office formats with LibreOffice, in a sandbox, then extracts.                                                                                                                                                  |
 | [[https://github.com/egao1980/csv-protocol][csv-protocol]]                                       | 0.1.0   | CSV in Excel's dialects (~:excel~, ~:excel-eu~); see [[file:csv.org][csv]].                                                                                                                                                   |
 
-Gap: no ~.xlsx~ / ~.docx~ writing.
+openpyxl reads the written XLSX as expected in 40 of 40 checks and python-docx the DOCX in 61 of 61. LibreOffice opens both ([[https://github.com/egao1980/doc-extract-protocol/issues/11][doc-extract-protocol#11]], [[https://github.com/egao1980/doc-extract-render-ooxml/issues/4][doc-extract-render-ooxml#4]]). Gaps: no formulas, charts or cell styles beyond number formats and bold headers; no images or footnotes in DOCX ([[https://github.com/egao1980/doc-extract-render-ooxml/issues/3][doc-extract-render-ooxml#3]]); no ~.pptx~.
 
 ** Python to CL examples
 :PROPERTIES:

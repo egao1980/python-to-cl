@@ -42,11 +42,13 @@ cryptography is a package which provides cryptographic recipes and primitives to
 *** cl-stack
 | Library                                                                          | Version | Verdict                                                                                                                                                         |
 |----------------------------------------------------------------------------------+---------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/crypto-protocol][crypto-protocol]]                 | 0.3.0   | Recipes first: ~seal~ / ~unseal~ (AES-GCM, fresh nonce, fail closed), ~digest~, ~hmac~, ~sign~ / ~verify~ (Ed25519, RSA-PSS, ECDSA P-256), incremental hashers. 0.3.0: X.509, PEM, PKCS#8 and PKCS#12 (OpenSSL backend only). |
+| [[https://github.com/egao1980/crypto-protocol][crypto-protocol]]                 | 0.8.0   | Recipes first: ~seal~ / ~unseal~ (AES-GCM, fresh nonce, fail closed), ~digest~, ~hmac~, ~sign~ / ~verify~ (Ed25519, RSA-PSS, ECDSA), incremental hashers. X.509, CSR, PEM, PKCS#8 and PKCS#12 in Lisp (0.5.0). SHA-1, SHA-256, SHA-512 and their HMACs are built in, so they work with no backend (0.6.0 – 0.8.0). |
 | [[https://github.com/egao1980/crypto-backend-ironclad][crypto-backend-ironclad]] | 0.2.2   | Backend for crypto and secrets, on Ironclad. RFC 8032 and Wycheproof test vectors.                                                                              |
 | [[https://github.com/egao1980/crypto-backend-openssl][crypto-backend-openssl]] | 0.1.0 | Certificates and key files on OpenSSL (libcrypto from cl-stack-ssl): parse, build, verify, PEM / DER, PKCS#8, PKCS#12; key generation, digest, HMAC. |
 | [[https://github.com/egao1980/secrets-protocol][secrets-protocol]]               | 0.1.3   | ~token-hex~ / ~token-urlsafe~, UUID v4 / v7, ~constant-time-equal~, ~hash-password~ (Argon2i, PBKDF2).                                                          |
 | [[https://github.com/egao1980/cl-stack-jwt][cl-stack-jwt]]                       | 0.3.3   | JWT HS*, RS256, PS256, ES256, EdDSA; tested against PyJWT.                                                                                                      |
+
+The built-in SHA-1 and HMAC-SHA1 agree with JCA, Bouncy Castle and PyCA on 80 of 80 random inputs, and pass the NIST CAVP vectors ([[https://github.com/egao1980/crypto-protocol/issues/27][crypto-protocol#27]]). SHA-1 is there for interop, such as the AWS SSO cache key; don't sign with it.
 
 ** Python to CL examples
 :PROPERTIES:

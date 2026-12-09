@@ -44,8 +44,10 @@ The 2024 community survey (XML parser): Plump 14%, CXML 6%, xmls 4%, s-xml 4%; 7
 | Library                                                                             | Version      | Verdict                                                                                                                                                             |
 |-------------------------------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/egao1980/html-protocol][html-protocol]] + ~html-backend-plump~ | 0.1.2        | Lenient HTML parse / serialize and a small CSS ~select~ (tag, ~#id~, ~.class~, descendant, ~>~). No XPath.                                                          |
-| [[https://github.com/egao1980/xml-protocol][xml-protocol]] + ~xml-backend-native~   | 0.1.0, 0.1.1 | Well-formed XML 1.0 + namespaces, XXE-safe, pull events, event writer, serdes ~:xml~. No XPath / XSLT. 0.1.1 rejects character references outside XML 1.0's ~Char~. |
+| [[https://github.com/egao1980/xml-protocol][xml-protocol]] + ~xml-backend-native~   | 0.3.1, 0.1.2 | Well-formed XML 1.0 + namespaces, XXE-safe, pull events, event writer, serdes ~:xml~. XPath 1.0 (0.3.0): ~xpath-select~ / ~xpath-value~ / ~xpath-compile~, all 13 axes, the core functions, namespace prefixes and variables. No XSLT. |
 | [[https://github.com/egao1980/schema-protocol-xsd][schema-protocol-xsd]]            | 0.1.4        | XSD 1.0 / 1.1 emit, parse, ~validate-instance~.                                                                                                                     |
+
+XPath agrees with lxml 6.2 in 438 of 451 cases. The other 13 follow the XPath 1.0 text where libxml2 departs from it, such as number-to-string formatting and ~position()~ at the top level ([[https://github.com/egao1980/xml-protocol/issues/15][xml-protocol#15]], demo [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/xml-xpath][harness/xml-xpath]]). Gaps: no XSLT, no XPath 2.0; html-protocol nodes have CSS ~select~ only.
 
 ** Python to CL examples
 :PROPERTIES:
