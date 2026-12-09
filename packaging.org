@@ -48,7 +48,7 @@ Executables: ~sb-ext:save-lisp-and-die~ writes the whole image as one binary (ex
 *** cl-stack
 | Library                                                                  | Version | Verdict                                                                                                                                                                                                                           |
 |--------------------------------------------------------------------------+---------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/cl-repository][cl-repository]] (~cl-repo~) | 0.27.39 | OCI packages on GHCR (~ghcr.io/egao1980/cl-systems~) with native libraries per platform; dependencies from the ~.asd~, a ~cl-repo.lock~; ~sync~ / ~test~ / ~run~ / ~ros~ / ~publish~. Every example on this site runs through it. |
+| [[https://github.com/egao1980/cl-repository][cl-repository]] (~cl-repo~) | 0.32.3  | OCI packages on GHCR (~ghcr.io/egao1980/cl-systems~) with native libraries per platform; dependencies from the ~.asd~, a ~cl-repo.lock~; ~sync~ / ~test~ / ~run~ / ~ros~ / ~publish~. Every example on this site runs through it. |
 
 Gaps: the client tree and the install tree share a fasl root ([[https://github.com/egao1980/cl-repository/issues/182][cl-repository#182]]).
 
