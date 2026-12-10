@@ -50,10 +50,10 @@ The 2024 survey ranks graphics second among wanted library categories, after GUI
 *** cl-stack
 | Library                                                                | Version | Verdict                                                                                                                                                                |
 |------------------------------------------------------------------------+---------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/canvas-protocol][canvas-protocol]]       | 0.1.1   | Chart model: ~:line~ ~:bar~ ~:scatter~ ~:histogram~, linear / log / time axes, legend, colour-blind palette (Okabe–Ito). ~freeze~ writes one self-contained HTML file. |
-| [[https://github.com/egao1980/canvas-backend-svg][canvas-backend-svg]] | 0.1.0   | Pure Lisp chart backend: deterministic, accessible inline SVG.                                                                                                         |
+| [[https://github.com/egao1980/canvas-protocol][canvas-protocol]]       | 0.6.0   | Chart model: ~:line~ ~:bar~ ~:scatter~ ~:histogram~, linear / log / time axes, legend, colour-blind palette (Okabe–Ito). Each series can have its own mark (~:line~ ~:scatter~ ~:step~ ~:area~), so a scatter gets a fit line and a histogram a density curve. ~freeze~ writes one self-contained HTML file. |
+| [[https://github.com/egao1980/canvas-backend-svg][canvas-backend-svg]] | 0.2.0   | Pure Lisp chart backend: deterministic, accessible inline SVG. Lines over 100 points drop their markers.                                                                                                       |
 
-Gaps: SVG only (no PNG or PDF), no subplots, four chart kinds.
+Gaps: SVG only (a PDF goes through a browser, as in the [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/python-data-report][python-data-report]] demo), no subplots, four chart kinds.
 
 ** Python to CL examples
 :PROPERTIES:
