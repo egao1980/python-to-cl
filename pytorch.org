@@ -27,7 +27,7 @@ PyTorch is an optimized tensor library for deep learning using GPUs and CPUs.
 :PROPERTIES:
 :UNNUMBERED: t
 :END:
-No mature deep-learning framework. Training stays in Python; Lisp can run models (llama.cpp, ONNX) or call Python.
+No mature deep-learning framework. Training stays in Python; Lisp can run models (llama.cpp, ONNX) or call PyTorch itself through a Python bridge.
 
 | Library                                                       | Last commit | Verdict                                                                                                                                                                                                                                                                             |
 |---------------------------------------------------------------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -42,20 +42,23 @@ No mature deep-learning framework. Training stays in Python; Lisp can run models
 | [[https://github.com/takagi/cl-cuda][cl-cuda]]                | 2021-07     | CUDA kernels written in Lisp. Dormant. Not in cl-repo.                                                                                                                                                                                                                              |
 | [[https://github.com/chunsj/tf][tf]]                          | 2018-10     | TensorFlow C API binding. Dormant. Not in cl-repo.                                                                                                                                                                                                                                  |
 | [[https://github.com/digikar99/py4cl2-cffi][py4cl2-cffi]]     | 2026-11     | v0.3.0. CPython embedded through CFFI; the author measures up to 50× faster than py4cl2. Not in cl-repo.                                                                                                                                                                            |
-| [[https://github.com/digikar99/py4cl2][py4cl2]]               | 2026-06     | v2.9.3. Python in a subprocess: import torch or transformers and call them. Not in cl-repo.                                                                                                                                                                                         |
+| [[https://github.com/digikar99/py4cl2][py4cl2]]               | 2026-06     | v2.10.0 in cl-repo. Python in a subprocess: import torch or transformers and call them. python-backend-py4cl2 (below) sets up its venv.                                                                                                                                                                                         |
 | [[https://github.com/bendudson/py4cl][py4cl]]                 | 2023-10     | The original Python bridge. Not in cl-repo.                                                                                                                                                                                                                                         |
 
 The 2024 survey summary: ML "featured prominently, with comparisons to the Python programming language". The 2023–2024 review lists cl-waffe2 as experimental.
 
 *** cl-stack
-Inference only:
+Inference in Lisp, and two bridges to PyTorch itself:
 
 | Library                                                                      | Version | Verdict                                                                                                                                                                      |
 |------------------------------------------------------------------------------+---------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/egao1980/llama-cpp][llama-cpp]]                         | 0.2.1   | CFFI to llama.cpp; natives from cl-repo (Metal on macOS; CUDA and Vulkan on linux / windows amd64). GBNF grammars; a C++ exception or a grammar dead end is a ~llama-error~. |
 | [[https://github.com/egao1980/llm-backend-llama-cpp][llm-backend-llama-cpp]] | 0.1.5   | GGUF models behind llm-protocol: ~generate~, streaming, ~embed~, grammar-constrained output and tools, chat templates.                                                       |
+| [[https://github.com/egao1980/python-backend-cffi][python-backend-cffi]]     | 0.1.1   | CPython 3.13 – 3.15 embedded in SBCL through CFFI, no C compiler. Calls both ways, Python errors as conditions, numpy arrays without a copy, asyncio. SBCL on x86-64 / arm64 only. Alpha. |
+| [[https://github.com/egao1980/python-backend-py4cl2][python-backend-py4cl2]] | 0.1.0   | py4cl2 2.10.0 pointed at the venv asdf-python made. Any Lisp py4cl2 supports.                                                                                             |
+| [[https://github.com/egao1980/asdf-python][asdf-python]]                 | 0.4.0   | ~torch~ and ~transformers~ listed in the ~.asd~ are installed into a shared venv at load, with uv or pip.                                                                 |
 
-llm-backend-llama-cpp signals llm-protocol conditions with the ~llama-error~ as the cause and renders the GGUF's own Jinja chat template by default, through template-backend-jinja; llama-cpp loads on Linux and Windows hosts without a GPU. Gaps: no tensors, autograd or training.
+llm-backend-llama-cpp signals llm-protocol conditions with the ~llama-error~ as the cause and renders the GGUF's own Jinja chat template by default, through template-backend-jinja; llama-cpp loads on Linux and Windows hosts without a GPU. Gaps: no tensors, autograd or training in Lisp. You can train in PyTorch and drive it from Lisp through either Python backend; both are alpha.
 
 ** Python to CL examples
 :PROPERTIES:
@@ -126,15 +129,68 @@ A grammar no token can satisfy is a condition, and the image goes on:
 #+RESULTS:
 : The answer is yes.
 
-*** py4cl2
-Not in cl-repo. From its documentation, not run:
-#+begin_src lisp :eval no
-(py4cl2:pyexec "import torch")
-(py4cl2:pyeval "torch.tensor([1.0, 2.0, 3.0]).pow(2).sum().item()")   ; 14.0
+*** python-backend-py4cl2
+torch and transformers go in the ~.asd~; loading the system installs them and points py4cl2 at that venv:
+#+begin_src lisp :exports source :results silent
+(defsystem "torch-demo"
+  :defsystem-depends-on ("python-backend-py4cl2")
+  :components ((:python-requirements "python" :packages ("torch" "transformers"))
+               (:py4cl2-python "py4cl2")))
+#+end_src
 
-(py4cl2:defpymodule "transformers" nil :lisp-package "HF")
-(hf:pipeline :task "sentiment-analysis")
+#+begin_src lisp
+(asdf:load-system "torch-demo")
+(py4cl2:pyexec "import torch")
+(py4cl2:pyeval "torch.tensor([1.0, 2.0, 3.0]).pow(2).sum().item()")
 #+end_src
 
 #+RESULTS:
-: not run: py4cl2 is not in cl-repo
+: 14.0d0
+
+A transformers pipeline (the model, 268 MB, downloads on first use):
+#+begin_src lisp
+(py4cl2:pyexec "from transformers import pipeline")
+(py4cl2:pyexec "classify = pipeline('sentiment-analysis', model='distilbert/distilbert-base-uncased-finetuned-sst-2-english')")
+(let ((r (aref (py4cl2:pycall "classify" "Common Lisp is fun") 0)))
+  (list (gethash "label" r) (gethash "score" r)))
+#+end_src
+
+#+RESULTS:
+: ("POSITIVE" 0.9998326301574707d0)
+
+py4cl2's ~defpymodule~ fails on transformers 5.27 with a Python ~TypeError~ while it reads arglists, so this calls the pipeline by name.
+
+*** python-backend-cffi
+The same with CPython inside the Lisp image:
+#+begin_src lisp :exports source :results silent
+(defsystem "torch-cffi"
+  :defsystem-depends-on ("python-backend-cffi")
+  :depends-on ("python-backend-cffi")
+  :components ((:python-requirements "python" :packages ("torch" "transformers"))
+               (:cffi-python "python-cffi")))
+#+end_src
+
+#+begin_src lisp
+(asdf:load-system "torch-cffi")
+(defpackage #:torch-demo (:use #:cl) (:local-nicknames (#:py #:python-backend-cffi)))
+(in-package #:torch-demo)
+
+(py:py-exec "import torch")
+(py:py-eval "torch.tensor([1.0, 2.0, 3.0]).pow(2).sum().item()")
+#+end_src
+
+#+RESULTS:
+: 14.0d0
+
+#+begin_src lisp
+(defvar *classify*
+  (py:py-call "transformers.pipeline" "sentiment-analysis"
+              :model "distilbert/distilbert-base-uncased-finetuned-sst-2-english"))
+(let ((r (first (py:py-call *classify* "Common Lisp is fun"))))
+  (list (gethash "label" r) (gethash "score" r)))
+#+end_src
+
+#+RESULTS:
+: ("POSITIVE" 0.9998326301574707d0)
+
+Run with Python 3.15.2 from uv, torch 2.15.0 and transformers 5.27.0, on macOS arm64.

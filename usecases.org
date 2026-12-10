@@ -52,7 +52,7 @@ I want to … in Python → in Common Lisp. Third-party libraries first, then cl
 | serve or use MCP tools     | MCP SDK, FastMCP               | cl-mcp, mcp-lisp; mcp-protocol                                  | [[file:langchain.org][LangChain]]       |
 | search my documents (RAG)  | LlamaIndex                     | cl-chroma; rag-protocol (BM25 + vectors)                        | [[file:langchain.org][LangChain]]       |
 | run a model locally        | transformers, llama-cpp-python | llama-cpp + llm-backend-llama-cpp                               | [[file:pytorch.org][PyTorch]]           |
-| train a neural network     | PyTorch, TensorFlow            | MGL, Caten (WIP); or train in Python via py4cl2                 | [[file:pytorch.org][PyTorch]]           |
+| train a neural network     | PyTorch, TensorFlow            | MGL, Caten (WIP); or train in PyTorch, called through python-backend-cffi / python-backend-py4cl2 | [[file:pytorch.org][PyTorch]]           |
 | classify, cluster, regress | scikit-learn                   | CLML, cl-random-forest, cl-online-learning                      | [[file:sklearn.org][scikit-learn]]      |
 
 * Documents and media
