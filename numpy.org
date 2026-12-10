@@ -40,7 +40,7 @@ CL arrays are n-dimensional with specialized element types (~double-float~, ~(un
 The 2023–2024 review lists numericals, Petalisp and cl-waffe2 (tensors for deep learning, experimental).
 
 *** cl-stack
-No array library. [[https://github.com/egao1980/arrow-protocol][arrow-protocol]] (0.1.2) reads and writes Arrow IPC and Parquet columns, see [[file:pandas.org][pandas]]. For numpy itself, [[https://github.com/egao1980/python-backend-cffi][python-backend-cffi]] (0.2.0, alpha) runs CPython in the Lisp image and shares numpy arrays with Lisp without a copy, both ways, through [[https://github.com/egao1980/buffer-protocol][buffer-protocol]]; ~with-python-view~ lends numpy an ordinary Lisp vector for a scope, pinned so the GC can't move it; [[https://github.com/egao1980/python-backend-py4cl2][python-backend-py4cl2]] (0.1.0) calls it in a subprocess. Example below.
+No array library. [[https://github.com/egao1980/arrow-protocol][arrow-protocol]] (0.1.2) reads and writes Arrow IPC and Parquet columns, see [[file:pandas.org][pandas]]. For numpy itself, [[https://github.com/egao1980/python-backend-cffi][python-backend-cffi]] (0.5.0, alpha; SBCL, CCL, ECL) runs CPython in the Lisp image and shares numpy arrays with Lisp without a copy, both ways, through [[https://github.com/egao1980/buffer-protocol][buffer-protocol]]; ~with-python-view~ lends numpy an ordinary Lisp vector for a scope, pinned so the GC can't move it; [[https://github.com/egao1980/python-backend-py4cl2][python-backend-py4cl2]] (0.1.0) calls it in a subprocess. Example below.
 
 ** Python to CL examples
 :PROPERTIES:
