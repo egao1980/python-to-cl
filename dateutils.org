@@ -44,7 +44,7 @@
 |------------------------------------------------------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/egao1980/datetime-protocol][datetime-protocol]]   | 0.5.1      | Instants, durations, periods, dates, zones, RFC 3339 / HTTP-date, RFC 5545 recurrence, natural-language ranges, Easter. Not local-time based. |
 | [[https://github.com/egao1980/cl-stack-tzdata][cl-stack-tzdata]]       | 2026.6.0.1 | IANA tzdb bundled. No ~/usr/share/zoneinfo~ needed (Windows works).                                                                           |
-| [[https://github.com/egao1980/cl-stack-calendars][cl-stack-calendars]] | 0.71.0     | Holidays, business days, exchange sessions; rules run on logic-protocol.                                                                                                |
+| [[https://github.com/egao1980/cl-stack-calendars][cl-stack-calendars]] | 0.74.0     | Holidays, business days, exchange sessions; rules run on logic-protocol.                                                                                                |
 
 ** Python to CL examples
 :PROPERTIES:
@@ -487,7 +487,7 @@ date(2026, 7, 3) in holidays.US()      # True
 #+RESULTS:
 : (T "Independence Day")
 
-Other countries. Some have normative "starter" calendars, each rule citing its statute (since 0.59.0 the 18 Commonwealth Caribbean codes, since 0.62.0 15 small European states and territories, since 0.65.0 18 Pacific, Caribbean and Gulf codes, since 0.68.0 14 African codes, since 0.71.0 12 states the corpus never had: Samoa, Macao, Timor-Leste, the Marshall Islands, Tuvalu, Micronesia, Palau, the Solomon Islands, Kiribati, Nauru, the Maldives and Bhutan; 28 codes still have only corpus days, and Qatar, Palestine, Turkmenistan and Mongolia have nothing yet); there are 224 country calendars in all (~(cal:country-calendar "DE")~). The corpus also includes bank and observance days such as Heiliger Abend, so for Germany ~germany-holidays-calendar~ matches ~holidays.DE~:
+Other countries. Some have normative "starter" calendars, each rule citing its statute (since 0.59.0 the 18 Commonwealth Caribbean codes, since 0.62.0 15 small European states and territories, since 0.65.0 18 Pacific, Caribbean and Gulf codes, since 0.68.0 14 African codes, since 0.71.0 12 states the corpus never had: Samoa, Macao, Timor-Leste, the Marshall Islands, Tuvalu, Micronesia, Palau, the Solomon Islands, Kiribati, Nauru, the Maldives and Bhutan; 28 codes still have only corpus days, and Qatar, Palestine, Turkmenistan and Mongolia have nothing yet); there are 224 country calendars in all (~(cal:country-calendar "DE")~). Since 0.74.0 there are also seven former states, by their ISO 3166-3 codes and only for the years the sources cover: Czechoslovakia (~(cal:find-calendar "CSHH")~), the GDR, Yugoslavia, Serbia and Montenegro, the Netherlands Antilles, North Vietnam and the Byelorussian SSR; ~holidays~ has none of them. The corpus also includes bank and observance days such as Heiliger Abend, so for Germany ~germany-holidays-calendar~ matches ~holidays.DE~:
 #+begin_src python
 sorted(holidays.DE(years=2026).items())
 #+end_src
