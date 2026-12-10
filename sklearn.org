@@ -43,7 +43,7 @@ Single algorithms in small libraries; no maintained toolkit with one API across 
 Statistics and linear algebra: [[file:scipy.org][SciPy]], [[file:numpy.org][NumPy]].
 
 *** cl-stack
-No machine-learning library. [[https://github.com/egao1980/rag-protocol][rag-protocol]] (0.1.3) has BM25 and cosine retrieval only; embeddings come from LLM backends ([[file:langchain.org][LangChain]]). scikit-learn itself works through [[https://github.com/egao1980/python-backend-cffi][python-backend-cffi]] (0.1.2) or [[https://github.com/egao1980/python-backend-py4cl2][python-backend-py4cl2]] (0.1.0), both alpha; see below and the [[file:pytorch.org][PyTorch]] page.
+No machine-learning library. [[https://github.com/egao1980/rag-protocol][rag-protocol]] (0.1.3) has BM25 and cosine retrieval only; embeddings come from LLM backends ([[file:langchain.org][LangChain]]). scikit-learn itself works through [[https://github.com/egao1980/python-backend-cffi][python-backend-cffi]] (0.2.0) or [[https://github.com/egao1980/python-backend-py4cl2][python-backend-py4cl2]] (0.1.0), both alpha; see below and the [[file:pytorch.org][PyTorch]] page.
 
 ** Python to CL examples
 :PROPERTIES:
