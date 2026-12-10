@@ -41,11 +41,12 @@ CL has no async/await. Concurrency is threads, futures, promises or actors.
 *** cl-stack
 | Library                                                                  | Version | Verdict                                                                                                                                                                                               |
 |--------------------------------------------------------------------------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/event-protocol][event-protocol]]           | 0.4.0   | Event loop protocol: ~defer~, ~sleep*~, ~register-io~, ~submit~, ~wake-call~. ~event-protocol/promises~: ~run-promise~, ~gather~, ~await~ (a promise, ~:timeout~), ~sleep-promise~, ~submit-promise~. |
+| [[https://github.com/egao1980/event-protocol][event-protocol]]           | 0.7.0   | Event loop protocol: ~defer~, ~sleep*~, ~register-io~, ~submit~, ~wake-call~. ~event-protocol/promises~: ~run-promise~, ~gather~, ~await~ (a promise, ~:timeout~), ~sleep-promise~, ~submit-promise~; task groups and cancel tokens; ~make-promise~, ~wait-promise~ and ~on-settled~ for promises settled from any thread. |
 | [[https://github.com/egao1980/event-backend-libuv][event-backend-libuv]] | 0.2.7   | Default backend, libuv 1.53 natives through cl-repo. Also ~event-backend-libev~ (Unix), ~event-backend-nio~ (ABCL).                                                                                   |
 | [[https://github.com/egao1980/cl-stack-executors][cl-stack-executors]]   | 0.2.0   | Thread pools for ~submit~ (~run_in_executor~), futures; ~future-promise~ turns a future into a promise.                                                                                               |
+| [[https://github.com/egao1980/python-backend-cffi][python-backend-cffi]]   | 0.1.1   | asyncio itself, in the Lisp image: ~python-backend-cffi/async~ awaits coroutines from Lisp and turns them into promises; Lisp functions become ~async def~. Cancellation and timeouts go both ways. SBCL only, alpha. |
 
-Gap: no async/await syntax; callbacks chain with Blackbird.
+Gap: no async/await syntax; callbacks chain with Blackbird. Python coroutines can be awaited from Lisp through python-backend-cffi (example below).
 
 ** Python to CL examples
 :PROPERTIES:
@@ -191,3 +192,72 @@ Errors reject the promise and come back as conditions:
 
 #+RESULTS:
 : (EVP:AWAIT-TIMEOUT 0.5)
+
+~loop.create_future()~ settled from another thread, and ~add_done_callback~ (event-protocol 0.7.0):
+#+begin_src lisp
+(multiple-value-bind (promise resolve) (evp:make-promise)
+  (bt2:make-thread (lambda () (sleep 0.2) (funcall resolve 42)))
+  (evp:wait-promise promise :timeout 5))
+#+end_src
+
+#+RESULTS:
+: 42
+
+#+begin_src lisp
+(multiple-value-bind (promise resolve) (evp:make-promise)
+  (let ((seen '()))
+    (evp:on-settled promise (lambda (state result) (push (list state result) seen)))
+    (bt2:join-thread (bt2:make-thread (lambda () (funcall resolve :done))))
+    seen))
+#+end_src
+
+#+RESULTS:
+: ((:RESOLVED (:DONE)))
+
+*** asyncio itself, through python-backend-cffi
+CPython runs in the Lisp image; its asyncio loop runs on a Python thread. No Python packages needed, so ~start-python~ uses the default venv:
+#+begin_src lisp :exports source :results silent
+(asdf:load-system "python-backend-cffi/async")
+
+(defpackage #:asyncio-py
+  (:use #:cl)
+  (:local-nicknames (#:py #:python-backend-cffi)
+                    (#:pa #:python-backend-cffi/async)
+                    (#:evp #:event-protocol/promises)))
+(in-package #:asyncio-py)
+
+(py:start-python)
+(py:py-exec "import asyncio
+async def square(i):
+    await asyncio.sleep(1)
+    return i * i")
+#+end_src
+
+~await~ from Lisp, and ~asyncio.gather~ of three coroutines as stack promises:
+#+begin_src lisp
+(pa:py-await (py:py-call "square" 7) :timeout 5)
+#+end_src
+
+#+RESULTS:
+: 49
+
+#+begin_src lisp
+(let ((start (get-internal-real-time)))
+  (list (evp:wait-promise (apply #'evp:gather
+                                 (loop for i from 1 to 3
+                                       collect (pa:py-promise (py:py-call "square" i))))
+                          :timeout 5)
+        (round (- (get-internal-real-time) start) internal-time-units-per-second)))
+#+end_src
+
+#+RESULTS:
+: ((1 4 9) 1)
+
+~asyncio.wait_for~; the task is cancelled:
+#+begin_src lisp
+(handler-case (pa:py-await (py:py-call "asyncio.sleep" 5) :timeout 0.5)
+  (evp:await-timeout (e) (type-of e)))
+#+end_src
+
+#+RESULTS:
+: EVP:AWAIT-TIMEOUT

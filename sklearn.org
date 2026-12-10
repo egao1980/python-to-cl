@@ -38,12 +38,12 @@ Single algorithms in small libraries; no maintained toolkit with one API across 
 | [[https://github.com/shamazmazum/neural-classifier][neural-classifier]] | 2025-10     | Neural-network classifiers. Small. Not in cl-repo.                                                                                                                                                               |
 | [[https://github.com/vseloved/cl-nlp][cl-nlp]]                          | 2019-05     | NLP toolkit: tokenizers, taggers, corpora. Dormant. Not in cl-repo.                                                                                                                                              |
 | [[https://github.com/gonzojive/cl-svm][cl-svm]]                         | 2010-06     | Pure CL SVM. Dormant. Not in cl-repo.                                                                                                                                                                            |
-| [[https://github.com/digikar99/py4cl2][py4cl2]]                         | 2026-06     | v2.9.3. Calls scikit-learn itself in a Python process. Not in cl-repo.                                                                                                                                           |
+| [[https://github.com/digikar99/py4cl2][py4cl2]]                         | 2026-06     | v2.10.0 in cl-repo. Calls scikit-learn itself in a Python process; python-backend-py4cl2 sets up its venv.                                                                                                                                           |
 
 Statistics and linear algebra: [[file:scipy.org][SciPy]], [[file:numpy.org][NumPy]].
 
 *** cl-stack
-No machine-learning library. [[https://github.com/egao1980/rag-protocol][rag-protocol]] (0.1.3) has BM25 and cosine retrieval only; embeddings come from LLM backends ([[file:langchain.org][LangChain]]).
+No machine-learning library. [[https://github.com/egao1980/rag-protocol][rag-protocol]] (0.1.3) has BM25 and cosine retrieval only; embeddings come from LLM backends ([[file:langchain.org][LangChain]]). scikit-learn itself works through [[https://github.com/egao1980/python-backend-cffi][python-backend-cffi]] (0.1.1) or [[https://github.com/egao1980/python-backend-py4cl2][python-backend-py4cl2]] (0.1.0), both alpha; see below and the [[file:pytorch.org][PyTorch]] page.
 
 ** Python to CL examples
 :PROPERTIES:
@@ -88,3 +88,27 @@ Not in cl-repo. From their documentation, not run:
 
 #+RESULTS:
 : not run: cl-random-forest and cl-online-learning are not in cl-repo
+
+*** scikit-learn itself, through python-backend-cffi
+#+begin_src lisp :exports source :results silent
+(defsystem "sklearn-demo"
+  :defsystem-depends-on ("python-backend-cffi")
+  :depends-on ("python-backend-cffi")
+  :components ((:python-requirements "python" :packages ("scikit-learn"))
+               (:cffi-python "python-cffi")))
+#+end_src
+
+Keywords map to Python's (~:n-clusters~ is ~n_clusters~):
+#+begin_src lisp
+(asdf:load-system "sklearn-demo")
+(defpackage #:sklearn-demo (:use #:cl) (:local-nicknames (#:py #:python-backend-cffi)))
+(in-package #:sklearn-demo)
+
+(let ((km (py:py-method (py:py-call "sklearn.cluster.KMeans" :n-clusters 2 :n-init 1 :random-state 0)
+                        "fit" '((1 1) (1.5 2) (8 8) (9 8.5)))))
+  (list (py:py-method (py:py-attr km "labels_" :raw t) "tolist")
+        (py:py-method (py:py-attr km "cluster_centers_" :raw t) "tolist")))
+#+end_src
+
+#+RESULTS:
+: ((1 1 0 0) ((8.5d0 8.25d0) (1.25d0 1.5d0)))

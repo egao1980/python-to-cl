@@ -5,6 +5,17 @@
 
 What changed in the libraries these pages review, newest first. Back to the [[file+emacs:alternatives.org][index]].
 
+* 2026-12-10
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+- [[file+emacs:pytorch.org][PyTorch / transformers]], [[file+emacs:alternatives.org][index]]: cl-stack can call Python now. New repo python-backend-cffi 0.1.1 embeds CPython in SBCL through CFFI, with no C compiler: Python 3.13 – 3.15, free-threaded 3.14t and 3.15t too. Calls go both ways, a Lisp error that crosses Python comes back as the same condition, numpy arrays are shared without a copy (buffer-protocol), modules become Lisp packages, and Lisp can subclass Python classes. SBCL on x86-64 / arm64 only, and it is alpha ([[https://github.com/egao1980/python-backend-cffi][python-backend-cffi]], [[https://github.com/egao1980/cl-stack/issues/742][cl-stack#742]]). The PyTorch page now runs torch and a transformers pipeline through it.
+- [[file+emacs:pytorch.org][PyTorch]], [[file+emacs:sklearn.org][scikit-learn]]: py4cl2 2.10.0 is in cl-repo, and new repo python-backend-py4cl2 0.1.0 points it at the venv asdf-python made: ~(:py4cl2-python "py4cl2")~ in the ~.asd~ and no init code. The torch and transformers example on the PyTorch page runs now ([[https://github.com/egao1980/python-backend-py4cl2][python-backend-py4cl2]]).
+- [[file+emacs:packaging.org][pip / uv]]: new repo asdf-python 0.4.0 installs a system's Python packages, listed in its ~.asd~, into a venv shared across systems, with uv or pip. ~:python-version "3.14t"~ picks a uv-managed Python, ~:lock "pylock.toml"~ installs a lock file, version conflicts are conditions with restarts, and an install lock keeps several images from installing at once ([[https://github.com/egao1980/asdf-python][asdf-python]]; cl-stack PRs [[https://github.com/egao1980/cl-stack/pull/730][730]], [[https://github.com/egao1980/cl-stack/pull/741][741]], [[https://github.com/egao1980/cl-stack/pull/743][743]]).
+- [[file+emacs:asyncio.org][asyncio]]: python-backend-cffi/async awaits Python coroutines from Lisp (~py-await~), turns them into promises that ~gather~ takes, and makes ~async def~ functions from Lisp ones; cancellation and timeouts go both ways. Under it, event-protocol 0.6.0 – 0.7.0 has promises settled from any thread: ~make-promise~, ~wait-promise~, ~on-settled~ ([[https://github.com/egao1980/event-protocol/pull/40][event-protocol PR 40]], [[https://github.com/egao1980/event-protocol/pull/42][PR 42]]).
+- [[file+emacs:alternatives.org][index]], [[file+emacs:packaging.org][pip / uv]]: new repo asdf-java 0.3.0 does the same for Maven artifacts (~:maven-dependencies~ in the ~.asd~, resolved by coursier or Maven), and java-backend-openldk 0.2.0 takes its OpenLDK classpath from them ([[https://github.com/egao1980/asdf-java][asdf-java]], [[https://github.com/egao1980/java-backend-openldk][java-backend-openldk]]).
+- Open: py4cl2's ~defpymodule~ fails on transformers 5.27 (a ~TypeError~ while it reads arglists), so the PyTorch page calls the pipeline by name.
+
 * 2026-12-09
 :PROPERTIES:
 :UNNUMBERED: t

@@ -69,7 +69,7 @@ One line per page. Numbers are PyPI download ranks ([[https://hugovk.github.io/t
 ** AI and machine learning
 - [[file+emacs:openai.org][OpenAI / Anthropic SDKs]] (#97, #164). Third-party clients are small (cl-completions, openai-openapi-client, Ollama clients). cl-stack is strong: llm-protocol with OpenAI-compatible and Anthropic wires, streaming, tools, embeddings, llama.cpp in-process.
 - [[file+emacs:langchain.org][LangChain / LlamaIndex / MCP SDK]] (#198, #2737, #116). Third-party: MCP servers for a live image (cl-mcp, 40ants-lisp-dev-mcp), MCP frameworks (40ants-mcp, mcp-lisp) and image-resident agents (Autolith, nodecode). cl-stack: ai-agent-protocol, mcp-protocol, rag-protocol, A2A, AG-UI.
-- [[file+emacs:pytorch.org][PyTorch / TensorFlow / transformers]] (#397, #1040, #269). Weak: MGL (active, small), Caten (WIP), cl-waffe2 archived, cl-torch early; py4cl2 calls Python. cl-stack runs GGUF models through llama.cpp.
+- [[file+emacs:pytorch.org][PyTorch / TensorFlow / transformers]] (#397, #1040, #269). Weak: MGL (active, small), Caten (WIP), cl-waffe2 archived, cl-torch early. cl-stack runs GGUF models through llama.cpp, and calls PyTorch itself through python-backend-cffi or python-backend-py4cl2.
 - [[file+emacs:sklearn.org][scikit-learn]] (#155). Weak: CLML (compatibility fixes), cl-random-forest, cl-online-learning, cl-libsvm; no shared fit / predict toolkit.
 
 ** Documents and media
@@ -109,7 +109,7 @@ One line per page. Numbers are PyPI download ranks ([[https://hugovk.github.io/t
 :END:
 Libraries exist, but they are small, old, experimental or cover part of the job. Each has a page.
 
-- Deep learning: MGL (active, small), Caten (work in progress); call PyTorch through py4cl2. See [[file+emacs:pytorch.org][PyTorch]].
+- Deep learning: MGL (active, small), Caten (work in progress); call PyTorch through python-backend-cffi or python-backend-py4cl2. See [[file+emacs:pytorch.org][PyTorch]].
 - scikit-learn, SciPy: CLML, cl-random-forest; Lisp-Stat for statistics; GSLL is dormant. See [[file+emacs:sklearn.org][scikit-learn]], [[file+emacs:scipy.org][SciPy]].
 - Plotting: Vega-Lite (Lisp-Stat plot) or gnuplot wrappers; no native library with matplotlib's range. See [[file+emacs:matplotlib.org][matplotlib]].
 - Notebooks: common-lisp-jupyter. See [[file+emacs:jupyter.org][Jupyter]].
@@ -202,9 +202,9 @@ Now:
 | Data formats                  | json-protocol 0.2.4, yaml-protocol 0.7.0 (yaml-test-suite, custom tags), schema-protocol 0.3.1 (~defschema~, the Pydantic role; schema-protocol-proto 0.3.0 reads ~.proto~), html-protocol 0.1.2, xml-protocol 0.3.1 (XPath 1.0), messagepack-protocol 0.1.0, cbor-protocol 0.1.0, protobuf-protocol 0.2.0, cl-stack-config 0.3.1 (TOML / INI / .env + env, typed settings)                                          | No XSLT                                                                                                                     |
 | Text and time                 | datetime-protocol 0.5.1 (recurrence, natural-language ranges, Easter), cl-stack-tzdata, cl-stack-calendars 0.50.0, template-protocol 0.2.4 + template-backend-jinja 0.2.2 (Jinja)                                                                                                                                                                                                                              | No regex protocol (CL-PPCRE)                                                                            |
 | Data                          | sql-protocol 0.5.0 + sql-backend-mysql 0.2.1 (MySQL / MariaDB on mysql-protocol 0.3.0), sql-query 0.3.0 + sql-query-mysql 0.1.0, sql-orm 0.5.0, sql-migrate 0.3.0, csv-protocol 0.1.0, arrow-protocol 0.1.2 (Arrow IPC, Parquet)                                                                                                                                                                                                            | No identity map, no MySQL in sql-orm yet, no data frame, no array library, no compute kernels                                                        |
-| System                        | cl-stack-pathlib 0.14.0, process-protocol 0.4.2, pty-protocol 0.1.0, event-protocol 0.4.0 (~run-promise~, ~gather~), cl-stack-executors 0.2.0 (futures, ~pmap~), log-protocol 0.1.2, telemetry-protocol 0.3.2 (OTLP, Prometheus), sysinfo-protocol 0.1.1 (psutil), cli-protocol 0.3.0 (shell completion), tui-protocol 0.3.0 (progress bars, tables), revision-backend-git 0.5.1, compute-protocol 0.4.0, supervisor-protocol 0.5.0, browser-protocol 0.2.0 (CDP, launcher)                | sysinfo-protocol has no sensors, battery or users                                                                          |
+| System                        | cl-stack-pathlib 0.14.0, process-protocol 0.4.2, pty-protocol 0.1.0, event-protocol 0.7.0 (~run-promise~, ~gather~, promises settled from any thread), cl-stack-executors 0.2.0 (futures, ~pmap~), log-protocol 0.1.2, telemetry-protocol 0.3.2 (OTLP, Prometheus), sysinfo-protocol 0.1.1 (psutil), cli-protocol 0.3.0 (shell completion), tui-protocol 0.3.0 (progress bars, tables), revision-backend-git 0.5.1, compute-protocol 0.4.0, supervisor-protocol 0.5.0, browser-protocol 0.2.0 (CDP, launcher)                | sysinfo-protocol has no sensors, battery or users                                                                          |
 | Security, testing and tooling | crypto-protocol 0.9.1, secrets-protocol 0.1.3, cl-stack-jwt 0.3.3, egao1980/rove 0.12.2 (parametrize, fixtures, marks, JUnit XML, property tests), cl-repository (cl-repo) 0.32.3                                                                                                                                                                              | Rove features are open upstream PRs                                                                                         |
-| AI and machine learning       | llm-protocol 0.10.0 (typed errors, ~Retry-After~), llm-protocol-openai 0.8.0, llm-protocol-anthropic 0.6.1, llama-cpp 0.2.1 + llm-backend-llama-cpp 0.4.0 (GGUF chat templates), ai-agent-protocol 0.20.0, mcp-protocol 0.6.0 (sampling, elicitation), cl-stack-code 0.18.5, rag-protocol 0.1.4, conversation-protocol 0.4.0, a2a-protocol 0.2.1, ag-ui-protocol 0.4.1 | No training or tensors                                                                        |
+| AI and machine learning       | llm-protocol 0.10.0 (typed errors, ~Retry-After~), llm-protocol-openai 0.8.0, llm-protocol-anthropic 0.6.1, llama-cpp 0.2.1 + llm-backend-llama-cpp 0.4.0 (GGUF chat templates), ai-agent-protocol 0.20.0, mcp-protocol 0.6.0 (sampling, elicitation), cl-stack-code 0.18.5, rag-protocol 0.1.4, conversation-protocol 0.4.0, a2a-protocol 0.2.1, ag-ui-protocol 0.4.1, python-backend-cffi 0.1.1 and python-backend-py4cl2 0.1.0 (call PyTorch and friends) | No training or tensors in Lisp                                                                        |
 | Documents and media           | image-protocol 0.4.0 (resize, crop, rotate) + image-backend-stb 0.3.1 (native resize) and image-backend-lisp 0.1.0 (pure Lisp), canvas-protocol 0.1.1 + canvas-backend-svg 0.1.0 (charts), doc-extract-protocol 0.5.0 + doc-extract-backend-pdf 0.2.0, doc-extract-render-ooxml 0.3.0 (writes XLSX, DOCX), markdown-protocol 0.3.0 (CommonMark, GFM) + html-markdown 0.1.0                                                                                     | No PDF writer, no ~.pptx~, no image filters or drawing                                                                      |
 | Messaging and jobs            | mq-protocol 0.1.0 + mq-backend-amqp 0.3.0, mq-backend-kafka 0.2.3, cache-protocol 0.3.1 (LRU, ~defmemo~) + redis-protocol 0.1.0 + cache-backend-redis 0.4.0, task-protocol 0.2.2, mail-protocol 0.4.0 + mime-protocol 0.3.6, grpc-protocol 0.2.0 + grpc-backend-http2 0.4.2                                                                                                             | No AMQP push dispatch; no Redis Cluster; no task-queue layer                              |
 
@@ -216,9 +216,42 @@ For the [[#weak-or-partial][Weak or partial]] list cl-stack has local inference 
 :END:
 When no Lisp library does the job, you can still call the Python or Java one.
 
-- Python: there's no bridge in cl-stack. [[https://github.com/digikar99/py4cl2][py4cl2]] runs Python as a subprocess, and [[https://github.com/digikar99/py4cl2-cffi][py4cl2-cffi]] embeds CPython through CFFI. With either you can import torch, transformers or scikit-learn and call them ([[file+emacs:pytorch.org][PyTorch]], [[file+emacs:sklearn.org][scikit-learn]]). Neither is in cl-repo yet. For a script, a subprocess through process-protocol (~uv run …~) with JSON on stdout is enough. Arrow, Parquet, MessagePack and JSON carry data between the two.
+- Python: cl-stack has two backends, and both are alpha. You list the Python packages in the ~.asd~; [[https://github.com/egao1980/asdf-python][asdf-python]] 0.4.0 installs them into a shared venv at load (uv or pip), so there's no setup code. [[https://github.com/egao1980/python-backend-cffi][python-backend-cffi]] 0.1.1 embeds CPython 3.13 – 3.15 (free-threaded 3.14t / 3.15t too) in SBCL through CFFI, with no C compiler: calls both ways, Python errors as conditions, numpy arrays without a copy, asyncio coroutines as promises. SBCL on x86-64 or arm64 only. [[https://github.com/egao1980/python-backend-py4cl2][python-backend-py4cl2]] 0.1.0 points [[https://github.com/digikar99/py4cl2][py4cl2]] 2.10.0, now in cl-repo too, at that venv; Python runs as a subprocess, on any Lisp py4cl2 supports. Worked examples with torch and transformers are on the [[file+emacs:pytorch.org][PyTorch]] page, and with [[file+emacs:numpy.org][NumPy]], [[file+emacs:sklearn.org][scikit-learn]] and [[file+emacs:asyncio.org][asyncio]] on theirs. For a script, a subprocess through process-protocol (~uv run …~) with JSON on stdout is enough. Arrow, Parquet, MessagePack and JSON carry data between the two.
 - Java on ABCL: ABCL runs on the JVM, so any jar on the classpath can be called (~java:jstatic~, ~java:jnew~, ~java:jcall~). cl-stack has JVM backends: ICU4J for Unicode, i18n and l10n (cl-stack-icu4j 79.1.0), ~java.net.http~ for HTTP and WebSocket (http-backend-java 0.1.1), and NIO for the event loop (event-backend-nio 0.1.2).
-- Java on SBCL, no JVM: java-backend-openldk 0.1.1 loads Maven jars through [[https://github.com/atgreen/openldk][OpenLDK]], which translates JVM bytecode to Lisp. It needs a JDK 25 for the class library and doesn't run on Windows. Some JDK classes are missing (~MessageDigest~). Demo: [[https://github.com/egao1980/java-ldk-demo][java-ldk-demo]] (Commons Lang ~StringUtils~).
+- Java on SBCL, no JVM: java-backend-openldk 0.2.0 loads Java libraries through [[https://github.com/atgreen/openldk][OpenLDK]], which translates JVM bytecode to Lisp. The jars come from [[https://github.com/egao1980/asdf-java][asdf-java]] 0.3.0: Maven artifacts listed in the ~.asd~ (~:maven-dependencies~), resolved with their dependencies by coursier or Maven at load. It needs a JDK 25 for the class library and doesn't run on Windows. Some JDK classes are missing (~MessageDigest~). Demo: [[https://github.com/egao1980/java-ldk-demo][java-ldk-demo]] (Commons Lang ~StringUtils~).
+
+The two Python backends, each with numpy listed in the ~.asd~. In-process, SBCL only:
+#+begin_src lisp :exports source :results silent
+(defsystem "linspace-cffi"
+  :defsystem-depends-on ("python-backend-cffi")   ; brings asdf-python
+  :depends-on ("python-backend-cffi")
+  :components ((:python-requirements "python" :packages ("numpy>=2"))
+               (:cffi-python "python-cffi")))     ; starts CPython in that venv
+#+end_src
+
+#+begin_src lisp
+(asdf:load-system "linspace-cffi")   ; installs numpy on the first load
+(python-backend-cffi:py-method (python-backend-cffi:py-call "numpy.linspace" 0 1 5) "tolist")
+#+end_src
+
+#+RESULTS:
+: (0.0d0 0.25d0 0.5d0 0.75d0 1.0d0)
+
+Python in a subprocess, through py4cl2:
+#+begin_src lisp :exports source :results silent
+(defsystem "linspace-py4cl2"
+  :defsystem-depends-on ("python-backend-py4cl2") ; brings asdf-python and py4cl2
+  :components ((:python-requirements "python" :packages ("numpy>=2"))
+               (:py4cl2-python "py4cl2")))
+#+end_src
+
+#+begin_src lisp
+(asdf:load-system "linspace-py4cl2")
+(py4cl2:pycall "numpy.linspace" 0 1 5)
+#+end_src
+
+#+RESULTS:
+: #(0.0d0 0.25d0 0.5d0 0.75d0 1.0d0)
 
 Details: [[https://github.com/egao1980/cl-stack/blob/main/docs/capabilities/foreign-runtimes.md][cl-stack foreign-runtimes]].
 

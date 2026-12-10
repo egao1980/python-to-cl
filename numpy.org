@@ -40,7 +40,7 @@ CL arrays are n-dimensional with specialized element types (~double-float~, ~(un
 The 2023–2024 review lists numericals, Petalisp and cl-waffe2 (tensors for deep learning, experimental).
 
 *** cl-stack
-No array library. [[https://github.com/egao1980/arrow-protocol][arrow-protocol]] (0.1.2) reads and writes Arrow IPC and Parquet columns, see [[file:pandas.org][pandas]].
+No array library. [[https://github.com/egao1980/arrow-protocol][arrow-protocol]] (0.1.2) reads and writes Arrow IPC and Parquet columns, see [[file:pandas.org][pandas]]. For numpy itself, [[https://github.com/egao1980/python-backend-cffi][python-backend-cffi]] (0.1.1, alpha) runs CPython in the Lisp image and shares numpy arrays with Lisp without a copy, through [[https://github.com/egao1980/buffer-protocol][buffer-protocol]]; [[https://github.com/egao1980/python-backend-py4cl2][python-backend-py4cl2]] (0.1.0) calls it in a subprocess. Example below.
 
 ** Python to CL examples
 :PROPERTIES:
@@ -95,3 +95,29 @@ Not in cl-repo. From their documentation, not run:
 
 #+RESULTS:
 : not run: MAGICL, numericals and array-operations are not in cl-repo
+
+*** numpy itself, through python-backend-cffi
+numpy goes in the ~.asd~; loading the system installs it and starts CPython:
+#+begin_src lisp :exports source :results silent
+(defsystem "numpy-demo"
+  :defsystem-depends-on ("python-backend-cffi")
+  :depends-on ("python-backend-cffi" "buffer-protocol")
+  :components ((:python-requirements "python" :packages ("numpy>=2"))
+               (:cffi-python "python-cffi")))
+#+end_src
+
+Lisp writes into numpy's memory, no copy:
+#+begin_src lisp
+(asdf:load-system "numpy-demo")
+(defpackage #:numpy-demo (:use #:cl) (:local-nicknames (#:py #:python-backend-cffi)))
+(in-package #:numpy-demo)
+
+(py:py-exec "import numpy as np; a = np.arange(6.0).reshape(2, 3)")
+(list (stack-buffer:with-buffer (b (py:py-buffer "a" :writable t))
+        (setf (stack-buffer:buffer-ref b 0) 10d0)
+        (py:py-buffer-shape b))
+      (py:py-eval "float(a.sum())"))
+#+end_src
+
+#+RESULTS:
+: ((2 3) 25.0d0)
