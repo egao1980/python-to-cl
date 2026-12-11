@@ -5,6 +5,12 @@
 
 What changed in the libraries these pages review, newest first. Back to the [[file+emacs:alternatives.org][index]].
 
+* 2026-12-11
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+- [[file+emacs:dateutils.org][dateutil / holidays]]: cl-stack-calendars 0.75.0 takes Eritrea off rules. I found no holiday law, so the 0.68.0 rule list was guesswork dressed up as law. Now it keeps only the 33 dates a Ministry of Information report puts on a day, each citing its report, and the copied corpus answers the rest, as before 0.68.0. Where a report and the corpus disagree, the report wins for that year (Eid al-Fitr 2011, Eid al-Adha 2015, Timket 2024). No estimated dates; ~calendar-provenance~ says ~:attested~ ([[https://github.com/egao1980/cl-stack-calendars/issues/249][cl-stack-calendars#249]]).
+
 * 2026-12-10
 :PROPERTIES:
 :UNNUMBERED: t
