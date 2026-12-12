@@ -39,7 +39,7 @@ pandas is a fast, powerful, flexible and easy to use open source data analysis a
 The [[https://lisp-journey.gitlab.io/blog/csv-parsing-in-common-lisp/][Lisp Journey CSV and data frames post]] (2026-11) recommends cl-csv for simple use, DuckDB for speed, Lisp-Stat for data frames.
 
 *** cl-stack
-No data frame. Columnar and tabular I/O only:
+No data frame written in Lisp. Columnar and tabular I/O, and pandas itself inside the Lisp image through [[https://github.com/egao1980/python-backend-cffi][python-backend-cffi]] (0.6.1, alpha; SBCL, CCL, ECL, ABCL): a ~DataFrame~ is a Python object Lisp calls methods on, and a result comes back as Lisp values or as Parquet for arrow-protocol. Gaps: ~DataFrame.query~ fails when called from Lisp ([[https://github.com/egao1980/python-backend-cffi/issues/55][#55]]), a boolean mask works. Example below.
 
 | Library                                                          | Version | Verdict                                                                                                                                                                              |
 |------------------------------------------------------------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -126,3 +126,50 @@ pq.write_table(pa.Table.from_pylist(rows), "p.parquet")
 
 #+RESULTS:
 : (#(80 65 82 49) (("Alice" 7) ("Bob" 77)))
+
+*** pandas itself, through python-backend-cffi
+#+begin_src lisp :exports source :results silent
+(defsystem "pandas-demo"
+  :defsystem-depends-on ("python-backend-cffi")
+  :depends-on ("python-backend-cffi" "arrow-protocol")
+  :components ((:python-requirements "python" :packages ("pandas" "pyarrow"))
+               (:cffi-python "python-cffi")))
+#+end_src
+
+~df["age"].tolist()~, ~df[df.age > 30].name.tolist()~ and ~df.age.mean()~:
+#+begin_src lisp
+(asdf:load-system "pandas-demo")
+(defpackage #:pandas-demo (:use #:cl) (:local-nicknames (#:py #:python-backend-cffi)))
+(in-package #:pandas-demo)
+
+(defparameter *df*
+  (py:py-call "pandas.read_csv" (py:py-call "io.StringIO" "name,age,city
+Alice,7,Oslo
+Bob,77,Rome
+Carol,42,Oslo
+")))
+
+(let ((age (py:py-item *df* "age" :raw t)))
+  (list (py:py-method age "tolist")
+        (py:py-method (py:py-item (py:py-item *df* (py:py-compare :> age 30 :raw t) :raw t) "name" :raw t)
+                      "tolist")
+        (py:py-method (py:py-method age "mean") "item")))
+#+end_src
+
+#+RESULTS:
+: ((7 77 42) ("Bob" "Carol") 42.0d0)
+
+pandas groups, ~df.groupby("city").agg(people=("name", "count"), oldest=("age", "max"))~, and the result comes back as Parquet that arrow-protocol reads:
+#+begin_src lisp
+(let ((by-city (py:py-method (py:py-method *df* "groupby" "city") "agg"
+                             :people #("name" "count") :oldest #("age" "max")))
+      (out (py:py-call "io.BytesIO")))
+  (py:py-method by-city "to_parquet" out :compression :none)
+  (map 'list (lambda (r) (list (gethash "city" r) (gethash "people" r) (gethash "oldest" r)))
+       (stack-arrow:table-to-rows (stack-arrow:decode (py:py-method out "getvalue") :format :parquet))))
+#+end_src
+
+#+RESULTS:
+: (("Oslo" 2 42) ("Rome" 1 77))
+
+Run with Python 3.14.10 from uv, pandas 3.1.2 and pyarrow 26.0.1, on SBCL 2.6.11, macOS arm64.
