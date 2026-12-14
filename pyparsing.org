@@ -45,7 +45,7 @@ Grammars are a natural fit for macros, and there are many libraries.
 Regular expressions: see [[file:regex.org][re / regex]].
 
 *** cl-stack
-No grammar library. [[https://github.com/egao1980/lisp-source-protocol][lisp-source-protocol]] (0.2.4) parses Lisp source only (Eclector CST).
+No grammar library. [[https://github.com/egao1980/lisp-source-protocol][lisp-source-protocol]] (0.4.7) parses Lisp source only (Eclector CST).
 
 ** Python to CL examples
 :PROPERTIES:
