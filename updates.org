@@ -5,6 +5,12 @@
 
 What changed in the libraries these pages review, newest first. Back to the [[file+emacs:alternatives.org][index]].
 
+* 2026-12-24
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+- [[file+emacs:email.org][email]]: encoding-protocol 0.18.0. ~shift_jis~, ~cp932~, ~euc_jp~, ~gb2312~ and ~gbk~ are one encoding each, octet for octet with Python's codec of that name on every BMP code point and octet sequence. Before, ~shift_jis~ meant CP932, ~gb2312~ meant GBK, and EUC-JP had no JIS X 0212 (~"é".encode("euc-jp")~ failed). Mail sends CP932 and GBK under those labels, so mime-protocol 0.6.0 (~charset-superset~) and mail-protocol 0.6.1 read them as the supersets, as browsers do ([[https://github.com/egao1980/encoding-protocol/issues/8][encoding-protocol#8]]). Demo: [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/text-cjk-charsets][text-cjk-charsets]].
+
 * 2026-12-14
 :PROPERTIES:
 :UNNUMBERED: t
