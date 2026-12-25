@@ -5,6 +5,13 @@
 
 What changed in the libraries these pages review, newest first. Back to the [[file+emacs:alternatives.org][index]].
 
+* 2026-12-25
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+- [[file+emacs:requests.org][Requests]], [[file+emacs:httpx.org][HTTPX]]: http-protocol 0.11.0. ~http://user:pw@host/~ sends ~Authorization: Basic …~ and leaves the userinfo out of the request, as requests and httpx do; before, no backend sent any auth for it. Every backend refuses a CR, LF or NUL in a header value, a method or header name that isn't a token, and a space in the URL, before the request goes out (~check-request-head~). ~response-freshness~ gives a response's freshness in seconds from Cache-Control and Age. ~close-http-client~ closes a client of any backend, as ~Client.close()~ does, and ~http:with-client~ closes the one it made. Requests take an event-protocol cancel token; a backend that can't honour one refuses it ([[https://github.com/egao1980/http-protocol/issues/55][http-protocol#55]], [[https://github.com/egao1980/http-protocol/issues/95][#95]], [[https://github.com/egao1980/http-protocol/issues/107][#107]], [[https://github.com/egao1980/http-protocol/issues/71][#71]], [[https://github.com/egao1980/http-protocol/issues/73][#73]]; [[https://github.com/egao1980/http-protocol/pull/111][PR 111]]). Demo [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/http-client-policy][harness/http-client-policy]].
+- Open: cancel tokens and h2c in the async backend ([[https://github.com/egao1980/http-backend-async/issues/191][http-backend-async#191]], [[https://github.com/egao1980/http-backend-async/issues/190][#190]]).
+
 * 2026-12-24
 :PROPERTIES:
 :UNNUMBERED: t
