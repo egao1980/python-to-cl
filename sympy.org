@@ -94,7 +94,7 @@ Derivatives of s-expressions, the classic Lisp exercise:
 : 11.583853163452858d0
 
 *** Maxima
-Neither cl-repo nor Quicklisp (dist 2026-01-01) has Maxima or maxima-interface; Maxima has its own installers. From their documentation:
+Neither cl-repo nor Quicklisp (dist 2026-11-29) has Maxima or maxima-interface; Maxima has its own installers. From their documentation:
 #+begin_src lisp :eval no
 ;; Maxima's own language
 ;; diff(3*x^2 + sin(x), x);            => 6*x + cos(x)

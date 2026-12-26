@@ -76,7 +76,7 @@ client = storage.Client.create_anonymous_client()
 With a token from ~cl-stack-oauth2~ (or ~gcloud auth print-access-token~) the same call takes ~:headers '(("Authorization" . "Bearer …"))~; not run here.
 
 *** cl-azure
-Loads from Quicklisp (0.2.1) on SBCL 2.6.11. From its documentation:
+Loads from Quicklisp (0.2.1, dist 2026-11-29) on SBCL 2.6.11. From its documentation:
 #+begin_src lisp :eval no
 (ql:quickload "cl-azure" :silent t)
 

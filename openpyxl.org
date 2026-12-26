@@ -139,11 +139,13 @@ doc-extract-protocol reads that file too, since chipz 0.8.1 ([[https://github.co
 : Lisp	100
 
 *** cl-docx
-Neither cl-repo nor Quicklisp (dist 2026-01-01) has it. From its documentation:
+Loads from Quicklisp (dist 2026-11-29) on SBCL 2.6.11, but opens no file on macOS: it unpacks the ~.docx~ on Linux and Windows only, and then looks for a ~word/document.xml~ that isn't there. ~with-open-docx~ also writes the file back at the end; a second path keeps the original as it was. From its documentation:
 #+begin_src lisp :eval no
-(cl-docx:with-open-docx (doc #p"examples/report.docx")
+(ql:quickload "cl-docx" :silent t)
+
+(cl-docx:with-open-docx (doc #p"examples/report.docx" #p"copy.docx")
   (map 'vector #'cl-docx:read-value (cl-docx:get-all-texts doc)))
 #+end_src
 
 #+RESULTS:
-: not run: not in the Quicklisp dist of 2026-01-01 (the 2026-11-29 one has it)
+: The file #P"…/temp_report/word/document.xml" does not exist

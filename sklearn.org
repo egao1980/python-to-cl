@@ -75,7 +75,7 @@ k-means in a few lines:
 : ((0 0 1 1 0 1) ((7/6 1) (25/3 17/2)))
 
 *** cl-random-forest, cl-online-learning
-From Quicklisp (cl-random-forest 0.2, cl-online-learning 0.5), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+From Quicklisp (cl-random-forest 0.2, cl-online-learning 0.5, dist 2026-11-29; ~cl-repo ros -Q run~ starts a Lisp with it), on SBCL 2.6.11:
 #+begin_src lisp :results output
 (ql:quickload '("cl-random-forest" "cl-online-learning") :silent t)
 

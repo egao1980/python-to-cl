@@ -83,7 +83,7 @@ Matrix product by hand:
 : #2A((2.0d0 1.0d0) (4.0d0 3.0d0))
 
 *** MAGICL, numericals, array-operations
-From Quicklisp (MAGICL 0.11.0), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+From Quicklisp (MAGICL 0.11.0, dist 2026-11-29; ~cl-repo ros -Q run~ starts a Lisp with it), on SBCL 2.6.11:
 #+begin_src lisp
 (ql:quickload "magicl" :silent t)
 
@@ -106,7 +106,7 @@ array-operations 1.2.1, the same way:
 #+RESULTS:
 : #2A((0 1 2) (3 4 5))
 
-numericals 2024.12.0 does not load from Quicklisp on an Apple Silicon Mac: cl-bmas under it ships no bindings for that platform and tries to generate them with ~c2ffi~, which is not installed here. From its documentation:
+numericals 2024.12.0 does not load from Quicklisp (dist 2026-11-29) on an Apple Silicon Mac: cl-bmas under it ships no bindings for that platform and tries to generate them with ~c2ffi~, which is not installed here. From its documentation:
 #+begin_src lisp :eval no
 (ql:quickload "numericals")
 (numericals:+ (numericals:asarray '((1 2) (3 4))) 1)

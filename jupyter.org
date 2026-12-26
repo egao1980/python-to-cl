@@ -114,7 +114,7 @@ repl-backend-python 0.4.1 (alpha) starts ~python3~ and talks to a small helper i
 The same calls work on a Lisp image, Node.js, a browser page, a shell and PowerShell. Capability table measured on live sessions: [[https://github.com/egao1980/cl-stack/blob/main/docs/capabilities/repl.md][repl brief]].
 
 *** common-lisp-jupyter
-In Quicklisp (1.0); it needs Jupyter and the ZeroMQ C library. From its documentation:
+In Quicklisp (1.0, dist 2026-11-29); it needs Jupyter and the ZeroMQ C library. From its documentation:
 #+begin_src sh
 ros install common-lisp-jupyter
 jupyter console --kernel=common-lisp

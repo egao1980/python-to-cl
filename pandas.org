@@ -60,7 +60,7 @@ df["age"].tolist(), df[df.age > 30].name.tolist()
 #+end_src
 
 *** Lisp-Stat
-The example from the Lisp Journey post. From Quicklisp (Lisp-Stat 1.4.2), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+The example from the Lisp Journey post. From Quicklisp (Lisp-Stat 1.4.3, dist 2026-11-29; ~cl-repo ros -Q run~ starts a Lisp with it), on SBCL 2.6.11:
 #+begin_src lisp
 (ql:quickload "lisp-stat" :silent t)
 (in-package :ls-user)
