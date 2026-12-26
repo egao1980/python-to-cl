@@ -32,7 +32,7 @@ I want to … in Python → in Common Lisp. Third-party libraries first, then cl
 | analyse a CSV                            | csv, pandas                      | cl-csv, cl-duckdb; csv-protocol + sql-query-csv                            | [[file:csv.org][csv]], [[file:pandas.org][pandas]]                                      |
 | work with data frames                    | pandas, pyarrow                  | Lisp-Stat, vellum; arrow-protocol (Parquet I/O); pandas itself through python-backend-cffi | [[file:pandas.org][pandas]]                                                             |
 | compute on arrays                        | NumPy                            | CL arrays, MAGICL, numericals, LLA; numpy itself through python-backend-cffi, no copy | [[file:numpy.org][NumPy]]                                                               |
-| do statistics, optimisation, integration | SciPy, statsmodels               | Lisp-Stat, GSLL, linear-programming; SciPy and statsmodels themselves through python-backend-cffi | [[file:scipy.org][SciPy]]                                                               |
+| do statistics, optimisation, integration | SciPy, statsmodels               | Lisp-Stat, GSLL, linear-programming, optimize-protocol; SciPy and statsmodels themselves through python-backend-cffi | [[file:scipy.org][SciPy]]                                                               |
 | do symbolic maths                        | SymPy                            | Maxima                                                                     | [[file:sympy.org][SymPy]]                                                               |
 | plot data                                | matplotlib, Plotly               | Lisp-Stat plot (Vega-Lite), vgplot (gnuplot); canvas-protocol (SVG charts) | [[file:matplotlib.org][matplotlib]]                                                     |
 | explore in a notebook                    | Jupyter                          | common-lisp-jupyter; SLIME / SLY / org-babel                               | [[file:jupyter.org][Jupyter]]                                                           |
@@ -96,7 +96,7 @@ I want to … in Python → in Common Lisp. Third-party libraries first, then cl
 |---------------------------------+---------------------+----------------------------------------------+-------------------------------------|
 | write a CLI                     | Click, argparse     | clingon, adopt; cli-protocol                 | [[file:click.org][Click]]           |
 | build a terminal UI             | Rich, Textual, tqdm | cl-tuition, cl-ansi-text; tui-protocol       | [[file:rich.org][Rich]]             |
-| build a desktop GUI             | tkinter, PyQt       | nodgui (Tk), CLOG (browser), McCLIM, cl-gtk4 | [[file:tkinter.org][tkinter]]       |
+| build a desktop GUI             | tkinter, PyQt       | nodgui (Tk), CLOG (browser), McCLIM, cl-gtk4; ui-protocol | [[file:tkinter.org][tkinter]]       |
 | write tests                     | pytest              | FiveAM, Parachute, Rove                      | [[file:pytest.org][pytest]]         |
 | test properties                 | Hypothesis          | FiveAM ~for-all~, check-it; rove/property    | [[file:hypothesis.org][Hypothesis]] |
 | check types                     | mypy                | SBCL's compiler, Coalton                     | [[file:mypy.org][mypy]]             |

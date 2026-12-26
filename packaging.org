@@ -48,11 +48,11 @@ Executables: ~sb-ext:save-lisp-and-die~ writes the whole image as one binary (ex
 *** cl-stack
 | Library                                                                  | Version | Verdict                                                                                                                                                                                                                           |
 |--------------------------------------------------------------------------+---------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/cl-repository][cl-repository]] (~cl-repo~) | 0.34.7  | OCI packages on GHCR (~ghcr.io/egao1980/cl-systems~) with native libraries per platform; dependencies from the ~.asd~, a ~cl-repo.lock~; ~sync~ / ~test~ / ~run~ / ~ros~ / ~publish~. Every example on this site runs through it. |
+| [[https://github.com/egao1980/cl-repository][cl-repository]] (~cl-repo~) | 0.45.0  | OCI packages on GHCR (~ghcr.io/egao1980/cl-systems~) with native libraries per platform; dependencies from the ~.asd~, a ~cl-repo.lock~; ~sync~ / ~test~ / ~run~ / ~ros~ / ~publish~. Every example on this site runs through it. |
 | [[https://github.com/egao1980/asdf-python][asdf-python]]                 | 0.4.2   | A Lisp system's Python packages, listed in its ~.asd~ (~:python-requirements~), go into a venv shared across systems at load, with uv or pip. ~:python-version "3.14t"~ picks a uv-managed Python; ~:lock "pylock.toml"~ installs a lock file. Version conflicts are conditions with restarts (own venv, constraints, overrides), and an install lock keeps parallel images from clashing. Used by the two Python backends, see [[file:pytorch.org][PyTorch]]. |
 | [[https://github.com/egao1980/asdf-java][asdf-java]]                     | 0.3.1   | The same for Maven artifacts (~:maven-dependencies~): coursier or Maven resolves them at load, one classpath shared across systems. |
 
-Gaps: projects that share one store and fasl cache can still trip each other: a sync can remove a version another project uses, and Swank and non-Swank builds mix in the cache ([[https://github.com/egao1980/cl-repository/issues/428][cl-repository#428]], [[https://github.com/egao1980/cl-repository/issues/439][#439]]); no SBOM or signed packages ([[https://github.com/egao1980/cl-repository/issues/323][#323]]).
+Gap: no SBOM or signed packages ([[https://github.com/egao1980/cl-repository/issues/323][cl-repository#323]]).
 
 ** Which implementation
 :PROPERTIES:

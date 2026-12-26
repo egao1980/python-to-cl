@@ -39,8 +39,8 @@ No psutil equivalent. [[https://github.com/osicat/osicat][osicat]] covers a litt
 *** cl-stack
 | Library                                                                    | Version | Verdict                                                                                                                                            |
 |----------------------------------------------------------------------------+---------+----------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/process-protocol][process-protocol]]         | 0.7.0   | ~run~ (octets out / err, ~:input~, ~:env~ merge, ~:timeout~ → ~process-timeout-error~), ~launch~ / ~wait~ / ~kill :tree~, process groups, signals (SBCL, CCL, ECL, ABCL). |
-| [[https://github.com/egao1980/process-backend-uiop][process-backend-uiop]] | 0.3.9   | Default backend; Windows tree kill via job objects.                                                                                                |
+| [[https://github.com/egao1980/process-protocol][process-protocol]]         | 0.18.0  | ~run~ (octets out / err, ~:input~, ~:env~ merge, ~:timeout~ → ~process-timeout-error~), ~launch~ / ~wait~ / ~kill :tree~, process groups, signals (SBCL, CCL, ECL, ABCL). Text pipes default to the locale's encoding; ~signal-pid~ / ~pid-alive-p~ for any pid. |
+| [[https://github.com/egao1980/process-backend-uiop][process-backend-uiop]] | 0.8.0   | Default backend; Windows tree kill via job objects; ~:inherit~ for the parent's own streams.                                                                                                |
 | [[https://github.com/egao1980/pty-protocol][pty-protocol]]                 | 0.1.0   | Programs on pseudo-terminals (Unix pty, Windows ConPTY).                                                                                           |
 
 ** Python to CL examples

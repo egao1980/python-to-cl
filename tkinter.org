@@ -49,7 +49,14 @@ Many options, none dominant. The 2024 survey's free-form answers name GUI more t
 Commercial: LispWorks CAPI and Allegro CL's Common Graphics, both with free editions. The [[https://zenn.dev/g000001/articles/e4eb6ab1c9040f03eafa][2026 Zenn roundup]] calls LispWorks the realistic choice for one desktop app on Windows, macOS and Linux (GTK): Hobbyist licence $750 (64-bit); the free Personal Edition stops after 5 hours and caps the heap. See [[file+emacs:packaging.org][Which implementation]].
 
 *** cl-stack
-No native GUI yet: [[https://github.com/egao1980/ui-protocol][ui-protocol]] 0.2.0 has the contract (an Elm-style program over canvas-protocol components) and a headless backend; the webview and IUP backends come next. Terminal UIs: [[file:rich.org][tui-protocol]]. Browser views of a live image: [[https://github.com/egao1980/canvas-protocol][canvas-protocol]] (0.5.0, htmx, no client JavaScript of its own; see [[file:webui.org][htmx / React]]).
+| Library | Version | Verdict |
+|---------+---------+---------|
+| [[https://github.com/egao1980/ui-protocol][ui-protocol]] | 0.9.3 | One Elm-style program (~ui-init~ / ~ui-update~ / ~ui-view~) on every backend: windows, menus, forms, tables, trees, dialogs, drag and drop. A headless backend for tests, a debugger window, and access for agents under a policy. |
+| [[https://github.com/egao1980/ui-backend-iup][ui-backend-iup]] | 0.1.2 | Native widgets through IUP 4: Win32, Cocoa, GTK 3. |
+| [[https://github.com/egao1980/ui-backend-webview][ui-backend-webview]] | 0.1.0 | The same program in a webview window or the system browser. |
+| [[https://github.com/egao1980/ui-backend-tui][ui-backend-tui]] | 0.1.0 | The same program in a terminal. |
+
+All alpha; the three backends arrived on 2026-12-24. Demo [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/ui-hello-world][harness/ui-hello-world]]. Gap: charts and drawings don't show in the terminal. Terminal UIs: [[file:rich.org][tui-protocol]]. Browser views of a live image: [[https://github.com/egao1980/canvas-protocol][canvas-protocol]] (0.13.0, htmx, no client JavaScript of its own; see [[file:webui.org][htmx / React]]).
 
 ** Python to CL examples
 :PROPERTIES:
