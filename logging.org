@@ -39,7 +39,7 @@ structlog makes logging in Python faster, less painful, and more powerful by add
 *** cl-stack
 | Library                                                                | Version | Verdict                                                                                                      |
 |------------------------------------------------------------------------+---------+--------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/log-protocol][log-protocol]]             | 0.2.0   | One call site: levels, ~with-context~ fields, filters, async queue, text or structured (JSON / sexp) layout. |
+| [[https://github.com/egao1980/log-protocol][log-protocol]]             | 0.3.0   | One call site: levels, ~with-context~ fields, filters, redaction of secrets, async queue, text or structured (JSON / sexp) layout. |
 | [[https://github.com/egao1980/log-backend-log4cl][log-backend-log4cl]] | 0.2.0   | Default backend. Also ~log-backend-vom~ 0.2.0.                                                                   |
 | [[https://github.com/egao1980/telemetry-protocol][telemetry-protocol]] | 0.5.0   | Traces and spans, OTLP/HTTP export (OpenTelemetry role; telemetry-backend-otlp 0.4.0 batches spans, metrics and logs on a worker thread); Prometheus and OpenMetrics text (~render-prometheus~). |
 
