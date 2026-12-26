@@ -186,7 +186,7 @@ RAG, LlamaIndex's ~VectorStoreIndex.from_documents(docs).as_retriever()~. The st
 : ("Common Lisp handles errors with conditions and restarts.")
 
 *** cl-mcp, mcp-lisp
-Not in cl-repo. From their documentation, not run:
+Neither cl-repo nor Quicklisp (dist 2026-01-01) has either. From their documentation:
 #+begin_src lisp :eval no
 ;; cl-mcp: the image as an MCP server, stdio or HTTP
 (cl-mcp:run :transport :stdio)
@@ -200,4 +200,4 @@ Not in cl-repo. From their documentation, not run:
 #+end_src
 
 #+RESULTS:
-: not run: cl-mcp and mcp-lisp are not in cl-repo
+: not run: not in Quicklisp

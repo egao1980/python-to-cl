@@ -84,15 +84,17 @@ Dexador on threads:
 #+RESULTS:
 : ((200 200 200) 1)
 
-carrier on cl-async (from its README, not in cl-repo):
+carrier on cl-async, from its README. It loads from Quicklisp (carrier 0.1.1, cl-async 0.6.1) on SBCL 2.6.11; with Homebrew's libuv, set ~C_INCLUDE_PATH=/opt/homebrew/include~ first, or the build stops at ~uv.h~:
 #+begin_src lisp :eval no
+(ql:quickload "carrier" :silent t)
+
 (as:with-event-loop ()
   (blackbird:alet ((res (carrier:request "http://httpbin.org/get" :return-body t)))
     (format t "got response: ~a~%" (babel:octets-to-string res))))
 #+end_src
 
 #+RESULTS:
-: not run: cl-async and carrier are not in cl-repo
+: not run: sends a request to httpbin.org
 
 *** HTTP/2
 #+begin_src python

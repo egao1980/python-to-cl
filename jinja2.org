@@ -140,7 +140,7 @@ Mustache through the same core. Values are HTML-escaped, as the spec says:
 : Hello World! [a][&lt;b&gt;]
 
 *** Djula
-Not in cl-repo. From its documentation, not run.
+From Quicklisp (0.2), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11.
 
 ~templates/base.html~:
 #+begin_src html
@@ -156,31 +156,50 @@ Not in cl-repo. From its documentation, not run.
 {% endblock %}
 #+end_src
 
-#+begin_src lisp :eval no
+#+begin_src lisp
+(ql:quickload "djula" :silent t)
+
 (djula:add-template-directory #p"templates/")
 (defparameter +hello+ (djula:compile-template* "hello.html"))
 (djula:render-template* +hello+ nil :name "World" :items '("a" "<b>"))
 #+end_src
 
 #+RESULTS:
-: not run: Djula is not in cl-repo
+#+begin_example
+<html><body>
+<h1>Hello World!</h1>
+<ul><li>A</li><li>&lt;B&gt;</li></ul>
+</body></html>
+#+end_example
 
 *** Spinneret
-Not in cl-repo, not run:
-#+begin_src lisp :eval no
-(spinneret:with-html-string
-  (:h1 "Hello " name "!")
-  (:ul (dolist (item items) (:li item))))
+From Quicklisp (3.0), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+begin_src lisp
+(ql:quickload "spinneret" :silent t)
+
+(let ((name "World")
+      (items '("a" "<b>")))
+  (spinneret:with-html-string
+    (:h1 "Hello " name "!")
+    (:ul (dolist (item items) (:li item)))))
 #+end_src
 
 #+RESULTS:
-: not run: Spinneret is not in cl-repo
+#+begin_example
+<h1>Hello  World!</h1>
+<ul>
+ <li>a
+ <li>&lt;b&gt;
+</ul>
+#+end_example
 
 *** cl-mustache
-Not in cl-repo, not run:
-#+begin_src lisp :eval no
+From Quicklisp (0.12.3), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+begin_src lisp
+(ql:quickload "cl-mustache" :silent t)
+
 (mustache:render* "Hello {{name}}!" '((:name . "World")))
 #+end_src
 
 #+RESULTS:
-: not run: cl-mustache is not in cl-repo
+: Hello World!
