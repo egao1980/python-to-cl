@@ -5,6 +5,13 @@
 
 What changed in the libraries these pages review, newest first. Back to the [[file+emacs:alternatives.org][index]].
 
+* 2026-12-26
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+- [[file+emacs:optimization.org][OR-Tools / PuLP / Z3]]: a new page on optimization and constraints: linear, integer and quadratic problems, SAT, layout and rules, with what the Lisp solvers can explain and prove, and where they stop.
+- [[file+emacs:webassembly.org][wasmtime / Pyodide]]: a new page on WebAssembly: running it from Lisp, changing modules as data, and Lisp in the browser.
+
 * 2026-12-25
 :PROPERTIES:
 :UNNUMBERED: t
