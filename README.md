@@ -1,7 +1,7 @@
 # python-to-cl
 Common Lisp alternatives to popular Python packages: <https://egao1980.github.io/python-to-cl/>
 
-Each page: the Python package's features, the third-party Common Lisp libraries, the [cl-stack](https://github.com/egao1980/cl-stack) ones, then examples with their output. The front page, [alternatives.org](alternatives.org), is the state of the alternatives in November 2026: a verdict per page, what the community survey and ecosystem reviews say, what changed since 2020, where cl-stack fits, and sources.
+Each page: the Python package's features, the third-party Common Lisp libraries, the [cl-stack](https://github.com/egao1980/cl-stack) ones, then examples with their output. The front page, [alternatives.org](alternatives.org), is the state of the alternatives in December 2026: a verdict per page, what the community survey and ecosystem reviews say, what changed since 2020, where cl-stack fits, and sources.
 
 | Area | Pages |
 |------|-------|
