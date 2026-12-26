@@ -44,9 +44,9 @@ Bindings to the C clients are the mature route. All are small and quiet.
 *** cl-stack
 | Library                                                            | Version | Verdict                                                                                                                                                                          |
 |--------------------------------------------------------------------+---------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/mq-protocol][mq-protocol]]           | 0.1.0   | ~publish~ / ~subscribe~ / ~poll-messages~ / ~ack~ / ~nack~ / transactions; in-memory backend (at-least-once); capability catalogue.                                              |
-| [[https://github.com/egao1980/mq-backend-amqp][mq-backend-amqp]]   | 0.5.0   | AMQP 0-9-1 in pure CL: connects by host / port or ~amqp://~ / ~amqps://~ URL, SASL PLAIN, heartbeats, Basic.Get, broker Close as conditions; the channel reopens after an error. ~subscribe~ pushes deliveries to its handler on a dispatch thread (0.5.0). |
-| [[https://github.com/egao1980/mq-backend-kafka][mq-backend-kafka]] | 0.2.2   | librdkafka (native overlays from cl-repo, loaded at ASDF load) through CFFI: producer, consumer groups, ~ack~ commits the offset, keys and headers.                              |
+| [[https://github.com/egao1980/mq-protocol][mq-protocol]]           | 0.2.1   | ~publish~ / ~subscribe~ / ~poll-messages~ / ~ack~ / ~nack~ / transactions; in-memory backend (at-least-once); capability catalogue.                                              |
+| [[https://github.com/egao1980/mq-backend-amqp][mq-backend-amqp]]   | 0.7.0   | AMQP 0-9-1 in pure CL: connects by host / port or ~amqp://~ / ~amqps://~ URL, SASL PLAIN, heartbeats, Basic.Get, broker Close as conditions; the channel reopens after an error. ~subscribe~ pushes deliveries to its handler on a dispatch thread (0.5.0). |
+| [[https://github.com/egao1980/mq-backend-kafka][mq-backend-kafka]] | 0.2.3   | librdkafka (native overlays from cl-repo, loaded at ASDF load) through CFFI: producer, consumer groups, ~ack~ commits the offset, keys and headers.                              |
 
 Gaps: no NATS or MQTT.
 

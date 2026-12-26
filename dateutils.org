@@ -42,9 +42,9 @@
 *** cl-stack
 | Library                                                                | Version    | Verdict                                                                                                                                       |
 |------------------------------------------------------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/datetime-protocol][datetime-protocol]]   | 0.7.0      | Instants, durations, periods, dates, zones, strict RFC 3339 with RFC 9557 suffixes, HTTP-date, RFC 5545 recurrence, natural-language ranges, Easter. Not local-time based. |
+| [[https://github.com/egao1980/datetime-protocol][datetime-protocol]]   | 0.9.0      | Instants, durations, periods, dates, zones, strict RFC 3339 with RFC 9557 suffixes, HTTP-date, RFC 5545 recurrence, natural-language ranges, Easter. Not local-time based. |
 | [[https://github.com/egao1980/cl-stack-tzdata][cl-stack-tzdata]]       | 2026.6.0.1 | IANA tzdb bundled. No ~/usr/share/zoneinfo~ needed (Windows works).                                                                           |
-| [[https://github.com/egao1980/cl-stack-calendars][cl-stack-calendars]] | 0.76.1     | Holidays, business days, exchange sessions; rules run on logic-protocol.                                                                                                |
+| [[https://github.com/egao1980/cl-stack-calendars][cl-stack-calendars]] | 0.78.0     | Holidays, business days, exchange sessions; rules run on logic-protocol.                                                                                                |
 
 ** Python to CL examples
 :PROPERTIES:

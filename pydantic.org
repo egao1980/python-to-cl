@@ -40,8 +40,8 @@ Pydantic is the most widely used data validation library for Python.
 | Library                                                                    | Version | Verdict                                                                                                                                                    |
 |----------------------------------------------------------------------------+---------+------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/egao1980/schema-protocol][schema-protocol]]           | 0.9.1   | ~defschema~: CLOS models with types, constraints, defaults, enums, tagged unions, computed fields, ~:extra :forbid~, per-field restarts, format annotations. ~parse~ / ~dump~, ~make-schema~ (~create_model~), ~validate-value~ (~TypeAdapter~), ~dump-field~ (field serializers). |
-| [[https://github.com/egao1980/schema-protocol-json][schema-protocol-json]] | 0.5.3   | JSON Schema emit, compile and validation, drafts 04 to 2020-12, with format checks. Also ~-xsd~, ~-arrow~, ~-avro~.                                                                                   |
-| [[https://github.com/egao1980/cl-stack-config][cl-stack-config]]           | 0.2.0   | Settings from env, TOML, INI (pydantic-settings role).                                                                                                     |
+| [[https://github.com/egao1980/schema-protocol-json][schema-protocol-json]] | 0.7.0   | JSON Schema emit, compile and validation, drafts 04 to 2020-12, with format checks. Also ~-xsd~, ~-arrow~, ~-avro~.                                                                                   |
+| [[https://github.com/egao1980/cl-stack-config][cl-stack-config]]           | 0.3.2   | Settings from env, TOML, INI (pydantic-settings role).                                                                                                     |
 
 ** Python to CL examples
 :PROPERTIES:

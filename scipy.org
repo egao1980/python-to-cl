@@ -50,7 +50,7 @@ CL brings exact rationals, bignums and complex numbers in the standard. Numerica
 *** cl-stack
 Optimization in Lisp: [[https://github.com/egao1980/optimize-protocol][optimize-protocol]] 0.8.0 (new, 2026-12-24) has the ~linprog~ / ~milp~ role. Linear and convex quadratic problems are data; answers come with certificates you can check; variables can be integer or Boolean. optimize-backend-simplex and optimize-backend-qp are pure Lisp and answer in exact rationals, optimize-backend-highs and optimize-backend-osqp call the native solvers, and optimize-backend-local-search looks for a good answer without a proof (demo [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/optimize][harness/optimize]]).
 
-No other numerical library written in Lisp. SciPy and statsmodels themselves run inside the Lisp image through [[https://github.com/egao1980/python-backend-cffi][python-backend-cffi]] (0.6.1, alpha) on SBCL, CCL, ECL and ABCL: distributions, tests, optimizers, integrators and regression models are one ~py-call~ away, and a Lisp function works as the objective or the integrand. The numbers are computed by Python and its C and Fortran libraries, so a Python install comes along (uv fetches it on the first load). The [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/python-data-report][python-data-report]] demo runs SciPy statistics and signal processing over Arrow columns with no copy. Gaps: numpy scalars come back as Python objects, so the examples call ~item~ on them ([[https://github.com/egao1980/python-backend-cffi/issues/53][#53]]); keyword names with capitals (~A_ub~) need ~py-apply~ with strings ([[https://github.com/egao1980/python-backend-cffi/issues/54][#54]]). Examples below.
+No other numerical library written in Lisp. SciPy and statsmodels themselves run inside the Lisp image through [[https://github.com/egao1980/python-backend-cffi][python-backend-cffi]] (0.6.3, alpha) on SBCL, CCL, ECL and ABCL: distributions, tests, optimizers, integrators and regression models are one ~py-call~ away, and a Lisp function works as the objective or the integrand. The numbers are computed by Python and its C and Fortran libraries, so a Python install comes along (uv fetches it on the first load). The [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/python-data-report][python-data-report]] demo runs SciPy statistics and signal processing over Arrow columns with no copy. numpy scalars come back as Lisp numbers since 0.6.2. Gap: keyword names with capitals (~A_ub~) need ~py-apply~ with strings ([[https://github.com/egao1980/python-backend-cffi/issues/54][#54]]). Examples below.
 
 ** Python to CL examples
 :PROPERTIES:
@@ -127,19 +127,17 @@ The packages go in the ~.asd~; loading the system installs them and starts CPyth
                (:cffi-python "python-cffi")))
 #+end_src
 
-~norm.cdf~, ~norm.ppf~ and a two-sample t-test (statistic, p-value). ~num~ turns a numpy scalar into a Lisp number:
+~norm.cdf~, ~norm.ppf~ and a two-sample t-test (statistic, p-value):
 #+begin_src lisp
 (asdf:load-system "scipy-demo")
 (defpackage #:scipy-demo (:use #:cl) (:local-nicknames (#:py #:python-backend-cffi)))
 (in-package #:scipy-demo)
 
-(defun num (x) (py:py-method x "item"))
-
 (let ((test (py:py-call "scipy.stats.ttest_ind" '(5.1 4.9 5.6 5.8 6.0) '(6.3 6.6 7.1 6.9 7.4))))
-  (list (num (py:py-call "scipy.stats.norm.cdf" 1.96d0))
-        (num (py:py-call "scipy.stats.norm.ppf" 0.975d0))
-        (num (py:py-attr test "statistic" :raw t))
-        (num (py:py-attr test "pvalue" :raw t))))
+  (list (py:py-call "scipy.stats.norm.cdf" 1.96d0)
+        (py:py-call "scipy.stats.norm.ppf" 0.975d0)
+        (py:py-attr test "statistic")
+        (py:py-attr test "pvalue")))
 #+end_src
 
 #+RESULTS:
@@ -167,7 +165,7 @@ statsmodels: an ordinary least squares fit, ~sm.OLS(y, sm.add_constant(x)).fit()
        (fit (py:py-method (py:py-call "statsmodels.api.OLS" y (py:py-call "statsmodels.api.add_constant" x))
                           "fit")))
   (list (py:py-method (py:py-attr fit "params" :raw t) "tolist")
-        (num (py:py-attr fit "rsquared" :raw t))))
+        (py:py-attr fit "rsquared")))
 #+end_src
 
 #+RESULTS:

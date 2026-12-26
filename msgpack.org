@@ -44,10 +44,10 @@ None reads Python pickle files. The 2023–2024 review lists cl-binary-store as 
 *** cl-stack
 | Library                                                                    | Version | Verdict                                                                                 |
 |----------------------------------------------------------------------------+---------+-----------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/messagepack-protocol][messagepack-protocol]] | 0.1.0   | Same Lisp mapping as json-protocol plus ~bin~, ~ext~ and timestamps; serdes ~:msgpack~. |
-| [[https://github.com/egao1980/cbor-protocol][cbor-protocol]]               | 0.1.0   | RFC 8949: byte strings, tags, bignums, indefinite lengths on decode; serdes ~:cbor~.    |
-| [[https://github.com/egao1980/sexp-protocol][sexp-protocol]]               | 0.5.0   | serdes ~:sexp~: ~prin1~ / ~read~ with ~*read-eval*~ off; ~safe-read-sexp~ for untrusted text (nothing interned, no reader code run). |
-| [[https://github.com/egao1980/io-protocol][io-protocol]]                   | 0.1.0   | Object streams (~write-object~ / ~read-object~), printed text by default.               |
+| [[https://github.com/egao1980/messagepack-protocol][messagepack-protocol]] | 0.2.0   | Same Lisp mapping as json-protocol plus ~bin~, ~ext~ and timestamps; serdes ~:msgpack~. |
+| [[https://github.com/egao1980/cbor-protocol][cbor-protocol]]               | 0.2.0   | RFC 8949: byte strings, tags, bignums, indefinite lengths on decode; serdes ~:cbor~.    |
+| [[https://github.com/egao1980/serdes-protocol][sexp-protocol]]               | 0.9.1   | serdes ~:sexp~: ~prin1~ / ~read~ with ~*read-eval*~ off; ~safe-read-sexp~ for untrusted text (nothing interned, no reader code run). |
+| [[https://github.com/egao1980/io-protocol][io-protocol]]                   | 0.3.3   | Object streams (~write-object~ / ~read-object~), printed text by default.               |
 
 No object-graph format of its own: cl-store and cl-marshal fill that role.
 
