@@ -6,6 +6,8 @@ description: Common Lisp alternatives to popular Python packages, third-party li
 author: Nikolai Matiushev
 domain: https://egao1980.github.io/python-to-cl
 language: en
+# Pixels: wide enough for the five-column tables of the index; every page is this wide.
+content-width: 1200
 pages-dir: "."
 index: alternatives.org
 exclude: [README.md]
