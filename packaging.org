@@ -141,7 +141,7 @@ cl-repo ros +Q run -- --load hello.lisp \
 The binary is 36 MB: the whole image, compiler included. ~:compression t~ shrinks it on an SBCL built with zlib or zstd; Deploy adds the foreign libraries; tree-shaker (above) drops unused code. ~ros build hello.ros~ does the same for a Roswell script.
 
 *** Qlot, ocicl
-From their documentation, not run:
+From their documentation; the commands install both tools and change the project, so they were not run here:
 #+begin_src sh
 qlot init && qlot add dexador && qlot install && qlot exec ros run
 ocicl setup && ocicl install dexador

@@ -164,7 +164,7 @@ What went over the wire; note the prompt-cache breakpoint:
 : {"max_tokens":32,"messages":[{"content":[{"cache_control":{"type":"ephemeral"},"text":"ping","type":"text"}],"role":"user"}],"model":"claude-sonnet-4-5"}
 
 *** cl-completions
-Not in cl-repo. From its documentation, not run:
+Neither cl-repo nor Quicklisp (dist 2026-01-01) has it. From its documentation:
 #+begin_src lisp :eval no
 (let ((completer (make-instance 'completions:openai-completer
                                 :api-key (uiop:getenv "OPENAI_API_KEY"))))
@@ -172,4 +172,4 @@ Not in cl-repo. From its documentation, not run:
 #+end_src
 
 #+RESULTS:
-: not run: cl-completions is not in cl-repo
+: not run: not in Quicklisp, and needs an OpenAI key
