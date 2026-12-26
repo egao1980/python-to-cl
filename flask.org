@@ -132,16 +132,26 @@ An app is a function from the environment plist to ~(status headers body)~:
 #+end_src
 
 *** easy-routes
-Not in cl-repo. From its documentation, not run:
-#+begin_src lisp :eval no
+From Quicklisp (dist 2026-01-01), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+begin_src lisp
+(ql:quickload "easy-routes" :silent t)
+
 (easy-routes:defroute item ("/items/:id" :method :get) (&get q)
   (format nil "item ~a, q=~a" id q))
 
+(easy-routes:genurl 'item :id 3 :q "x")
+#+end_src
+
+#+RESULTS:
+: /items/3?q=x
+
+Serving it:
+#+begin_src lisp :eval no
 (hunchentoot:start (make-instance 'easy-routes:easy-routes-acceptor :port 8080))
 #+end_src
 
 #+RESULTS:
-: not run: easy-routes is not in cl-repo
+: not run: starts a web server
 
 *** cl-stack
 https://github.com/egao1980/cl-stack/blob/main/docs/cookbooks/http-server.md

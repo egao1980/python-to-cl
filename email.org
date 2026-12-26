@@ -206,11 +206,11 @@ To Mailpit, with an attachment; against a real server add ~:ssl :starttls :authe
 : ("Report attached" 1)
 
 *** trivial-imap
-Not in cl-repo. From its documentation, not run:
+Neither cl-repo nor Quicklisp (dist 2026-01-01) has it. From its documentation:
 #+begin_src lisp :eval no
 (trivial-imap:with-imap-connection (conn "imap.example.com" "ann" "secret")
   (trivial-imap:fetch-messages conn "INBOX" :limit 10))
 #+end_src
 
 #+RESULTS:
-: not run: trivial-imap is not in cl-repo
+: not run: not in Quicklisp, and needs an IMAP server

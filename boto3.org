@@ -57,8 +57,10 @@ s3.get_object(Bucket="my-bucket", Key="a/b.txt")["Body"].read()
 #+end_src
 
 *** ZS3
-Not in cl-repo. From its documentation, not run:
+Loads from Quicklisp (release 1.3.4) on SBCL 2.6.11. From its documentation; every call goes to S3, ~authorized-url~ too: it looks up the bucket's region before it signs.
 #+begin_src lisp :eval no
+(ql:quickload "zs3" :silent t)
+
 (setf zs3:*credentials* (zs3:file-credentials "~/.aws-keys"))
 (zs3:put-string "hello" "my-bucket" "a/b.txt")
 (zs3:get-string "my-bucket" "a/b.txt")
@@ -66,11 +68,13 @@ Not in cl-repo. From its documentation, not run:
 #+end_src
 
 #+RESULTS:
-: not run: ZS3 is not in cl-repo
+: not run: needs an AWS account
 
 *** Pirá
-Not in cl-repo. From its documentation, not run:
+Loads from Quicklisp (dist 2026-01-01) on SBCL 2.6.11, one system per service. From its documentation:
 #+begin_src lisp :eval no
+(ql:quickload '("pira" "pira/s3" "pira/sns") :silent t)
+
 (setf pira:*session* (pira:make-session))           ; default credential chain
 (pira/s3:put-object :bucket "my-bucket" :key "a/b.txt" :body "hello")
 (pira/s3:get-object :bucket "my-bucket" :key "a/b.txt")
@@ -78,7 +82,7 @@ Not in cl-repo. From its documentation, not run:
 #+end_src
 
 #+RESULTS:
-: not run: Pirá is not in cl-repo
+: not run: needs an AWS account
 
 *** cl-stack
 #+begin_src lisp :exports source :results silent
