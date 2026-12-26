@@ -54,7 +54,7 @@ All new since late November 2026, and alpha. A problem is a list, so you can bui
 
 | Library | Version | Verdict |
 |---------+---------+---------|
-| [[https://github.com/egao1980/optimize-protocol][optimize-protocol]] | 0.8.0 | The ~linprog~ / ~milp~ / CVXPY role for linear and convex quadratic problems: real, integer and Boolean variables, soft constraints in levels, objectives in order of importance, duals, the constraints that make a problem infeasible, certificates. |
+| [[https://github.com/egao1980/optimize-protocol][optimize-protocol]] | 0.9.0 | The ~linprog~ / ~milp~ / CVXPY role for linear and convex quadratic problems: a short form (~with-solution~), real, integer and Boolean variables, soft constraints in levels, objectives in order of importance, duals, the constraints that make a problem infeasible, certificates. |
 | [[https://github.com/egao1980/optimize-backend-simplex][optimize-backend-simplex]] | 0.4.0 | Exact rational simplex with branch and bound. The default choice for small problems. |
 | [[https://github.com/egao1980/optimize-backend-highs][optimize-backend-highs]] on [[https://github.com/egao1980/cl-stack-highs][cl-stack-highs]] | 0.1.0, 1.16.1.0 | The HiGHS solver, shipped with the package for Linux, macOS and Windows. Linear problems; no integer variables yet ([[https://github.com/egao1980/optimize-backend-highs/issues/4][#4]]). |
 | [[https://github.com/egao1980/optimize-backend-qp][optimize-backend-qp]] | 0.1.0 | Convex quadratic problems in exact rationals. Meant for tens of variables. |
@@ -171,18 +171,17 @@ r = milp(c=[-50, -40], constraints=LinearConstraint([[2, 1], [1, 2]], ub=[45, 50
 r.x, -r.fun   # [14. 17.], 1380.0
 #+end_src
 
+~with-solution~ states the problem, solves it and binds the answer: first the variables, then a name for the objective and one for the solution itself.
 #+begin_src lisp
-(let* ((whole (opt:make-problem :variables '((desk :kind :integer :lower 0)
-                                             (shelf :kind :integer :lower 0))
-                                :constraints *limits*
-                                :objective '(:maximize (+ (* 50 desk) (* 40 shelf)))))
-       (s (opt:solve whole :backend *simplex*)))
-  (list (opt:solution-status s) (opt:solution-values s) (opt:solution-objective s)
-        (opt:solution-certificate s)))
+(opt:with-solution (((desk :kind :integer :lower 0) (shelf :kind :integer :lower 0)) profit s)
+    (:constraints *limits*
+     :objective '(:maximize (+ (* 50 desk) (* 40 shelf)))
+     :backend *simplex*)
+  (list (opt:solution-status s) desk shelf profit (opt:solution-certificate s)))
 #+end_src
 
 #+RESULTS:
-: (:OPTIMAL ((DESK . 14) (SHELF . 17)) 1380 (:FEASIBLE :VALUES ((DESK . 14) (SHELF . 17))))
+: (:OPTIMAL 14 17 1380 (:FEASIBLE :VALUES ((DESK . 14) (SHELF . 17))))
 
 The certificate says ~:feasible~: it proves that 14 and 17 fit. That nothing beats 1380 comes from the search.
 
@@ -425,16 +424,54 @@ constraint-logic-protocol joins the two: rules with linear constraints in them.
  T NIL)
 #+end_example
 
-*** linear-programming
-Not in cl-repo. From its documentation, not run:
-#+begin_src lisp :eval no
-(linear-programming:with-solved-problem ((max (= w (+ x (* 4 y) (* 3 z))))
-                                         (<= (+ (* 2 x) y) 8)
-                                         (<= (+ y z) 7))
-  (format t "Objective value solution: ~A~%" w))   ; 57/2
+*** One form: with-solution and linear-programming
+The example from linear-programming's documentation, in both libraries. First ~with-solution~:
+#+begin_src lisp
+(opt:with-solution (((x :lower 0) (y :lower 0) (z :lower 0)) w)
+    (:constraints '((<= (+ (* 2 x) y) 8)
+                    (<= (+ y z) 7))
+     :objective '(:maximize (+ x (* 4 y) (* 3 z)))
+     :backend *simplex*)
+  (list x y z w))
 #+end_src
 
 #+RESULTS:
-: not run: linear-programming is not in cl-repo
+: (1/2 7 0 57/2)
+
+linear-programming isn't in cl-repo, so it comes from Quicklisp (2.3.0), in a Lisp started with ~cl-repo ros -Q run~:
+#+begin_src lisp
+(ql:quickload "linear-programming" :silent t)
+
+(linear-programming:with-solved-problem ((max (= w (+ x (* 4 y) (* 3 z))))
+                                         (<= (+ (* 2 x) y) 8)
+                                         (<= (+ y z) 7))
+  (list x y z w))
+#+end_src
+
+#+RESULTS:
+: (1/2 7 0 57/2)
+
+linear-programming reads more like the textbook: no quotes, no list of variables, and ~(reduced-cost x)~ works in the body. It takes every variable as at least 0; in ~with-solution~ you write that bound, and a variable without one can go negative. The numbers in ~with-solved-problem~ are fixed when the code is compiled; a Lisp variable in a constraint is taken for one more unknown, and a problem built at run time goes through ~parse-linear-problem~ and ~solve-problem~. ~with-solution~ takes run-time numbers with backquote, any backend, names for the constraints, and can hand you the solution with its certificate.
+
+When there is no answer, the body doesn't run. ~with-solution~ signals an error, and a handler can put another problem in its place:
+#+begin_src lisp
+(defun best-week (order)
+  (opt:with-solution (((desk :lower 0) (shelf :lower 0)) profit)
+      (:constraints (append *limits* `((:constraint order (>= (+ desk shelf) ,order))))
+       :objective '(:maximize (+ (* 50 desk) (* 40 shelf)))
+       :backend *simplex*)
+    (list desk shelf profit)))
+
+(list (best-week 20)
+      (handler-case (best-week 35)
+        (opt:optimize-no-values (c)
+          (opt:solution-status (opt:optimize-no-values-solution c))))
+      (handler-bind ((opt:optimize-no-values
+                       (lambda (c) (use-value *plan* c))))
+        (best-week 35)))
+#+end_src
+
+#+RESULTS:
+: ((40/3 55/3 1400) :INFEASIBLE (40/3 55/3 1400))
 
 Run on SBCL 2.6.11, macOS arm64, with the versions in the table above. Python: SciPy 1.18.1, CVXPY 1.10.0, python-sat 1.9.dev27, kiwisolver 1.5.1, clingo 5.8.3. More examples: [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/optimize][harness/optimize]], [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/sat][harness/sat]], [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/logic][harness/logic]], [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/constraint-logic][harness/constraint-logic]].
