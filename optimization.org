@@ -1,0 +1,440 @@
+#+TITLE: OR-Tools / PuLP / Z3: optimization and constraints
+#+AUTHOR: Nikolai Matiushev
+#+EMAIL: egao1980@gmail.com
+#+OPTIONS: author:t email:t toc:t
+#+PROPERTY: header-args:lisp  :session *lisp* :exports both :async
+
+* OR-Tools / PuLP / Z3
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+https://developers.google.com/optimization
+
+https://coin-or.github.io/pulp/
+
+https://github.com/Z3Prover/z3
+
+You say what a good answer looks like, and a solver finds one: the best production plan, a timetable without clashes, a window layout, who may read which file.
+
+** Features
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
++ Linear and mixed-integer problems: ~scipy.optimize~ (~linprog~, ~milp~, both on HiGHS), PuLP, highspy
++ Convex problems: CVXPY as the modelling language, OSQP among its solvers
++ Scheduling and combinatorial puzzles: OR-Tools CP-SAT (~add_no_overlap~, ~add_cumulative~, ~add_all_different~, ~add_circuit~), python-constraint for small ones
++ SAT and SMT: python-sat (CaDiCaL, Glucose and others behind one API), Z3 (integers, reals, bit vectors, arrays, strings)
++ Layout: kiwisolver, the Cassowary method, which matplotlib uses
++ Rules: clingo (answer set programming), pyDatalog
+
+** Common Lisp alternatives
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+Lisp has old roots here (Screamer is from the 1990s), and few libraries that are both maintained and complete. None of these is in cl-repo.
+
+| Library | Last commit | Verdict |
+|---------+-------------+---------|
+| [[https://github.com/neil-lindquist/linear-programming][linear-programming]] | 2026-04 | v2.3.0. The PuLP role: problems as s-expressions, simplex and branch and bound in Lisp, integer and binary variables, reduced costs, exact when the input is. Good documentation. |
+| [[https://github.com/neil-lindquist/linear-programming-glpk][linear-programming-glpk]], [[https://github.com/kparen/linear-programming-scip][linear-programming-scip]] | 2026-04, 2026-03 | Native backends for it: GLPK, and SCIP for harder mixed-integer problems. GPL. |
+| [[https://github.com/swapneils/screamer][Screamer]] | 2025-07 | Backtracking and constraint variables over integers, reals and symbols, built into Lisp functions. The python-constraint role and more. This is the maintained fork; [[https://github.com/nikodemus/screamer][nikodemus/screamer]] stopped in 2021. |
+| [[https://codeberg.org/shinmera/classowary][classowary]] | 2026-12 | Cassowary in Lisp: the kiwisolver role. |
+| [[https://github.com/mister-walter/cl-z3][cl-z3]] | 2025-02 | Binding of Z3's C API, tested by its author on SBCL and CCL. The way to SMT from Lisp. Needs Z3 and a C compiler. |
+| [[https://github.com/GrammaTech/cl-smt-lib][cl-smt-lib]] | 2022-03 | Talks SMT-LIB to a solver process. Quiet. |
+| [[https://github.com/cl-model-languages/cl-sat][cl-sat]] | 2022-04 | One interface to SAT solver programs (Glucose and others). Quiet; its siblings for MILP, SMT and MiniZinc stopped in 2017. |
+| [[https://github.com/selwynsimsek/sat-lisp][sat-lisp]] | 2024-11 | Incremental SAT through the IPASIR C interface (CaDiCaL, MiniSat …). Bring your own shared library. |
+| [[https://github.com/bpanthi977/nlopt][nlopt]] | 2022-03 | Binding of NLopt for nonlinear problems. Quiet. |
+| [[https://github.com/melisgl/mgl-gpr][mgl-gpr]] | 2026-12 | Evolutionary search: genetic programming and differential evolution. |
+| [[https://github.com/inconvergent/cl-grph][cl-grph]] | 2026-01 | Immutable graphs with a Datalog query language. |
+
+SciPy's own optimizers also run in the Lisp image, with a Lisp function as the objective: see [[file:scipy.org][SciPy]].
+
+*** cl-stack
+All new since late November 2026, and alpha. A problem is a list, so you can build it with backquote, print it and store it. Except for the two native solvers it is all Lisp.
+
+| Library | Version | Verdict |
+|---------+---------+---------|
+| [[https://github.com/egao1980/optimize-protocol][optimize-protocol]] | 0.8.0 | The ~linprog~ / ~milp~ / CVXPY role for linear and convex quadratic problems: real, integer and Boolean variables, soft constraints in levels, objectives in order of importance, duals, the constraints that make a problem infeasible, certificates. |
+| [[https://github.com/egao1980/optimize-backend-simplex][optimize-backend-simplex]] | 0.4.0 | Exact rational simplex with branch and bound. The default choice for small problems. |
+| [[https://github.com/egao1980/optimize-backend-highs][optimize-backend-highs]] on [[https://github.com/egao1980/cl-stack-highs][cl-stack-highs]] | 0.1.0, 1.16.1.0 | The HiGHS solver, shipped with the package for Linux, macOS and Windows. Linear problems; no integer variables yet ([[https://github.com/egao1980/optimize-backend-highs/issues/4][#4]]). |
+| [[https://github.com/egao1980/optimize-backend-qp][optimize-backend-qp]] | 0.1.0 | Convex quadratic problems in exact rationals. Meant for tens of variables. |
+| [[https://github.com/egao1980/optimize-backend-osqp][optimize-backend-osqp]] on [[https://github.com/egao1980/cl-stack-osqp][cl-stack-osqp]] | 0.1.0, 1.0.0.0 | The OSQP solver for larger quadratic problems. Answers in doubles, with a stated accuracy. |
+| [[https://github.com/egao1980/optimize-backend-cassowary][optimize-backend-cassowary]] | 0.1.0 | The kiwisolver role: a session that keeps its state while you drag a divider. |
+| [[https://github.com/egao1980/optimize-backend-local-search][optimize-backend-local-search]] | 0.1.1 | Hill climbing, annealing and late acceptance, also over your own Lisp function. Finds a good answer and proves nothing about it. |
+| [[https://github.com/egao1980/sat-protocol][sat-protocol]] | 0.7.1 | The python-sat role: formulas, "at most k" and weighted sums, ~solve~, ~minimize~, unsat cores, sessions, DIMACS, DRAT proofs and a checker for them. |
+| [[https://github.com/egao1980/sat-backend-cdcl][sat-backend-cdcl]], [[https://github.com/egao1980/sat-backend-dpll][sat-backend-dpll]] | 0.5.1, 0.2.0 | Two solvers in Lisp. Take cdcl; dpll is the simple one to compare with. |
+| [[https://github.com/egao1980/logic-protocol][logic-protocol]] + [[https://github.com/egao1980/logic-backend-datalog][logic-backend-datalog]] | 0.9.0, 0.8.1 | The pyDatalog role: rules and facts as lists, negation, counts and sums, updates that redo only what changed, ~explain~ for why a fact holds or doesn't. |
+| [[https://github.com/egao1980/constraint-logic-protocol][constraint-logic-protocol]] + [[https://github.com/egao1980/constraint-logic-backend-datalog][constraint-logic-backend-datalog]] | 0.3.0, 0.2.0 | Rules whose answers are ranges: "this panel fits here if its width is between 200 and 320". |
+
+What you get here that is harder to get in Python:
+- Exact numbers. ~40/3~ stays ~40/3~, with no tolerance to choose. SciPy, PuLP's solvers and OSQP compute in doubles; Z3 has exact rationals too.
+- Answers you can check. An optimum of a linear problem comes with multipliers that prove it, and ~check-certificate~ checks them with no solver involved. An "unsatisfiable" from the SAT solver can come with a proof. python-sat's Glucose and Z3 can write proofs as well; ~linprog~ and ~milp~ leave the checking to you. An integer optimum found by search carries a weaker certificate: it proves that the point is allowed, and the optimality is the solver's word.
+- Reasons. ~infeasible-core~, ~unsat-core~ and ~explain~ name the constraints or the facts at fault. highspy, OR-Tools, python-sat, Z3 and clingo have cores too; ~linprog~ says "infeasible" and stops there.
+
+Gaps:
+- Nothing like CP-SAT: no intervals, no ~no_overlap~, ~cumulative~, ~all_different~ or ~circuit~, no parallel search. A timetable has to be spelled out in Boolean clauses or 0-1 variables. For real scheduling use OR-Tools.
+- No SMT: no bit vectors, arrays or strings mixed with logic. Use cl-z3.
+- No general nonlinear solver. Quadratic objectives have to be convex, and constraints linear; anything else goes to local search, which gives no proof.
+- No answer set programming: clingo has no counterpart, only Datalog.
+- Mixed-integer problems stay small, since the native backend takes linear problems only and the Lisp one starts every node from scratch ([[https://github.com/egao1980/optimize-backend-simplex/issues/4][#4]]).
+
+Speed, on a busy Apple silicon Mac with SBCL 2.6.11, one run each, so read these as sizes:
+
+| Task | Lisp | Native |
+|------+------+--------|
+| dense LP, 40 variables by 60 rows | exact simplex 21 ms | HiGHS from Lisp 0.8 ms |
+| dense LP, 60 by 80 | exact simplex 206 ms | HiGHS from Lisp 1.5 ms |
+| random 3-SAT, 200 variables, 4 instances | sat-backend-cdcl 25 – 72 ms | CaDiCaL 19 – 87 ms, Glucose 4 100 – 319 ms |
+| random 3-SAT, 300 variables, the two hard ones of 4 | sat-backend-cdcl 20 s, 42 s | CaDiCaL 3.3 s, 20 s; Glucose 4 10 s, 20 s |
+
+The exact simplex falls behind fast as problems grow, and at 15,000 variables it runs out of memory ([[https://github.com/egao1980/optimize-backend-simplex/issues/6][#6]]). On all three LPs of that run (the third has 20 variables) the doubles from HiGHS were close to the optimum and failed the exact check, so its answers there are good and unproven. The SAT solver does well on random formulas of this size; industrial instances with millions of clauses are another matter, and I haven't tried any.
+
+** Python to CL examples
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+#+begin_src lisp :exports source :results silent
+(asdf:load-system "optimize-backend-simplex")
+(asdf:load-system "optimize-backend-highs")
+(asdf:load-system "optimize-backend-qp")
+(asdf:load-system "optimize-backend-cassowary")
+(asdf:load-system "sat-backend-cdcl")
+(asdf:load-system "sat-protocol/conformance")   ; the proof checkers
+(asdf:load-system "logic-backend-datalog")
+(asdf:load-system "constraint-logic-backend-datalog")
+
+(defpackage #:solver-demo
+  (:use #:cl)
+  (:local-nicknames (#:opt #:optimize-protocol) (#:sat #:sat-protocol)
+                    (#:check #:sat-protocol/conformance)
+                    (#:logic #:logic-protocol) (#:clp #:constraint-logic-protocol)))
+(in-package #:solver-demo)
+#+end_src
+
+*** A production plan: linear programming
+A desk brings 50 and takes 2 planks and 1 hour. A shelf brings 40 and takes 1 plank and 2 hours. There are 45 planks and 50 hours.
+#+begin_src python
+r = linprog(c=[-50, -40], A_ub=[[2, 1], [1, 2]], b_ub=[45, 50])
+r.x, -r.fun, -r.ineqlin.marginals   # [13.33333333 18.33333333], 1400.0, [20. 10.]
+#+end_src
+
+The same problem as data. ~solution-duals~ are SciPy's marginals: one more plank is worth 20, one more hour 10.
+#+begin_src lisp
+(defparameter *limits*
+  '((:constraint wood  (<= (+ (* 2 desk) shelf) 45))
+    (:constraint hours (<= (+ desk (* 2 shelf)) 50))))
+
+(defparameter *plan*
+  (opt:make-problem :variables '((desk :lower 0) (shelf :lower 0))
+                    :constraints *limits*
+                    :objective '(:maximize (+ (* 50 desk) (* 40 shelf)))))
+
+(defparameter *simplex* (make-instance 'optimize-backend-simplex:simplex-backend))
+
+(let ((s (opt:solve *plan* :backend *simplex*)))
+  (list (opt:solution-values s) (opt:solution-objective s) (opt:solution-duals s)))
+#+end_src
+
+#+RESULTS:
+: (((DESK . 40/3) (SHELF . 55/3)) 1400 ((WOOD . 20) (HOURS . 10)))
+
+The certificate is the values and the duals together. ~check-certificate~ does the arithmetic again without a solver, and says no to a wrong claim:
+#+begin_src lisp
+(let ((certificate (opt:solution-certificate (opt:solve *plan* :backend *simplex*))))
+  (list certificate
+        (opt:check-certificate *plan* certificate)
+        (multiple-value-list
+         (opt:check-certificate *plan* '(:optimal :values ((desk . 10) (shelf . 20))
+                                                  :duals ((wood . 20) (hours . 10)))))))
+#+end_src
+
+#+RESULTS:
+#+begin_example
+((:OPTIMAL :VALUES ((DESK . 40/3) (SHELF . 55/3)) :DUALS ((WOOD . 20) (HOURS . 10))) T
+ (NIL :DUALITY-GAP))
+#+end_example
+
+HiGHS solves the same problem object. It computes in doubles, and the backend turns each into the nearest simple fraction, so on a small problem the exact check still passes:
+#+begin_src lisp
+(let ((s (opt:solve *plan* :backend (make-instance 'optimize-backend-highs:highs-backend))))
+  (list (opt:solution-values s)
+        (opt:solution-exact-p s)
+        (opt:check-certificate *plan* (opt:solution-certificate s))))
+#+end_src
+
+#+RESULTS:
+: (((DESK . 40/3) (SHELF . 55/3)) NIL T)
+
+*** Whole desks only: integer variables
+#+begin_src python
+r = milp(c=[-50, -40], constraints=LinearConstraint([[2, 1], [1, 2]], ub=[45, 50]), integrality=[1, 1])
+r.x, -r.fun   # [14. 17.], 1380.0
+#+end_src
+
+#+begin_src lisp
+(let* ((whole (opt:make-problem :variables '((desk :kind :integer :lower 0)
+                                             (shelf :kind :integer :lower 0))
+                                :constraints *limits*
+                                :objective '(:maximize (+ (* 50 desk) (* 40 shelf)))))
+       (s (opt:solve whole :backend *simplex*)))
+  (list (opt:solution-status s) (opt:solution-values s) (opt:solution-objective s)
+        (opt:solution-certificate s)))
+#+end_src
+
+#+RESULTS:
+: (:OPTIMAL ((DESK . 14) (SHELF . 17)) 1380 (:FEASIBLE :VALUES ((DESK . 14) (SHELF . 17))))
+
+The certificate says ~:feasible~: it proves that 14 and 17 fit. That nothing beats 1380 comes from the search.
+
+*** Why is there no answer?
+Someone orders 35 pieces, and the hall has room for 40 shelves.
+#+begin_src python
+r = linprog(c=[-50, -40], A_ub=[[2, 1], [1, 2], [0, 1], [-1, -1]], b_ub=[45, 50, 40, -35])
+r.message   # The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+#+end_src
+
+~infeasible-core~ names the constraints that can't hold together; the hall isn't one of them. Drop any one of the three and there is a plan.
+#+begin_src lisp
+(let ((order (opt:make-problem
+              :variables '((desk :lower 0) (shelf :lower 0))
+              :constraints (append *limits*
+                                   '((:constraint hall  (<= shelf 40))
+                                     (:constraint order (>= (+ desk shelf) 35)))))))
+  (list (opt:solution-status (opt:solve order :backend *simplex*))
+        (opt:infeasible-core order :backend *simplex*)))
+#+end_src
+
+#+RESULTS:
+: (:INFEASIBLE (WOOD HOURS ORDER))
+
+*** The nearest allowed point: quadratic
+#+begin_src python
+x, y = cp.Variable(), cp.Variable()
+p = cp.Problem(cp.Minimize((x - 3)**2 + (y - 2)**2), [x <= 1, y <= 1, x + y <= 1])
+p.solve()
+x.value, y.value   # 1.0, 1.623439146947892e-22
+#+end_src
+
+#+begin_src lisp
+(let* ((p (opt:make-problem :variables '(x y)
+                            :constraints '((<= x 1) (<= y 1) (<= (+ x y) 1))
+                            :objective '(:minimize (+ (square (- x 3)) (square (- y 2))))))
+       (s (opt:solve p :backend (make-instance 'optimize-backend-qp:qp-backend))))
+  (list (opt:solution-values s) (opt:solution-objective s)
+        (opt:check-certificate p (opt:solution-certificate s))))
+#+end_src
+
+#+RESULTS:
+: (((X . 1) (Y . 0)) 8 T)
+
+*** An exam timetable: SAT
+Four exams, three slots, and pairs that share students. Python with python-sat:
+#+begin_src python
+exams, slots = ["algebra", "biology", "chemistry", "drama"], [1, 2, 3]
+var = {(e, s): i + 1 for i, (e, s) in enumerate((e, s) for e in exams for s in slots)}
+clauses = []
+for e in exams:
+    clauses += CardEnc.equals([var[e, s] for s in slots], encoding=0).clauses
+for a, b in [("algebra", "biology"), ("algebra", "chemistry"), ("biology", "chemistry"), ("chemistry", "drama")]:
+    clauses += [[-var[a, s], -var[b, s]] for s in slots]
+with Glucose4(bootstrap_with=clauses) as solver:
+    solver.solve()
+    [k for k, v in var.items() if v in solver.get_model()]
+    # [('algebra', 3), ('biology', 1), ('chemistry', 2), ('drama', 1)]
+#+end_src
+
+In Lisp a variable can have any name, here a list, so there is no numbering to keep:
+#+begin_src lisp
+(defparameter *exams* '(algebra biology chemistry drama))
+
+(defun at (exam slot) (sat:sat-var (list exam slot)))
+
+(defparameter *timetable*
+  (sat:sat-and*
+   (append
+    (loop for exam in *exams*
+          collect (sat:sat-exactly-one (loop for slot from 1 to 3 collect (at exam slot))))
+    (loop for (a b) in '((algebra biology) (algebra chemistry)
+                         (biology chemistry) (chemistry drama))
+          append (loop for slot from 1 to 3
+                       collect (sat:sat-or (sat:sat-not (at a slot))
+                                           (sat:sat-not (at b slot))))))))
+
+(let ((model (sat:solve *timetable*)))
+  (loop for exam in *exams*
+        collect (list exam (loop for slot from 1 to 3
+                                 when (sat:model-value model (list exam slot)) return slot))))
+#+end_src
+
+#+RESULTS:
+: ((ALGEBRA 3) (BIOLOGY 2) (CHEMISTRY 1) (DRAMA 3))
+
+It is a different timetable, and an equally valid one. Now four people have a wish each. ~solver.solve(assumptions=wishes)~ and ~solver.get_core()~ find a clash in Python; in Lisp the wishes have names, and the core comes with a proof:
+#+begin_src lisp
+(multiple-value-bind (core unsat certificate)
+    (sat:unsat-core *timetable*
+                    :named (list (cons 'ann (at 'algebra 1)) (cons 'bob (at 'biology 2))
+                                 (cons 'cid (at 'drama 3)) (cons 'dee (at 'drama 1)))
+                    :certificate t)
+  (list core unsat (check:check-core-certificate certificate)))
+#+end_src
+
+#+RESULTS:
+: ((CID DEE) T T)
+
+Cid and Dee want drama in two slots. Without Dee the reason is less obvious: algebra in 1 and biology in 2 push chemistry into 3, where Cid wants drama.
+#+begin_src lisp
+(sat:unsat-core *timetable*
+                :named (list (cons 'ann (at 'algebra 1)) (cons 'bob (at 'biology 2))
+                             (cons 'cid (at 'drama 3))))
+#+end_src
+
+#+RESULTS:
+: (ANN BOB CID)
+
+Slot 3 is late, and each exam there costs something. ~minimize~ finds the cheapest timetable, and the certificate proves that none costs less:
+#+begin_src lisp
+(multiple-value-bind (model cost optimal certificate)
+    (sat:minimize *timetable*
+                  (list (cons 1 (at 'algebra 3)) (cons 2 (at 'biology 3))
+                        (cons 3 (at 'chemistry 3)) (cons 1 (at 'drama 3)))
+                  :certificate t)
+  (list (loop for exam in *exams* when (sat:model-value model (list exam 3)) collect exam)
+        cost optimal (check:check-optimum-certificate certificate)))
+#+end_src
+
+#+RESULTS:
+: ((ALGEBRA) 1 T T)
+
+*** Two panes and a divider: layout
+#+begin_src python
+left, right = Variable("left"), Variable("right")
+s = Solver()
+for c in [left + right == 900, left >= 200, right >= 200, (left == right) | "weak"]:
+    s.addConstraint(c)
+s.addEditVariable(left, "strong")
+s.suggestValue(left, 300); s.updateVariables()   # 300.0, 600.0
+s.suggestValue(left, 850); s.updateVariables()   # 700.0, 200.0
+#+end_src
+
+~update~ returns what moved, as (name old new):
+#+begin_src lisp
+(defparameter *window*
+  (opt:make-session
+   (opt:make-problem :variables '(left right)
+                     :constraints '((:constraint width     (= (+ left right) 900))
+                                    (:constraint left-min  (>= left 200))
+                                    (:constraint right-min (>= right 200))
+                                    (:constraint even      (= left right) :strength :weak)))
+   :backend (make-instance 'optimize-backend-cassowary:cassowary-backend)))
+
+(flet ((drag (x)
+         (opt:suggest-value *window* 'left x)
+         (opt:update *window*)))
+  (list (opt:update *window*)
+        (progn (opt:add-edit-variable *window* 'left) (drag 300))
+        (drag 850)))
+#+end_src
+
+#+RESULTS:
+#+begin_example
+(((LEFT NIL 450) (RIGHT NIL 450)) ((LEFT 450 300) (RIGHT 450 600))
+ ((LEFT 300 700) (RIGHT 600 200)))
+#+end_example
+
+kiwisolver raises ~UnsatisfiableConstraint~ when a required constraint can't fit. Here the session reports it, names the constraints and keeps the last layout that worked:
+#+begin_src lisp
+(opt:add-constraint *window* '(:constraint sidebar (>= right 750)))
+(list (multiple-value-list (opt:update *window*))
+      (opt:session-infeasible-core *window*)
+      (opt:session-values *window*))
+#+end_src
+
+#+RESULTS:
+: ((NIL :INFEASIBLE) (WIDTH LEFT-MIN SIDEBAR) ((LEFT . 700) (RIGHT . 200)))
+
+*** Who may read this? Rules with reasons
+clingo:
+#+begin_src python
+ctl.add("base", [], """
+member(ann, editors). member(bob, readers). inherits(editors, readers).
+can(readers, read). can(editors, write). locked(bob).
+in(U, G) :- member(U, G).
+in(U, H) :- in(U, G), inherits(G, H).
+allowed(U, A) :- in(U, G), can(G, A), not locked(U).
+#show allowed/2.
+""")
+ctl.ground([("base", [])])
+ctl.solve(on_model=print)   # allowed(ann,write) allowed(ann,read)
+#+end_src
+
+#+begin_src lisp
+(defparameter *access*
+  (logic:make-program
+   :rules '((rule (in ?u ?g) :- (member ?u ?g))
+            (rule (in ?u ?h) :- (in ?u ?g) (inherits ?g ?h))
+            (rule (allowed ?u ?a) :- (in ?u ?g) (can ?g ?a) (not (locked ?u))))
+   :facts '((member ann editors) (member bob readers) (inherits editors readers)
+            (can readers read) (can editors write) (locked bob))))
+
+(logic:query *access* '(allowed ?u ?a))
+#+end_src
+
+#+RESULTS:
+: (((?U . ANN) (?A . READ)) ((?U . ANN) (?A . WRITE)))
+
+Why may Ann read, and why may Bob not? The proof ends in the facts it rests on; the refusal names the condition that failed:
+#+begin_src lisp
+(let ((ann (logic:explain *access* '(allowed ann read)))
+      (bob (logic:explain *access* '(allowed bob read))))
+  (list (logic:proof-base-facts ann)
+        (mapcar #'logic:reason-literal (logic:why-not-reasons bob))))
+#+end_src
+
+#+RESULTS:
+: (((CAN READERS READ) (INHERITS EDITORS READERS) (MEMBER ANN EDITORS)) ((NOT (LOCKED BOB))))
+
+Unlock Bob, and you get back what changed:
+#+begin_src lisp
+(logic:delta-added (logic:update *access* :retract '((locked bob))))
+#+end_src
+
+#+RESULTS:
+: ((ALLOWED BOB READ))
+
+*** Rules that answer with a range
+constraint-logic-protocol joins the two: rules with linear constraints in them.
+#+begin_src lisp
+(defparameter *panels*
+  (clp:make-program
+   :rules '((rule (fits ?panel ?slot ?w) :-
+                  (min-width ?panel ?lo) (slot-width ?slot ?hi)
+                  (:where (<= ?lo ?w) (<= ?w ?hi))))
+   :facts '((min-width nav 200) (min-width main 400)
+            (slot-width left 320) (slot-width right 900))))
+
+(list (mapcar #'clp:constrained-fact-form (clp:query *panels* '(fits nav ?slot ?w)))
+      (clp:holds-p *panels* '(fits nav left 250))
+      (clp:holds-p *panels* '(fits nav left 400)))
+#+end_src
+
+#+RESULTS:
+#+begin_example
+(((:CONSTRAINED (FITS NAV LEFT ?W) (>= ?W 200) (<= ?W 320))
+  (:CONSTRAINED (FITS NAV RIGHT ?W) (>= ?W 200) (<= ?W 900)))
+ T NIL)
+#+end_example
+
+*** linear-programming
+Not in cl-repo. From its documentation, not run:
+#+begin_src lisp :eval no
+(linear-programming:with-solved-problem ((max (= w (+ x (* 4 y) (* 3 z))))
+                                         (<= (+ (* 2 x) y) 8)
+                                         (<= (+ y z) 7))
+  (format t "Objective value solution: ~A~%" w))   ; 57/2
+#+end_src
+
+#+RESULTS:
+: not run: linear-programming is not in cl-repo
+
+Run on SBCL 2.6.11, macOS arm64, with the versions in the table above. Python: SciPy 1.18.1, CVXPY 1.10.0, python-sat 1.9.dev27, kiwisolver 1.5.1, clingo 5.8.3. More examples: [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/optimize][harness/optimize]], [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/sat][harness/sat]], [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/logic][harness/logic]], [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/constraint-logic][harness/constraint-logic]].
