@@ -319,13 +319,13 @@ Definitions join the live module and instructions run. A trap leaves you in a de
 #+end_example
 
 *** cl-wasm
-Not in cl-repo. From its README, not run:
+Neither cl-repo nor Quicklisp (dist 2026-01-01) has it. From its README:
 #+begin_src lisp :eval no
 (let ((instance (cl-wasm:instantiate (cl-wasm:load-module #P"add.wasm"))))
   (cl-wasm:call-export instance "add" 1 2))   ; 3
 #+end_src
 
 #+RESULTS:
-: not run: cl-wasm is not in cl-repo
+: not run: not in Quicklisp
 
 Run on SBCL 2.6.11, macOS arm64, with the versions in the table above. Python: wasmtime 51.0.0, wasm-tools 2.2.0. More: [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/wasm][harness/wasm]] (stepping, breakpoints, CPython and Brotli on the Lisp engine), [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/wasm-assets][harness/wasm-assets]] (asdf-wasm) and [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/canvas-wasm][harness/canvas-wasm]] (Lisp writes wasm, the browser runs it).

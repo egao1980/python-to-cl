@@ -147,7 +147,7 @@ function counter() {
 ~__PS_MV_REG~ is Parenscript's multiple-values register; harmless.
 
 *** CLOG
-The NiceGUI shape. Not in cl-repo, not run:
+The NiceGUI shape. Loads from Quicklisp (2.2) on SBCL 2.6.11:
 #+begin_src python
 from nicegui import ui
 ui.button("Click", on_click=lambda: ui.notify("hi"))
@@ -155,6 +155,8 @@ ui.run()
 #+end_src
 
 #+begin_src lisp :eval no
+(ql:quickload "clog" :silent t)
+
 (defun on-new-window (body)
   (let ((b (clog:create-button body :content "Click")))
     (clog:set-on-click b (lambda (obj) (clog:alert (clog:window body) "hi")))))
@@ -163,7 +165,7 @@ ui.run()
 #+end_src
 
 #+RESULTS:
-: not run: CLOG is not in cl-repo
+: not run: opens a browser window
 
 *** cl-stack
 A view function, served with htmx. The button posts to the same function with ~n+1~ and htmx swaps the card:

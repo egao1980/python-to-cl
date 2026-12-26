@@ -16,7 +16,7 @@ Each page: the Python package's features, the third-party Common Lisp libraries,
 | System | [pathlib](pathlib.org), [subprocess](subprocess.org), [asyncio](asyncio.org), [logging](logging.org), [Click / argparse](click.org), [multiprocessing](multiprocessing.org), [psutil](psutil.org), [Docker](docker.org), [GitPython](gitpython.org), [Rich / Textual](rich.org), [tkinter / PyQt](tkinter.org) |
 | Security, testing and tooling | [cryptography / hashlib / PyJWT](cryptography.org), [pytest](pytest.org), [Hypothesis](hypothesis.org), [mypy](mypy.org), [pip / Poetry / uv](packaging.org), [wasmtime / Pyodide](webassembly.org) |
 
-Examples load libraries with [cl-repo](https://github.com/egao1980/cl-repository) from `ghcr.io/egao1980/cl-systems`, not Quicklisp. Results come from SBCL 2.4.11 on macOS arm64, unless a page names another version; examples of libraries cl-repo doesn't carry are marked "not run". Some examples use local services (Docker containers, Google Chrome, a mock LLM API in [examples/mock-llm.lisp](examples/mock-llm.lisp)).
+Examples load libraries with [cl-repo](https://github.com/egao1980/cl-repository) from `ghcr.io/egao1980/cl-systems`, and from Quicklisp when cl-repo doesn't carry one. Results come from SBCL 2.4.11 on macOS arm64, unless a page names another version; an example that could not run says why. Some examples use local services (Docker containers, Google Chrome, a mock LLM API in [examples/mock-llm.lisp](examples/mock-llm.lisp)).
 
 ## The site
 
