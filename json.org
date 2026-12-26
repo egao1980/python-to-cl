@@ -36,7 +36,7 @@ The 2024 community survey: cl-json 23%, jzon 19%, yason 7%, shasht 4%, jonathan 
 |----------------------------------------------------------+-------------+-----------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/Zulu-Inuoe/jzon][jzon]]             | 2026-03     | v1.1.4, in cl-repo. Correct, safe, fast (1.0 noted in the 2023–2024 review). Hash tables + vectors, streaming writer. |
 | [[https://github.com/yitzchak/shasht][shasht]]           | 2025-11     | Fast, configurable mapping, streaming. Not in cl-repo.                                                                |
-| [[https://github.com/phmarek/yason][yason]]              | 2026-10     | Maintained. Alist / plist / hash-table mapping, stream encoder.                                                       |
+| [[https://github.com/phmarek/yason][yason]]              | 2026-12     | Maintained. Alist / plist / hash-table mapping, stream encoder.                                                       |
 | [[https://github.com/madnificent/jsown][jsown]]          | 2026-07     | Fast reader, ~(:obj ...)~ lists. Not in cl-repo.                                                                      |
 | [[https://github.com/marijnh/ST-JSON][st-json]]          | 2026-10     | Small, strict, ~jso~ objects. Not in cl-repo.                                                                         |
 | [[https://github.com/sharplispers/cl-json][cl-json]]     | 2022-05     | 0.6.0 in cl-repo. Most used in the survey. Decodes ~[]~, ~{}~, ~null~ and ~false~ all to ~nil~.                       |

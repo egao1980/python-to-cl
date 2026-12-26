@@ -27,12 +27,12 @@ websockets is a library for building WebSocket servers and clients in Python wit
 :END:
 | Library                                                               | Last commit | Verdict                                                                     |
 |-----------------------------------------------------------------------+-------------+-----------------------------------------------------------------------------|
-| [[https://github.com/fukamachi/websocket-driver][websocket-driver]]   | 2026-03     | 0.2.2, in cl-repo. Client and server over Clack. The base most others use.  |
+| [[https://github.com/fukamachi/websocket-driver][websocket-driver]]   | 2026-12     | 0.2.2, in cl-repo. Client and server over Clack. The base most others use.  |
 | [[https://github.com/joaotavora/hunchensocket][Hunchensocket]]        | 2024-10     | 1.0.0. RFC 6455 server as a Hunchentoot extension. Not in cl-repo.          |
 | [[https://github.com/charJe/portal][Portal]]                          | 2021-11     | 1.2. Portable server on usocket. Not in cl-repo.                            |
 | [[https://github.com/3b/clws][clws]]                                  | 2025-10     | Server on IOLib. Not in cl-repo.                                            |
 | [[https://github.com/fukamachi/fast-websocket][fast-websocket]]       | 2024-05     | 0.1, in cl-repo. Frame parser and composer under websocket-driver.          |
-| [[https://github.com/nerima-lisp/cl-websocket-kit][cl-websocket-kit]] | 2026-10     | v0.2.0. RFC 6455 framing, handshake, message assembly. New. Not in cl-repo. |
+| [[https://github.com/nerima-lisp/cl-websocket-kit][cl-websocket-kit]] | 2026-12     | v0.2.0. RFC 6455 framing, handshake, message assembly. New. Not in cl-repo. |
 
 Awesome-CL's note: "it seems we don't have a full-featured websocket implementation for Common Lisp", recommending Portal and a look at the open issues of Hunchensocket and websocket-driver.
 

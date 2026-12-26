@@ -28,7 +28,7 @@ The Python interface to the Redis key-value store.
 | Library                                                       | Last commit | Verdict                                                                                                                      |
 |---------------------------------------------------------------+-------------+------------------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/vseloved/cl-redis][cl-redis]]            | 2025-02     | The full command set as functions (~red:set~, ~red:hget~ ...), pipelining, pub/sub. RESP2. The usual pick. 2.3.8 in cl-repo. |
-| [[https://github.com/nerima-lisp/cl-redis-kit][cl-redis-kit]] | 2026-09     | Binary-safe RESP2 / RESP3 client. New. Not in cl-repo.                                                                       |
+| [[https://github.com/nerima-lisp/cl-redis-kit][cl-redis-kit]] | 2026-12     | Binary-safe RESP2 / RESP3 client. New. Not in cl-repo.                                                                       |
 | [[https://github.com/death/lredis][lredis]]                   | 2014-11     | Small client. Dormant. Not in cl-repo.                                                                                       |
 | [[https://github.com/quasi/cl-memcached][cl-memcached]]       | 2026-01     | Memcached client, thread-safe pool. Not in cl-repo.                                                                          |
 

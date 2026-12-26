@@ -30,7 +30,7 @@ CL arrays are n-dimensional with specialized element types (~double-float~, ~(un
 
 | Library                                                             | Last commit | Verdict                                                                                                                    |
 |---------------------------------------------------------------------+-------------+----------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/quil-lang/magicl][MAGICL]]                     | 2026-06     | v0.11.0. Matrices and tensors; BLAS / LAPACK through CFFI with Lisp fallbacks. Used in production (quilc). Not in cl-repo. |
+| [[https://github.com/quil-lang/magicl][MAGICL]]                     | 2026-11     | v0.11.0. Matrices and tensors; BLAS / LAPACK through CFFI with Lisp fallbacks. Used in production (quilc). Not in cl-repo. |
 | [[https://github.com/digikar99/numericals][numericals]]             | 2025-06     | 2024.12.0. NumPy-like API, SIMD (BMAS) and BLAS backends, broadcasting. Not in cl-repo.                                    |
 | [[https://github.com/marcoheisig/Petalisp][Petalisp]]               | 2025-06     | Lazy array programs compiled and run in parallel. Research-grade. Not in cl-repo.                                          |
 | [[https://github.com/Lisp-Stat/array-operations][array-operations]] | 2026-03     | 1.2.1. ~generate~, ~each~, ~reshape~, ~stack~, slices on plain CL arrays. Part of Lisp-Stat. Not in cl-repo.               |

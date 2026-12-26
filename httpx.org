@@ -35,10 +35,10 @@ See [[file:requests.org][requests]] for the synchronous clients (Dexador, Drakma
 | Library                                                     | Last commit | Verdict                                                                                   |
 |-------------------------------------------------------------+-------------+-------------------------------------------------------------------------------------------|
 | [[https://github.com/zellerin/http2][http2]]                | 2026-06     | HTTP/2 client and server, threaded or polling. cl-repo carries the egao1980 fork (2.1.8). |
-| [[https://github.com/orthecreedence/cl-async][cl-async]]    | 2024-11     | libuv event loop, TCP, timers. Occasional fixes only. Not in cl-repo.                     |
+| [[https://github.com/orthecreedence/cl-async][cl-async]]    | 2024-11     | libuv event loop, TCP, timers. Quiet since. Not in cl-repo.                     |
 | [[https://github.com/orthecreedence/carrier][carrier]]      | 2023-11     | Async HTTP client on cl-async. Minimal, dormant. Not in cl-repo.                          |
 | [[https://github.com/orthecreedence/blackbird][blackbird]]  | 2024-03     | Promises. The usual glue for async code.                                                  |
-| [[https://github.com/fukamachi/dexador][Dexador]] + threads | 2026-10     | No async API. Run requests on threads.                                                    |
+| [[https://github.com/fukamachi/dexador][Dexador]] + threads | 2026-12     | No async API. Run requests on threads.                                                    |
 
 *** cl-stack
 | Library                                                                | Version | Verdict                                                                                                                                                           |

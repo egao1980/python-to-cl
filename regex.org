@@ -33,7 +33,7 @@ regex is a backwards-compatible replacement with additional functionality.
 |------------------------------------------------------------------------------+-------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/edicl/cl-ppcre][CL-PPCRE]]                              | 2025-06     | v2.1.2, in cl-repo. Perl-compatible, fast, regexes as strings or s-expressions, named registers, compiler macros for constant patterns. The standard. ~cl-ppcre-unicode~ adds ~\p{...}~. |
 | [[https://github.com/telekons/one-more-re-nightmare][one-more-re-nightmare]] | 2025-10     | Compiles regexes to DFAs, often faster than CL-PPCRE. No backreferences or lookaround. Not in cl-repo.                                                                                   |
-| [[https://github.com/vindarel/cl-str][str]]                                  | 2025-09     | 0.21 in cl-repo. String helpers (~split~, ~replace-all~, ~starts-with-p~) over CL-PPCRE.                                                                                                 |
+| [[https://github.com/vindarel/cl-str][str]]                                  | 2026-12     | 0.21 in cl-repo. String helpers (~split~, ~replace-all~, ~starts-with-p~) over CL-PPCRE.                                                                                                 |
 
 *** cl-stack
 No regex protocol. cl-stack pins CL-PPCRE 2.1.2 and uses it (e.g. ~cl-stack-pathlib:grep~ takes a matcher function such as ~(lambda (line) (ppcre:scan re line))~).

@@ -31,11 +31,11 @@ Many options, none dominant. The 2024 survey's free-form answers name GUI more t
 | Library                                                      | Last commit | Verdict                                                                                                                                         |
 |--------------------------------------------------------------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/rabbibotton/clog][CLOG]]                | 2026-10     | v2.4. GUI in the browser (or a webview) driven from Lisp over a websocket; a GUI builder and IDE. The most active (1.7k stars). Not in cl-repo. |
-| [[https://codeberg.org/cage/nodgui][nodgui]]                 | 2026-11     | v0.7.6.5. Tk through ~wish~, LTK's descendant: ttk themes, more widgets, an SDL frame for fast 2D / 3D. The tkinter equivalent. Not in cl-repo. |
+| [[https://codeberg.org/cage/nodgui][nodgui]]                 | 2026-12     | v0.7.6.5. Tk through ~wish~, LTK's descendant: ttk themes, more widgets, an SDL frame for fast 2D / 3D. The tkinter equivalent. Not in cl-repo. |
 | [[https://github.com/herth/ltk][LTK]]                        | 2022-08     | 0.992. The original Tk binding through ~wish~. Not in cl-repo.                                                                                  |
-| [[https://codeberg.org/McCLIM/McCLIM][McCLIM]]               | 2026-11     | 1.0.0 "Koliada" (2026-05). CLIM II: presentations, commands, X11 backend. Not in cl-repo.                                                       |
+| [[https://codeberg.org/McCLIM/McCLIM][McCLIM]]               | 2026-12     | 1.0.0 "Koliada" (2026-05). CLIM II: presentations, commands, X11 backend. Not in cl-repo.                                                       |
 | [[https://github.com/bohonghuang/cl-gtk4][cl-gtk4]]          | 2025-06     | GTK 4, Libadwaita and WebKit through GObject introspection. Not in cl-repo.                                                                     |
-| [[https://github.com/crategus/cl-cffi-gtk4][cl-cffi-gtk4]]   | 2026-08     | 0.5.0. GTK 4 binding. Not in cl-repo.                                                                                                           |
+| [[https://github.com/crategus/cl-cffi-gtk4][cl-cffi-gtk4]]   | 2026-12     | 0.5.0. GTK 4 binding. Not in cl-repo.                                                                                                           |
 | [[https://github.com/crategus/cl-cffi-gtk][cl-cffi-gtk]]     | 2022-01     | GTK 3 binding. Not in cl-repo.                                                                                                                  |
 | [[https://github.com/lispnik/iup][IUP]]                      | 2026-08     | v0.7.0. IUP binding: native widgets on Windows, GTK and Cocoa. Pre-alpha, per Awesome-CL. Not in cl-repo.                                       |
 | [[https://codeberg.org/shinmera/qtools][Qtools]]             | 2023-02     | Qt 4 through [[https://github.com/commonqt/commonqt][CommonQt]] (2020-08). No Qt 5 / 6. Not in cl-repo.                                         |
@@ -51,12 +51,12 @@ Commercial: LispWorks CAPI and Allegro CL's Common Graphics, both with free edit
 *** cl-stack
 | Library | Version | Verdict |
 |---------+---------+---------|
-| [[https://github.com/egao1980/ui-protocol][ui-protocol]] | 0.9.3 | One Elm-style program (~ui-init~ / ~ui-update~ / ~ui-view~) on every backend: windows, menus, forms, tables, trees, dialogs, drag and drop. A headless backend for tests, a debugger window, and access for agents under a policy. |
+| [[https://github.com/egao1980/ui-protocol][ui-protocol]] | 0.10.0 | One Elm-style program (~ui-init~ / ~ui-update~ / ~ui-view~) on every backend: windows, menus, forms, tables, trees, dialogs, drag and drop. A headless backend for tests, a debugger window, and access for agents under a policy. |
 | [[https://github.com/egao1980/ui-backend-iup][ui-backend-iup]] | 0.1.2 | Native widgets through IUP 4: Win32, Cocoa, GTK 3. |
 | [[https://github.com/egao1980/ui-backend-webview][ui-backend-webview]] | 0.1.0 | The same program in a webview window or the system browser. |
 | [[https://github.com/egao1980/ui-backend-tui][ui-backend-tui]] | 0.1.0 | The same program in a terminal. |
 
-All alpha; the three backends arrived on 2026-12-24. Demo [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/ui-hello-world][harness/ui-hello-world]]. Gap: charts and drawings don't show in the terminal. Terminal UIs: [[file:rich.org][tui-protocol]]. Browser views of a live image: [[https://github.com/egao1980/canvas-protocol][canvas-protocol]] (0.13.0, htmx, no client JavaScript of its own; see [[file:webui.org][htmx / React]]).
+All alpha; the three backends arrived on 2026-12-24. Demo [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/ui-hello-world][harness/ui-hello-world]]. Gap: charts and drawings don't show in the terminal. Terminal UIs: [[file:rich.org][tui-protocol]]. Browser views of a live image: [[https://github.com/egao1980/canvas-protocol][canvas-protocol]] (0.14.0, htmx, no client JavaScript of its own; see [[file:webui.org][htmx / React]]).
 
 ** Python to CL examples
 :PROPERTIES:

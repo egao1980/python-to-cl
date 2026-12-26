@@ -28,7 +28,7 @@ Python-dotenv reads key-value pairs from a .env file and can set them as environ
 :END:
 | Library                                                      | Last commit | Verdict                                                                               |
 |--------------------------------------------------------------+-------------+---------------------------------------------------------------------------------------|
-| [[https://github.com/fukamachi/tomlet][tomlet]]              | 2025-10     | 0.1.0, in cl-repo. TOML 1.0 parser.                                                   |
+| [[https://github.com/fukamachi/tomlet][tomlet]]              | 2025-10     | 0.1.4, in cl-repo. TOML 1.0 parser.                                                   |
 | [[https://github.com/pnathan/pp-toml][pp-toml]]              | 2026-09     | v1.0.0. TOML parser. Not in cl-repo.                                                  |
 | [[https://github.com/sheepduke/clop][clop]]                  | 2022-02     | v1.0.1. TOML parser. Not in cl-repo.                                                  |
 | [[https://github.com/ollelauribostrom/cl-dotenv][cl-dotenv]] | 2018-10     | Loads a ~.env~ file into the environment. Dormant. Not in cl-repo.                    |

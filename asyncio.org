@@ -31,10 +31,10 @@ CL has no async/await. Concurrency is threads, futures, promises or actors.
 
 | Library                                                            | Last commit | Verdict                                                                                                             |
 |--------------------------------------------------------------------+-------------+---------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/sionescu/bordeaux-threads][bordeaux-threads]] | 2026-10     | 0.9.4 in cl-repo. Portable threads, locks, condition variables, semaphores; ~bt2~ API with atomics. The base layer. |
+| [[https://github.com/sionescu/bordeaux-threads][bordeaux-threads]] | 2026-12     | 0.9.4.1 in cl-repo. Portable threads, locks, condition variables, semaphores; ~bt2~ API with atomics. The base layer. |
 | [[https://github.com/sharplispers/lparallel][lparallel]]           | 2026-04     | 2.8.4 in cl-repo. Futures, promises, ~pmap~, channels, task queues. The usual ~concurrent.futures~.                 |
 | [[https://github.com/orthecreedence/blackbird][blackbird]]         | 2024-03     | Promises (~attach~, ~all~, ~catcher~, ~alet~). No loop of its own.                                                  |
-| [[https://github.com/orthecreedence/cl-async][cl-async]]           | 2024-11     | libuv event loop: timers, TCP, DNS, signals. Occasional fixes only. Not in cl-repo.                                 |
+| [[https://github.com/orthecreedence/cl-async][cl-async]]           | 2024-11     | libuv event loop: timers, TCP, DNS, signals. Quiet since. Not in cl-repo.                                 |
 | [[https://github.com/mdbergmann/cl-gserver][sento]]                | 2026-09     | Actors and agents for state and async operations. Active. Not in cl-repo.                                           |
 | [[https://github.com/zkat/chanl][chanl]]                           | 2025-01     | CSP channels. Not in cl-repo.                                                                                       |
 
