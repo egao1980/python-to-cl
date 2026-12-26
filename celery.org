@@ -48,7 +48,7 @@ Long-running Lisp images often run jobs in threads of the same image instead of 
 | [[https://github.com/egao1980/task-protocol][task-protocol]]             | 0.7.0   | Durable task journal (Temporal-shaped): each step runs once and replays from the journal; retry policies; one-shot and cron timers; child tasks joined by ~:all~ / ~:any~ / ~:quorum~. |
 | [[https://github.com/egao1980/task-backend-sql][task-backend-sql]]       | 0.3.1   | The journal in SQL, worker leases.                                                                                                                                                     |
 | [[https://github.com/egao1980/supervisor-protocol][supervisor-protocol]] | 0.6.3   | Process supervisor: units, restarts, capped rotated logs.                                                                                                                              |
-| [[https://github.com/egao1980/mq-protocol][mq-protocol]]                 | 0.2.1   | Queues, see [[file:kafka.org][Kafka / RabbitMQ]].                                                                                                                                      |
+| [[https://github.com/egao1980/mq-protocol][mq-protocol]]                 | 0.3.0   | Queues, see [[file:kafka.org][Kafka / RabbitMQ]].                                                                                                                                      |
 
 Gaps: no ~@task~ / ~.delay()~ layer that sends a function call to a worker pool over a broker; the pieces are separate.
 
