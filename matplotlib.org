@@ -37,7 +37,7 @@ No native plotting library with matplotlib's range. The usual routes are gnuplot
 | [[https://github.com/guicho271828/eazy-gnuplot][eazy-gnuplot]]  | 2022-03     | Lispy gnuplot script builder with a cookbook. Needs gnuplot. Not in cl-repo.                                         |
 | [[https://github.com/masatoi/clgplot][clgplot]]                 | 2024-02     | gnuplot front end: line plots, histograms, 3D, multiplot. Not in cl-repo.                                            |
 | [[https://github.com/ajberkley/cl-matplotlib][cl-matplotlib]]   | 2026-11     | matplotlib through a Python process, interactive. New. Not in cl-repo.                                               |
-| [[https://github.com/ajberkley/plotly-user][plotly-user]]       | 2026-06     | Plotly.js in a browser from the REPL, over CLOG. "A week-end hack" per the 2023–2024 review. Not in cl-repo.         |
+| [[https://github.com/ajberkley/plotly-user][plotly-user]]       | 2026-06     | Plotly.js in a browser from the REPL, over CLOG. Abandoned, says its author. "A week-end hack" per the 2023–2024 review. Not in cl-repo.         |
 | [[https://github.com/rabbibotton/clog-plotly][clog-plotly]]     | 2024-10     | Plotly charts in CLOG apps. Not in cl-repo.                                                                          |
 | [[https://github.com/woudshoo/adw-charting][ADW-Charting]]      | 2024-02     | Pure CL line, bar and pie charts to PNG through Vecto. Fork of the common-lisp.net original. Not in cl-repo.         |
 | [[https://github.com/HazenBabcock/cl-plplot][cl-plplot]]        | 2017-05     | PLplot binding. Dormant. Not in cl-repo.                                                                             |

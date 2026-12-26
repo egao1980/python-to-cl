@@ -146,4 +146,4 @@ Neither cl-repo nor Quicklisp (dist 2026-01-01) has it. From its documentation:
 #+end_src
 
 #+RESULTS:
-: not run: not in Quicklisp
+: not run: not in the Quicklisp dist of 2026-01-01 (the 2026-11-29 one has it)
