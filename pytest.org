@@ -42,7 +42,7 @@ The 2024 community survey: FiveAM 28%, Parachute 11%, Rove/Prove 7%, Fiasco 2%, 
 *** cl-stack
 | Library                                             | Version | Verdict                                                                                                                                                                                                                                            |
 |-----------------------------------------------------+---------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/rove][egao1980/rove]] | 0.15.1  | The ~rove~ in cl-repo. Rove plus pytest features: ~deftest-parametrize~, ~:marks~ selection, per-test ~:timeout~, failure diffs, JUnit XML, CI shards; property tests in ~rove/property~ (see [[file:hypothesis.org][Hypothesis]]). Parametrize is open upstream as fukamachi/rove #76. |
+| [[https://github.com/egao1980/rove][egao1980/rove]] | 0.16.0  | The ~rove~ in cl-repo. Rove plus pytest features: ~deftest-parametrize~, ~:marks~ selection, per-test ~:timeout~, failure diffs, JUnit XML, CI shards; property tests in ~rove/property~ (see [[file:hypothesis.org][Hypothesis]]). Parametrize is open upstream as fukamachi/rove #76. |
 | [[https://github.com/egao1980/rove-fixtures][rove-fixtures]] | 0.1.2 | Named fixtures with a value and a teardown on Rove's hooks: ~deffixture~ with ~yield~, fixtures that depend on fixtures, ~with-fixture~, ~use-fixtures~ per test or per suite. Fixtures left the Rove fork in 0.14.0. |
 
 ** Python to CL examples
