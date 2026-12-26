@@ -4,7 +4,7 @@
 #+OPTIONS: author:t email:t toc:t
 #+PROPERTY: header-args:lisp  :session *lisp* :exports both :async
 
-I want to … in Python → in Common Lisp. Third-party libraries first, then cl-stack; verdicts and examples are on the linked pages. November 2026.
+I want to … in Python → in Common Lisp. Third-party libraries first, then cl-stack; verdicts and examples are on the linked pages.
 
 * Web and network
 :PROPERTIES:

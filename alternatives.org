@@ -29,10 +29,8 @@ What changed since the review: [[file+emacs:updates.org][Updates]] (latest 2026-
 :END:
 One row per page: the status, the third-party Common Lisp libraries, the cl-stack ones (egao1980 forks included) and what is missing. Numbers are PyPI download ranks ([[https://hugovk.github.io/top-pypi-packages/][top-pypi-packages]], 30 days to 2026-12-01); stdlib modules have none.
 
-# The no-break spaces in the header rows keep the columns from collapsing on a phone.
-
 ** HTTP and web
-| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
+| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
 |-+-+-+-+-|
 | [[file+emacs:requests.org][Requests]] #8 | Mature | Dexador 0.9.16 (pooling, cookies, multipart, restarts), Drakma 2.0.10; http2 is low level | cl-stack-http 0.4.2 (sessions, files, streaming, HTTP/2) | Dexador and Drakma speak HTTP/1.1 only. On macOS load ~cl-stack-ssl~ first: Homebrew's OpenSSL 4 breaks cl+ssl |
 | [[file+emacs:httpx.org][HTTPX / aiohttp]] #31, #62 | Usable | http2 (HTTP/2), blackbird (promises), cl-async (quiet since 2024-11), carrier (dormant) | cl-stack-http 0.4.2: ~-async~ calls on an HTTP/2 backend; event-protocol 0.8.1: ~run-promise~, ~gather~ | Dexador has no async API: use threads |
@@ -45,7 +43,7 @@ One row per page: the status, the third-party Common Lisp libraries, the cl-stac
 | [[file+emacs:paramiko.org][Paramiko / Fabric]] #287, #1458 | Weak | cl-ssh (pure Lisp, 1.0.0 in 2026-11, "use at your own risk"), conch (new); trivial-ssh is archived | process-protocol 0.18.0 drives OpenSSH, the reliable route | cl-ssh isn't in Quicklisp. No SSH library in cl-stack |
 
 ** Data formats and validation
-| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
+| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
 |-+-+-+-+-|
 | [[file+emacs:json.org][json / orjson]] #155 orjson | Mature | jzon 1.1.4 (correct, safe, fast), shasht, yason, jsown, st-json; cl-json (the most used, last changed 2022-05) | json-protocol 0.21.0 (built-in, jzon or yason backend), json-path 0.1.0, serdes-protocol 0.6.0 (JSONL) | cl-json reads ~[]~, ~{}~, ~null~ and ~false~ all as ~nil~ |
 | [[file+emacs:pyyaml.org][PyYAML]] #10 | Usable | yamson (fast, fails a third of the yaml-test-suite), nyaml (accurate, thousands of times slower), cl-yaml (libyaml, archived) | yaml-protocol 0.14.1 (passes the whole suite at yamson's speed, keeps custom tags) | yamson and nyaml only parse |
@@ -59,14 +57,14 @@ One row per page: the status, the third-party Common Lisp libraries, the cl-stac
 | [[file+emacs:dotenv.org][python-dotenv / pydantic-settings]] #34, #69 | Usable | tomlet, pp-toml and clop (TOML), envy, ubiquitous | cl-stack-config 0.3.2 (TOML, INI as configparser, .env and env, typed settings) | Third-party .env loaders are dormant |
 
 ** Text and time
-| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
+| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
 |-+-+-+-+-|
 | [[file+emacs:dateutils.org][Dateutil]] #13 | Usable | local-time (the de facto standard); periods (ranges, recurrence) and calendar-times (commits in 2025); local-time-duration, chronicity, cl-date-time-parser (dormant) | datetime-protocol 0.9.0 (recurrence, natural-language ranges), cl-stack-tzdata, cl-stack-calendars 0.78.0 | local-time has no recurrence, fuzzy parsing or durations |
 | [[file+emacs:regex.org][re / regex]] #91 regex | Mature | CL-PPCRE (the standard), one-more-re-nightmare (faster DFAs), str | Uses CL-PPCRE | one-more-re-nightmare has no backreferences |
 | [[file+emacs:jinja2.org][Jinja]] #42 | Mature | Djula (Django templates, closest to Jinja), Spinneret, CL-WHO, TEN, cl-mustache, Clip | template-protocol 0.13.0 with Jinja 0.12.0, HTML 0.7.0 and Mustache 0.3.1 backends | CL-WHO doesn't escape by itself |
 
 ** Data
-| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
+| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
 |-+-+-+-+-|
 | [[file+emacs:sqlalchemy.org][SQLAlchemy / DB drivers]] #85 | Mature | CL-DBI + SxQL + Mito (the usual pick), Postmodern (PostgreSQL), cl-sqlite; CLSQL (old, heavy) | sql-protocol 0.7.0 (SQLite3, PostgreSQL, MySQL / MariaDB), mysql-protocol 0.5.1 (pure Lisp), sql-query 0.5.0, sql-orm 0.5.1, sql-migrate 0.3.0 | No identity map in sql-orm |
 | [[file+emacs:pandas.org][pandas / pyarrow]] #40, #89 | Usable | Lisp-Stat and vellum (data frames), cl-duckdb (big CSV and Parquet), cl-csv | arrow-protocol 0.6.3 (Arrow, Parquet); pandas itself through python-backend-cffi 0.6.3, results back as Parquet | No data frame written in Lisp in cl-stack |
@@ -80,7 +78,7 @@ One row per page: the status, the third-party Common Lisp libraries, the cl-stac
 | [[file+emacs:cachetools.org][cachetools / functools.lru_cache]] #125 | Usable | function-cache (LRU, TTL), fare-memoization; a memo macro is a few lines | cache-protocol 0.4.0 (LRU, TTL, ~defmemo~) | No LFU, FIFO or RR in cl-stack |
 
 ** AI and machine learning
-| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
+| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
 |-+-+-+-+-|
 | [[file+emacs:openai.org][OpenAI / Anthropic SDKs]] #96, #166 | Usable | cl-completions, openai-openapi-client, Ollama clients (all small) | llm-protocol 0.14.0 with OpenAI-compatible and Anthropic wires (streaming, tools, embeddings), llama.cpp in-process | cl-completions isn't in Quicklisp. No audio, realtime, batches or files APIs in cl-stack |
 | [[file+emacs:langchain.org][LangChain / LlamaIndex / MCP SDK]] #216, #3343, #110 | Usable | MCP servers for a live image (cl-mcp, 40ants-lisp-dev-mcp), MCP frameworks (40ants-mcp, mcp-lisp), agents in the image (Autolith, nodecode) | ai-agent-protocol 0.27.0, mcp-protocol 0.9.0, rag-protocol 0.1.5, A2A 0.8.3, AG-UI 0.6.1 | mcp-lisp isn't in Quicklisp. No LangGraph-style graphs and few document loaders in cl-stack |
@@ -88,21 +86,21 @@ One row per page: the status, the third-party Common Lisp libraries, the cl-stac
 | [[file+emacs:sklearn.org][scikit-learn]] #158 | Weak | CLML (compatibility fixes), cl-random-forest, cl-online-learning, cl-libsvm | scikit-learn itself through python-backend-cffi 0.6.3 | No shared fit / predict toolkit |
 
 ** Documents and media
-| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
+| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
 |-+-+-+-+-|
 | [[file+emacs:pillow.org][Pillow / OpenCV]] #41, #621 | Usable | opticl (quiet since 2022), imago; codecs zpng, cl-jpeg, skippy; OpenCV bindings (small) | image-protocol 0.4.0 (decode, encode, resize, crop, rotate, composite; native resize on stb) | No filters or drawing in cl-stack |
 | [[file+emacs:openpyxl.org][openpyxl / XlsxWriter / python-docx]] #101, #182, #235 | Usable | cl-excel (reads and writes .xlsx and .ods), cl-docx (new) | doc-extract-protocol 0.6.0 reads DOCX and XLSX (number formats, dates, lists), doc-extract-render-ooxml 0.4.1 writes them | Nothing for .pptx. cl-docx opens no file on macOS |
 | [[file+emacs:pdf.org][pypdf / ReportLab / PyMuPDF]] #162, #292, #181 | Usable | cl-pdf and cl-typesetting (generation; mature, quiet) | doc-extract-backend-pdf 0.3.0 (reading, PDFium) | No merge, split or encryption in cl-stack |
 
 ** Messaging and jobs
-| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
+| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
 |-+-+-+-+-|
 | [[file+emacs:kafka.org][Kafka / RabbitMQ / NATS clients]] #505 confluent-kafka, #1035 pika | Weak | cl-rdkafka (2024-11), cl-rabbit (2021), cl-bunny (2020), cl-nats (2026-03) | mq-protocol 0.2.1 with mq-backend-amqp 0.7.0 (RabbitMQ, pure Lisp) and mq-backend-kafka 0.2.3 (librdkafka from cl-repo) | No NATS in cl-stack |
 | [[file+emacs:celery.org][Celery / RQ / APScheduler]] #454, #1159, #532 | Weak | psychiq (Sidekiq-compatible, 2024-04), cl-cron, clerk; jobs usually run as threads in the image | task-protocol 0.7.0 (durable steps, cron timers) | No ~.delay()~ layer over a broker |
 | [[file+emacs:email.org][smtplib / email / imaplib]] | Usable | cl-smtp (TLS, AUTH), cl-mime, post-office / trivial-imap; mailgun, resend and cl-sendgrid (hosted APIs) | mail-protocol 0.6.1 (attachments, SMTP AUTH / STARTTLS, IMAP over your stream, strict address check) | trivial-imap isn't in Quicklisp |
 
 ** System
-| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
+| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
 |-+-+-+-+-|
 | [[file+emacs:pathlib.org][pathlib / os.path / shutil]] | Mature | UIOP first, then cl-fad, pathname-utils, filepaths, osicat | cl-stack-pathlib 0.27.0 (path objects, globs, atomic writes, file locks, mmap) | – |
 | [[file+emacs:subprocess.org][subprocess]] | Mature | UIOP ~run-program~ / ~launch-program~, cmd, inferior-shell, async-process | process-protocol 0.18.0 (timeouts, process groups, signals), pty-protocol 0.1.0 | – |
@@ -117,7 +115,7 @@ One row per page: the status, the third-party Common Lisp libraries, the cl-stac
 | [[file+emacs:tkinter.org][tkinter / PyQt / PySide]] #3346 PyQt6, #2090 PySide6 | Usable | Many, none dominant: CLOG (browser, most active), nodgui (Tk), McCLIM 1.0, cl-gtk4, LQML (QML on ECL, Qt 5 / 6, desktop and mobile) | ui-protocol 0.10.0 (one program in native widgets, a webview or a terminal; alpha) | No Qt Widgets binding for Qt 5 / 6. On Apple Silicon nodgui needs c2ffi, nodgui-lite loads. GUI tops the 2024 survey's wish list |
 
 ** Security, testing and tooling
-| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
+| Python | Status | Common Lisp           | cl-stack                        | Gaps                |
 |-+-+-+-+-|
 | [[file+emacs:cryptography.org][cryptography / hashlib / PyJWT]] #9, #35 | Mature | Primitives: Ironclad 0.61 (pure Lisp), cl+ssl, jose (JWT) | crypto-protocol 0.11.0 (recipes, X.509, built-in SHA, RSA-OAEP), cl-stack-jwt 0.4.0 | No recipes in the third-party libraries |
 | [[file+emacs:pytest.org][pytest]] #24 | Mature | FiveAM (most used, slow releases), Parachute, Rove (marks, timeouts, diffs, JUnit XML); Fiasco and lisp-unit2 (dormant), Prove (deprecated) | egao1980/rove 0.15.1 (a Rove fork with parametrize), rove-fixtures 0.1.2 | Rove: parametrize is an open PR |

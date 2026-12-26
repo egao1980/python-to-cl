@@ -6,4 +6,4 @@
   :description "Build dependencies of the python-to-cl site (bin/build); not a library"
   :author "Nikolai Matiushev"
   :license "MIT"
-  :depends-on ((:version "cl-blog" "1.1.0")))
+  :depends-on ((:version "cl-blog" "1.2.0")))
