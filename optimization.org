@@ -54,7 +54,7 @@ All new since late November 2026, and alpha. A problem is a list, so you can bui
 
 | Library | Version | Verdict |
 |---------+---------+---------|
-| [[https://github.com/egao1980/optimize-protocol][optimize-protocol]] | 0.9.0 | The ~linprog~ / ~milp~ / CVXPY role for linear and convex quadratic problems: a short form (~with-solution~), real, integer and Boolean variables, soft constraints in levels, objectives in order of importance, duals, the constraints that make a problem infeasible, certificates. |
+| [[https://github.com/egao1980/optimize-protocol][optimize-protocol]] | 0.10.0 | The ~linprog~ / ~milp~ / CVXPY role for linear and convex quadratic problems: a short form (~with-solution~), real, integer and Boolean variables, soft constraints in levels, objectives in order of importance, duals, the constraints that make a problem infeasible, certificates. |
 | [[https://github.com/egao1980/optimize-backend-simplex][optimize-backend-simplex]] | 0.4.0 | Exact rational simplex with branch and bound. The default choice for small problems. |
 | [[https://github.com/egao1980/optimize-backend-highs][optimize-backend-highs]] on [[https://github.com/egao1980/cl-stack-highs][cl-stack-highs]] | 0.1.0, 1.16.1.0 | The HiGHS solver, shipped with the package for Linux, macOS and Windows. Linear problems; no integer variables yet ([[https://github.com/egao1980/optimize-backend-highs/issues/4][#4]]). |
 | [[https://github.com/egao1980/optimize-backend-qp][optimize-backend-qp]] | 0.1.0 | Convex quadratic problems in exact rationals. Meant for tens of variables. |
@@ -63,7 +63,7 @@ All new since late November 2026, and alpha. A problem is a list, so you can bui
 | [[https://github.com/egao1980/optimize-backend-local-search][optimize-backend-local-search]] | 0.1.1 | Hill climbing, annealing and late acceptance, also over your own Lisp function. Finds a good answer and proves nothing about it. |
 | [[https://github.com/egao1980/sat-protocol][sat-protocol]] | 0.7.1 | The python-sat role: formulas, "at most k" and weighted sums, ~solve~, ~minimize~, unsat cores, sessions, DIMACS, DRAT proofs and a checker for them. |
 | [[https://github.com/egao1980/sat-backend-cdcl][sat-backend-cdcl]], [[https://github.com/egao1980/sat-backend-dpll][sat-backend-dpll]] | 0.5.1, 0.2.0 | Two solvers in Lisp. Take cdcl; dpll is the simple one to compare with. |
-| [[https://github.com/egao1980/logic-protocol][logic-protocol]] + [[https://github.com/egao1980/logic-backend-datalog][logic-backend-datalog]] | 0.9.0, 0.8.1 | The pyDatalog role: rules and facts as lists, negation, counts and sums, updates that redo only what changed, ~explain~ for why a fact holds or doesn't. |
+| [[https://github.com/egao1980/logic-protocol][logic-protocol]] + [[https://github.com/egao1980/logic-backend-datalog][logic-backend-datalog]] | 0.10.0, 0.8.1 | The pyDatalog role: rules and facts as lists, negation, counts and sums, updates that redo only what changed, ~explain~ for why a fact holds or doesn't. |
 | [[https://github.com/egao1980/constraint-logic-protocol][constraint-logic-protocol]] + [[https://github.com/egao1980/constraint-logic-backend-datalog][constraint-logic-backend-datalog]] | 0.3.0, 0.2.0 | Rules whose answers are ranges: "this panel fits here if its width is between 200 and 320". |
 
 What you get here that is harder to get in Python:
