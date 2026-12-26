@@ -130,10 +130,12 @@ Branches, ~repo.heads~:
 : ""
 
 *** cl-git
-Not in cl-repo. From its documentation, not run:
+In Quicklisp (2.1.0); it needs the libgit2 C library to load. From its documentation:
 #+begin_src lisp :eval no
+(ql:quickload "cl-git" :silent t)
+
 (cl-git:resolve (cl-git:get-object 'cl-git:reference "HEAD" (cl-git:open-repository #p"demo-repo/")))
 #+end_src
 
 #+RESULTS:
-: not run: cl-git is not in cl-repo
+: not run: libgit2 is not installed here

@@ -116,19 +116,38 @@ The ~schedule~ library role, in the image:
 #+RESULTS:
 : 3
 
-*** psychiq, clerk
-Not in cl-repo. From their documentation, not run:
+*** clerk
+From Quicklisp (0.1.0), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+begin_src lisp :results output
+(ql:quickload "clerk" :silent t)
+
+(defun send-report (name)
+  (format t "report ~a~%" name))
+
+(clerk:job "Nightly report" every 1.day (send-report "nightly"))
+(clerk:job "First report" in 1.second (send-report "first"))
+(clerk:start)
+(sleep 3)
+(clerk:stop)
+#+end_src
+
+#+RESULTS:
+: report first
+
+The nightly job stays in ~clerk:*jobs*~; the one-off job is gone.
+
+*** psychiq
+Loads from Quicklisp (0.2.0) on SBCL 2.6.11. From its documentation:
 #+begin_src lisp :eval no
+(ql:quickload "psychiq" :silent t)
+
 (defclass send-report (psychiq:worker) ())
 (defmethod psychiq:perform ((worker send-report) &rest args)
   (apply #'send-report args))
 
 (psychiq:enqueue 'send-report '("weekly"))        ; Celery's .delay()
 ;; worker: $ psychiq --host localhost --port 6379 --system myapp
-
-(clerk:job "Nightly report" every 1.day (send-report "nightly"))
-(clerk:start)
 #+end_src
 
 #+RESULTS:
-: not run: psychiq and clerk are not in cl-repo
+: not run: needs a Redis server

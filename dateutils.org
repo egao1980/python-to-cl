@@ -111,13 +111,15 @@ Store some values:
 : @0001-01-23T15:54:44.256660Z
 
 **** Get the relative delta
-local-time-duration is not in cl-repo. From its documentation, not run:
-#+BEGIN_SRC lisp :eval no
+local-time-duration comes from Quicklisp (1.1), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+BEGIN_SRC lisp
+(ql:quickload "local-time-duration" :silent t)
+
 (ltd:timestamp-difference (encode-timestamp 0 0 0 0 1 1 2018) *now*)
 #+END_SRC
 
 #+RESULTS:
-: not run: local-time-duration is not in cl-repo
+: #<LOCAL-TIME-DURATION:DURATION [-3248/-57284/-256660000] -464 weeks -15 hours -54 minutes -44 seconds -256660000 nsecs>
 
 local-time alone gives the difference in seconds:
 #+BEGIN_SRC lisp
@@ -312,15 +314,22 @@ It does not parse free-form strings:
 #+RESULTS:
 : NIL
 
-For those use chronicity or cl-date-time-parser (not in cl-repo, not run):
-#+BEGIN_SRC lisp :eval no
-(chronicity:parse "Thu Sep 25 10:36:28 2003")
-(chronicity:parse "next monday")
-(cl-date-time-parser:parse-date-time "Thu, 25 Sep 2003 10:49:41 -0300")
+For those use chronicity or cl-date-time-parser. From Quicklisp (chronicity 0.4.1, cl-date-time-parser 0.1.3), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+BEGIN_SRC lisp
+(ql:quickload '("chronicity" "cl-date-time-parser") :silent t)
+
+(setf chronicity:*now* *now*)
+
+(list (values (chronicity:parse "Thu Sep 25 10:36:28 2003"))
+      (values (chronicity:parse "Sep 25 10:36:28 2003"))
+      (values (chronicity:parse "next monday"))
+      (cl-date-time-parser:parse-date-time "Thu, 25 Sep 2003 10:49:41 -0300"))
 #+END_SRC
 
 #+RESULTS:
-: not run: chronicity and cl-date-time-parser are not in cl-repo
+: (NIL @2003-09-25T10:36:28.000000Z @2026-11-30T00:00:00.000000Z 3273486581)
+
+chronicity returns ~NIL~ for the form C's ~ctime~ prints; without the day name it reads it. cl-date-time-parser returns a universal time.
 
 *** Time zones
 local-time reads tzfile(5) data:

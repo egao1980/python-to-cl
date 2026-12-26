@@ -184,16 +184,35 @@ config error: settings do not match SETTINGS
   database.port: expected (INTEGER 1 65535)
 #+end_example
 
-*** envy, ubiquitous
-Not in cl-repo. From their documentation, not run:
-#+begin_src lisp :eval no
-(envy:defconfig :common `(:application-root ,(asdf:component-pathname (asdf:find-system :myapp))))
-(envy:defconfig |development| '(:debug t :database-type :sqlite3))
-(envy:config :myapp.config)          ; picked by the APP_ENV variable
+*** envy
+From Quicklisp (0.1), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+begin_src lisp
+(ql:quickload "envy" :silent t)
 
-(ubiquitous:restore 'myapp)
-(setf (ubiquitous:value :window :width) 800)
+(defpackage :myapp.config (:use :cl :envy))
+(in-package :myapp.config)
+
+(setf (config-env-var) "APP_ENV")     ; the variable that picks the set
+(defconfig :common '(:workers 4))
+(defconfig |development| '(:debug t :database-type :sqlite3))
+
+(setf (uiop:getenv "APP_ENV") "development")
+(config :myapp.config)
 #+end_src
 
 #+RESULTS:
-: not run: envy and ubiquitous are not in cl-repo
+: (:DEBUG T :DATABASE-TYPE :SQLITE3 :WORKERS 4)
+
+*** ubiquitous
+From Quicklisp (2.0.0), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+begin_src lisp
+(ql:quickload "ubiquitous" :silent t)
+
+(ubiquitous:restore 'myapp)                    ; under ~/.config/common-lisp/ubiquitous/
+(setf (ubiquitous:value :window :width) 800)   ; saved at once
+(ubiquitous:restore 'myapp)                    ; read back from the file
+(ubiquitous:value :window :width)
+#+end_src
+
+#+RESULTS:
+: 800
