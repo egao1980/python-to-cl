@@ -10,6 +10,7 @@ What changed in the libraries these pages review, newest first. Back to the [[fi
 :UNNUMBERED: t
 :END:
 - [[file+emacs:rich.org][Rich / Textual]]: tui-protocol 0.8.0. A coloured status line fills its row on a real terminal, malformed input no longer ends the program, and an error in a background task reaches the caller. An idle program writes nothing; before, it redrew 20 times a second ([[https://github.com/egao1980/tui-protocol/pull/27][tui-protocol PR 27]]). Demo with a video: [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/tui-loop][harness/tui-loop]].
+- [[file+emacs:optimization.org][OR-Tools / PuLP / Z3]]: optimize-protocol 0.9.0. ~with-solution~ states a problem, solves it and binds the answer in one form; if there is no answer it signals ~optimize-no-values~, and a handler can put another problem in its place ([[https://github.com/egao1980/optimize-protocol/pull/33][optimize-protocol PR 33]]). The page now runs the linear-programming example and compares the two. Demo [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/optimize][harness/optimize]], section 28.
 - [[file+emacs:optimization.org][OR-Tools / PuLP / Z3]]: a new page on optimization and constraints: linear, integer and quadratic problems, SAT, layout and rules, with what the Lisp solvers can explain and prove, and where they stop.
 - [[file+emacs:webassembly.org][wasmtime / Pyodide]]: a new page on WebAssembly: running it from Lisp, changing modules as data, and Lisp in the browser.
 
