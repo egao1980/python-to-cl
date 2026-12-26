@@ -188,7 +188,7 @@ The [[https://github.com/egao1980/python-to-cl/tree/1846916][2020 version]] of t
 Now:
 - 59 pages in nine areas, each with last-commit dates, versions and a verdict per library, plus the cl-stack libraries, and a [[file+emacs:usecases.org][use-case index]].
 - Dexador (2026-10) and Drakma (2026-09) are both maintained; local-time is still the de facto standard. local-time-duration (2018-04) and chronicity (2019-01) have not changed since.
-- Examples load from [[https://github.com/egao1980/cl-repository][cl-repo]] (~ghcr.io/egao1980/cl-systems~) instead of Quicklisp, and run on SBCL 2.4.11. Libraries cl-repo does not carry are marked "not run".
+- Examples load from [[https://github.com/egao1980/cl-repository][cl-repo]] (~ghcr.io/egao1980/cl-systems~) instead of Quicklisp, and run on SBCL 2.4.11. Libraries cl-repo does not carry come from Quicklisp. An example that could not run says why.
 - New pitfall: Homebrew's OpenSSL 4 breaks cl+ssl on macOS (see [[file+emacs:requests.org][Requests]]).
 - The site is built from the .org pages by [[https://github.com/egao1980/cl-blog][cl-blog]] and served by GitHub Pages.
 
@@ -284,7 +284,7 @@ cl-repo ros run
 
 Then ~(asdf:load-system "dexador")~ in the REPL. Since cl-repo 0.27.35 ~cl-repo ros~ starts without Roswell's Quicklisp (~-Q~ brings it back), so a system missing from the project fails instead of loading from Quicklisp.
 
-Libraries that are not in cl-repo are shown with their documented examples, marked "not run". Results come from SBCL 2.4.11 on macOS arm64, 2026-11-23; the examples the [[file+emacs:updates.org][updates]] touch were re-run on 2026-11-24 and 2026-11-26 with the versions listed there. Some examples use local services: Valkey 8, Mailpit, RabbitMQ 3.13, Kafka 3.9 and alpine containers in Docker, Google Chrome (browser automation), a local mock of the OpenAI and Anthropic APIs ([[https://github.com/egao1980/python-to-cl/blob/master/examples/mock-llm.lisp][examples/mock-llm.lisp]]), and a 260K-parameter GGUF model from Hugging Face.
+Libraries that are not in cl-repo come from Quicklisp (dist 2026-01-01), in a Lisp started with ~cl-repo ros -Q run~; those examples ran on SBCL 2.6.11, 2026-12-26. "Not run" means the example could not run on this machine, and the line says why: it needs an account, a server, a window or a C library that is not installed, or the library is not in Quicklisp either. The other results come from SBCL 2.4.11 on macOS arm64, 2026-11-23; the examples the [[file+emacs:updates.org][updates]] touch were re-run on 2026-11-24 and 2026-11-26 with the versions listed there. Some examples use local services: Valkey 8, Mailpit, RabbitMQ 3.13, Kafka 3.9 and alpine containers in Docker, Google Chrome (browser automation), a local mock of the OpenAI and Anthropic APIs ([[https://github.com/egao1980/python-to-cl/blob/master/examples/mock-llm.lisp][examples/mock-llm.lisp]]), and a 260K-parameter GGUF model from Hugging Face.
 
 * Sources
 :PROPERTIES:

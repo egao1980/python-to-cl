@@ -167,7 +167,7 @@ The run found a yaml-protocol bug: it sized every mapping by the file length, so
 :END:
 https://pyyaml.org/wiki/PyYAMLDocumentation
 
-cl-yaml (not in cl-repo, from its README, not run):
+cl-yaml, from its README. It is in Quicklisp (0.1) and needs the libyaml C library to load:
 #+begin_src lisp :eval no
 (ql:quickload :cl-yaml)
 (yaml:parse "[1, 2, 3]")
@@ -175,7 +175,7 @@ cl-yaml (not in cl-repo, from its README, not run):
 #+end_src
 
 #+RESULTS:
-: not run: cl-yaml is not in cl-repo
+: not run: libyaml is not installed here
 
 *** cl-stack
 #+begin_src lisp :exports source :results silent

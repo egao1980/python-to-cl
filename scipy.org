@@ -104,18 +104,29 @@ Mean, sample standard deviation, ~statistics.stdev~:
 #+RESULTS:
 : (5 2.13809)
 
-*** Lisp-Stat, GSLL
-Not in cl-repo. From their documentation, not run:
+*** Lisp-Stat
+From Quicklisp (distributions 1.0.0, statistics 1.3.1), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+begin_src lisp
+(ql:quickload '("distributions" "statistics") :silent t)
+
+(list (distributions:cdf (distributions:r-normal 0 1) 1.96d0)
+      (statistics:mean #(2 4 4 4 5 5 7 9)))
+#+end_src
+
+#+RESULTS:
+: (0.9750021048517796d0 5.0d0)
+
+*** GSLL
+In Quicklisp; it needs the GNU Scientific Library to load. From its documentation:
 #+begin_src lisp :eval no
-(distributions:cdf (distributions:r-normal 0 1) 1.96d0)   ; 0.975
-(statistics:mean #(2 4 4 4 5 5 7 9))
+(ql:quickload "gsll" :silent t)
 
 (gsll:integration-qng (lambda (x) (exp (- (* x x)))) 0d0 3d0)
 (gsll:bessel-j0 1d0)
 #+end_src
 
 #+RESULTS:
-: not run: Lisp-Stat and GSLL are not in cl-repo
+: not run: GSL is not installed here
 
 *** SciPy and statsmodels themselves, through python-backend-cffi
 The packages go in the ~.asd~; loading the system installs them and starts CPython in the Lisp image:

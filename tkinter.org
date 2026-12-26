@@ -69,8 +69,10 @@ root.mainloop()
 #+end_src
 
 *** nodgui, CLOG
-Not in cl-repo, and they open windows. From their documentation, not run:
+Both load from Quicklisp (CLOG 2.2, nodgui-lite 0.7.1.3) on SBCL 2.6.11. The full ~nodgui~ (0.7.6.2) does not load on an Apple Silicon Mac: cl-sdl2 under it has no bindings for that platform and stops with ~Couldn't execute "c2ffi"~. ~nodgui-lite~ leaves out the SDL drawing and JPEG parts. From their documentation:
 #+begin_src lisp :eval no
+(ql:quickload '("nodgui-lite" "clog") :silent t)
+
 (nodgui:with-nodgui ()
   (let ((b (make-instance 'nodgui:button :text "Hello"
                                          :command (lambda () (nodgui:exit-nodgui)))))
@@ -83,10 +85,10 @@ Not in cl-repo, and they open windows. From their documentation, not run:
 #+end_src
 
 #+RESULTS:
-: not run: nodgui and CLOG are not in cl-repo
+: not run: they open windows
 
 *** LQML
-The closest thing to PyQt / PySide with QML, and the only one here that also builds mobile apps. The UI is a QML file. Lisp, compiled with ECL into the app, finds items by ~objectName~ and sets their properties. From the LQML documentation and examples, not run:
+The closest thing to PyQt / PySide with QML, and the only one here that also builds mobile apps. The UI is a QML file. Lisp, compiled with ECL into the app, finds items by ~objectName~ and sets their properties. From the LQML documentation and examples:
 #+begin_src qml
 import QtQuick 2.15
 import QtQuick.Controls 2.15
@@ -110,6 +112,6 @@ Item {
 #+end_src
 
 #+RESULTS:
-: not run: LQML needs ECL and a Qt build; not in cl-repo
+: not run: LQML needs ECL and a Qt build
 
 Compared with Python: PySide6's ~QQmlApplicationEngine~ plus ~@Slot~ methods is the same shape, but PySide does not target iOS. Kivy and BeeWare are the Python routes to mobile. LQML's build is ~qmake~ / Qt Creator per platform, and the docs are terse, by its users' account.

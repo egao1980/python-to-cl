@@ -75,19 +75,48 @@ k-means in a few lines:
 : ((0 0 1 1 0 1) ((7/6 1) (25/3 17/2)))
 
 *** cl-random-forest, cl-online-learning
-Not in cl-repo. From their documentation, not run:
-#+begin_src lisp :eval no
-;; datamatrix: rows of features (double-float), target: class indices
+From Quicklisp (cl-random-forest 0.2, cl-online-learning 0.5), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+begin_src lisp :results output
+(ql:quickload '("cl-random-forest" "cl-online-learning") :silent t)
+
+;; rows of features (single-float), and a class index for each
+(defun matrix (rows)
+  (make-array (list (length rows) 2) :element-type 'single-float :initial-contents rows))
+(defun classes (indices)
+  (make-array (length indices) :element-type 'fixnum :initial-contents indices))
+
+(defparameter *datamatrix* (matrix '((1.0 1.0) (1.5 2.0) (1.0 0.0) (8.0 8.0) (9.0 8.5) (8.0 9.0))))
+(defparameter *target* (classes '(0 0 0 1 1 1)))
+(defparameter *test-datamatrix* (matrix '((2.0 1.0) (7.5 9.0))))
+(defparameter *test-target* (classes '(0 1)))
+
 (let ((forest (clrf:make-forest 2 *datamatrix* *target* :n-tree 100 :bagging-ratio 0.6)))
   (clrf:test-forest forest *test-datamatrix* *test-target*))
+#+end_src
 
-(let ((learner (clol:make-arow 2 10d0)))   ; dimension 2, regularization 10
-  (clol:train learner *training-data*)
+#+RESULTS:
+: ....................................................................................................
+: Accuracy: 100.0%, Correct: 2, Total: 2
+
+cl-online-learning takes a list of ~(label . features)~, with labels 1.0 and -1.0:
+#+begin_src lisp :results output
+(defun row (label x y)
+  (cons label (make-array 2 :element-type 'single-float :initial-contents (list x y))))
+
+(defparameter *training-data*
+  (list (row 1.0 1.0 1.0) (row 1.0 1.5 2.0) (row 1.0 1.0 0.0)
+        (row -1.0 8.0 8.0) (row -1.0 9.0 8.5) (row -1.0 8.0 9.0)))
+(defparameter *test-data* (list (row 1.0 2.0 1.0) (row -1.0 7.5 9.0)))
+
+(let ((learner (clol:make-arow 2 10.0)))   ; dimension 2, regularization 10
+  (loop repeat 5 do (clol:train learner *training-data*))
   (clol:test learner *test-data*))
 #+end_src
 
 #+RESULTS:
-: not run: cl-random-forest and cl-online-learning are not in cl-repo
+: Accuracy: 100.0%, Correct: 2, Total: 2
+
+One pass over so few rows is not enough: after a single ~train~ it gets 1 of 2.
 
 *** scikit-learn itself, through python-backend-cffi
 #+begin_src lisp :exports source :results silent
