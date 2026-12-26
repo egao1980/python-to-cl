@@ -131,7 +131,7 @@ Screenshot (PNG) and PDF bytes:
 : T
 
 *** scrapycl, cl-webdriver-client
-Both load from Quicklisp (scrapycl 0.2.1, cl-webdriver-client from dist 2026-01-01) on SBCL 2.6.11. From their documentation:
+Both load from Quicklisp (scrapycl 0.2.1, cl-webdriver-client; dist 2026-11-29) on SBCL 2.6.11. From their documentation:
 #+begin_src lisp :eval no
 (ql:quickload '("scrapycl" "cl-webdriver-client") :silent t)
 

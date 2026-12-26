@@ -147,7 +147,7 @@ function counter() {
 ~__PS_MV_REG~ is Parenscript's multiple-values register; harmless.
 
 *** CLOG
-The NiceGUI shape. Loads from Quicklisp (2.2) on SBCL 2.6.11:
+The NiceGUI shape. Loads from Quicklisp (2.4, dist 2026-11-29) on SBCL 2.6.11:
 #+begin_src python
 from nicegui import ui
 ui.button("Click", on_click=lambda: ui.notify("hi"))

@@ -473,7 +473,7 @@ You can tell Dexador to stop waiting for a connection after ~connect-timeout~ an
 cl-stack's ~http-backend-dexador~ 0.2.0 enforces it on HTTPS below.
 
 *** Drakma
-Drakma loads from Quicklisp (2.0.10) on SBCL 2.6.11. Examples from its documentation:
+Drakma loads from Quicklisp (2.0.10, dist 2026-11-29) on SBCL 2.6.11. Examples from its documentation:
 
 #+begin_src lisp :eval no
 (ql:quickload :drakma)

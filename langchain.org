@@ -185,14 +185,34 @@ RAG, LlamaIndex's ~VectorStoreIndex.from_documents(docs).as_retriever()~. The st
 #+RESULTS:
 : ("Common Lisp handles errors with conditions and restarts.")
 
-*** cl-mcp, mcp-lisp
-Neither cl-repo nor Quicklisp (dist 2026-01-01) has either. From their documentation:
+*** cl-mcp
+From Quicklisp (3.3.0, dist 2026-11-29; ~cl-repo ros -Q run~ starts a Lisp with it), on SBCL 2.6.11. One MCP message, handled in the image with no server running:
+#+begin_src lisp
+(ql:quickload "cl-mcp" :silent t)
+
+(setf cl-mcp:*use-worker-pool* nil)   ; run the tool in this image
+
+(values
+ (cl-mcp:process-json-line
+  "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",
+    \"params\":{\"name\":\"repl-eval\",\"arguments\":{\"code\":\"(+ 1 2)\"}}}"))
+#+end_src
+
+#+RESULTS:
+: {"jsonrpc":"2.0","id":1,"result":{"stdout":"","stderr":"","content":[{"type":"text","text":"3"}]}}
+
+The image as an MCP server:
 #+begin_src lisp :eval no
-;; cl-mcp: the image as an MCP server, stdio or HTTP
 (cl-mcp:run :transport :stdio)
 (cl-mcp:start-http-server :port 3000)
+#+end_src
 
-;; mcp-lisp
+#+RESULTS:
+: not run: starts a server
+
+*** mcp-lisp
+Neither cl-repo nor Quicklisp (dist 2026-11-29) has it. From its documentation:
+#+begin_src lisp :eval no
 (mcp-lisp:define-tool get-weather ((city string "City" :required t))
   "Current weather."
   (format nil "21°C in ~a" city))

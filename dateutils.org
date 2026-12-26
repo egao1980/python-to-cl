@@ -111,7 +111,7 @@ Store some values:
 : @0001-01-23T15:54:44.256660Z
 
 **** Get the relative delta
-local-time-duration comes from Quicklisp (1.1), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+local-time-duration comes from Quicklisp (1.1, dist 2026-11-29; ~cl-repo ros -Q run~ starts a Lisp with it), on SBCL 2.6.11:
 #+BEGIN_SRC lisp
 (ql:quickload "local-time-duration" :silent t)
 
@@ -314,7 +314,7 @@ It does not parse free-form strings:
 #+RESULTS:
 : NIL
 
-For those use chronicity or cl-date-time-parser. From Quicklisp (chronicity 0.4.1, cl-date-time-parser 0.1.3), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+For those use chronicity or cl-date-time-parser. From Quicklisp (chronicity 0.4.1, cl-date-time-parser 0.1.3, dist 2026-11-29; ~cl-repo ros -Q run~ starts a Lisp with it), on SBCL 2.6.11:
 #+BEGIN_SRC lisp
 (ql:quickload '("chronicity" "cl-date-time-parser") :silent t)
 

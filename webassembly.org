@@ -319,7 +319,7 @@ Definitions join the live module and instructions run. A trap leaves you in a de
 #+end_example
 
 *** cl-wasm
-Neither cl-repo nor Quicklisp (dist 2026-01-01) has it. From its README:
+Neither cl-repo nor Quicklisp (dist 2026-11-29) has it. From its README:
 #+begin_src lisp :eval no
 (let ((instance (cl-wasm:instantiate (cl-wasm:load-module #P"add.wasm"))))
   (cl-wasm:call-export instance "add" 1 2))   ; 3

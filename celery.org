@@ -117,7 +117,7 @@ The ~schedule~ library role, in the image:
 : 3
 
 *** clerk
-From Quicklisp (0.1.0), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+From Quicklisp (0.1.0, dist 2026-11-29; ~cl-repo ros -Q run~ starts a Lisp with it), on SBCL 2.6.11:
 #+begin_src lisp :results output
 (ql:quickload "clerk" :silent t)
 
@@ -137,7 +137,7 @@ From Quicklisp (0.1.0), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6
 The nightly job stays in ~clerk:*jobs*~; the one-off job is gone.
 
 *** psychiq
-Loads from Quicklisp (0.2.0) on SBCL 2.6.11. From its documentation:
+Loads from Quicklisp (0.2.0, dist 2026-11-29) on SBCL 2.6.11. From its documentation:
 #+begin_src lisp :eval no
 (ql:quickload "psychiq" :silent t)
 

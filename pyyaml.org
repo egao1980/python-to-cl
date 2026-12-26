@@ -167,7 +167,7 @@ The run found a yaml-protocol bug: it sized every mapping by the file length, so
 :END:
 https://pyyaml.org/wiki/PyYAMLDocumentation
 
-cl-yaml, from its README. It is in Quicklisp (0.1) and needs the libyaml C library to load:
+cl-yaml, from its README. It is in Quicklisp (0.1, dist 2026-11-29) and needs the libyaml C library to load:
 #+begin_src lisp :eval no
 (ql:quickload :cl-yaml)
 (yaml:parse "[1, 2, 3]")

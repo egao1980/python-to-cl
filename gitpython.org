@@ -130,7 +130,7 @@ Branches, ~repo.heads~:
 : ""
 
 *** cl-git
-In Quicklisp (2.1.0); it needs the libgit2 C library to load. From its documentation:
+In Quicklisp (2.1.0, dist 2026-11-29); it needs the libgit2 C library to load. From its documentation:
 #+begin_src lisp :eval no
 (ql:quickload "cl-git" :silent t)
 

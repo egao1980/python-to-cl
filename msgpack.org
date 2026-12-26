@@ -136,7 +136,7 @@ Printable output, slots chosen per class:
 : ((:PCODE 1 (:OBJECT 1 POINT :COMMON-LISP-USER 3 4)) 3)
 
 *** cl-binary-store
-From Quicklisp (dist 2026-01-01), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+From Quicklisp (1.4.0, dist 2026-11-29; ~cl-repo ros -Q run~ starts a Lisp with it), on SBCL 2.6.11:
 #+begin_src lisp
 (ql:quickload "cl-binary-store" :silent t)
 

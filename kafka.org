@@ -153,7 +153,7 @@ Kafka 3.9 in Docker (~apache/kafka-native:3.9.0~, one KRaft node on 127.0.0.1:19
 : ("order-1" "customer-7")
 
 *** cl-rdkafka
-Loads from Quicklisp (1.2.2) on SBCL 2.6.11; with Homebrew's librdkafka, set ~C_INCLUDE_PATH=/opt/homebrew/include~ first, or the build stops at ~rdkafka.h~. From its documentation:
+Loads from Quicklisp (1.2.2, dist 2026-11-29) on SBCL 2.6.11; with Homebrew's librdkafka, set ~C_INCLUDE_PATH=/opt/homebrew/include~ first, or the build stops at ~rdkafka.h~. From its documentation:
 #+begin_src lisp :eval no
 (ql:quickload "cl-rdkafka" :silent t)
 

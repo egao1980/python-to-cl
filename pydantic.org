@@ -49,7 +49,7 @@ Pydantic is the most widely used data validation library for Python.
 :END:
 https://docs.pydantic.dev/latest/concepts/models/
 
-json-mop's README example. From Quicklisp (dist 2026-01-01), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+json-mop's README example. From Quicklisp (dist 2026-11-29; ~cl-repo ros -Q run~ starts a Lisp with it), on SBCL 2.6.11:
 #+begin_src lisp
 (ql:quickload "json-mop" :silent t)
 

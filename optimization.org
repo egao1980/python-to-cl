@@ -438,7 +438,7 @@ The example from linear-programming's documentation, in both libraries. First ~w
 #+RESULTS:
 : (1/2 7 0 57/2)
 
-linear-programming isn't in cl-repo, so it comes from Quicklisp (2.3.0), in a Lisp started with ~cl-repo ros -Q run~:
+linear-programming isn't in cl-repo, so it comes from Quicklisp (2.3.0, dist 2026-11-29), in a Lisp started with ~cl-repo ros -Q run~:
 #+begin_src lisp
 (ql:quickload "linear-programming" :silent t)
 

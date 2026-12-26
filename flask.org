@@ -132,7 +132,7 @@ An app is a function from the environment plist to ~(status headers body)~:
 #+end_src
 
 *** easy-routes
-From Quicklisp (dist 2026-01-01), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+From Quicklisp (dist 2026-11-29; ~cl-repo ros -Q run~ starts a Lisp with it), on SBCL 2.6.11:
 #+begin_src lisp
 (ql:quickload "easy-routes" :silent t)
 
