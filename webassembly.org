@@ -1,0 +1,331 @@
+#+TITLE: wasmtime / Pyodide: WebAssembly
+#+AUTHOR: Nikolai Matiushev
+#+EMAIL: egao1980@gmail.com
+#+OPTIONS: author:t email:t toc:t
+#+PROPERTY: header-args:lisp  :session *lisp* :exports both :async
+
+* wasmtime / Pyodide
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+https://bytecodealliance.github.io/wasmtime-py/
+
+https://pyodide.org/
+
+WebAssembly is a small, portable binary format that runs in browsers and in standalone engines. Three different jobs hide behind the word, and this page keeps them apart: running wasm from your language, working on wasm modules as data, and running your language in the browser.
+
+** Features
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
++ Run wasm from Python: wasmtime (Wasmtime's compiler, WASI, fuel, host functions). wasmer's last PyPI release is from 2022. pywasm is an interpreter in pure Python
++ Work on modules: wasm-tools on PyPI parses and disassembles in pure Python; wabt wraps the ~wat2wasm~ / ~wasm2wat~ programs; ~wasmtime.wat2wasm~ compiles text
++ Run Python in the browser: Pyodide is CPython compiled to wasm, with numpy, pandas and hundreds of other packages. PyScript puts it behind HTML tags; its README says it is entering maintenance mode
++ Compile Python to wasm: py2wasm, a Nuitka fork from 2024, quiet since
+
+** Common Lisp alternatives
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+None of these is in cl-repo.
+
+*** Run wasm from Lisp
+| Library | Last commit | Verdict |
+|---------+-------------+---------|
+| [[https://github.com/snmsts/cl-wasm][cl-wasm]] | 2026-02 | Runtime in Lisp, SBCL. WebAssembly 1.0 (the MVP) with the common WASI calls, and a macro that turns a module's exports into Lisp functions. MIT. |
+| [[https://github.com/gavinleroy/cl-wasmtime][cl-wasmtime]] | 2026-04 | Binding of Wasmtime, so compiled speed. Its README calls it "AI slop, use at your own risk". Set up for Nix. |
+| [[https://github.com/helmutkian/cl-wasm-runtime][cl-wasm-runtime]] | 2021-09 | Binding of Wasmer's C library. Dormant. |
+
+*** Wasm modules as data
+| Library | Last commit | Verdict |
+|---------+-------------+---------|
+| [[https://github.com/eshamster/watson][watson]] | 2021-02 | Write WAT as Lisp forms, with macros. Dormant. |
+| [[https://github.com/alex-gutev/wasm-encoder][wasm-encoder]] | 2021-06 | Writes ~.wasm~ binaries from lists. Dormant. |
+
+*** Lisp in the browser
+This is where most of the activity is, and it is recent.
+
+| Implementation | Last commit | Verdict |
+|----------------+-------------+---------|
+| [[https://ecl.common-lisp.dev/][ECL]] | 2026-05 (26.5.5) | The established implementation with a wasm target, through Emscripten, since 23.9.9. The documented build has no C compiler inside, so Lisp code runs as bytecode there, and no TCP. Its INSTALL file calls the target "a little fickle". |
+| [[https://github.com/cxxxr/clysm][Clysm]] | 2026-12 | A Common Lisp that compiles to WebAssembly GC, for the browser and Node.js. Its README reports 21931 of 21932 ANSI tests, ASDF and Quicklisp. The editor Lem runs on it in a browser page. Threads take turns, with no parallelism. New. |
+| [[https://github.com/ak-coram/miricl][miricl]] | 2026-12 | Common Lisp for browsers, Node.js and Wasmtime, small in size, with an interpreter and its own wasm compiler. Maxima, Coalton and McCLIM demos run in the browser. The author says most of the source is written by an LLM and unread. |
+| [[https://github.com/nerima-lisp/cl-cc][cl-cc]] | 2026-12 | A compiler in Lisp with x86-64, AArch64 and wasm back ends. New. |
+| [[https://github.com/jscl-project/jscl][JSCL]] | 2026-11 | Compiles a subset of Common Lisp to JavaScript, with no wasm involved. The older route to the browser. |
+
+SBCL has no wasm target. [[https://github.com/earl-kent/sbcl-wasm][sbcl-wasm]] is one person's early attempt.
+
+*** cl-stack
+Running wasm and working on modules. Lisp in the browser isn't something cl-stack does: use one of the implementations above.
+
+Libraries, published and alpha:
+
+| Library | Version | Verdict |
+|---------+---------+---------|
+| [[https://github.com/egao1980/wasm-protocol][wasm-protocol]] | 0.21.0 | Modules as Lisp objects: reads and writes WAT and ~.wasm~, takes WAT as Lisp forms, validates with the function, instruction and types in each error. Covers the WebAssembly 3.0 core; all 258 files of the official test suite pass. Also defines what an engine has to do. |
+| [[https://github.com/egao1980/wasm-backend-lisp][wasm-backend-lisp]] | 0.22.0 | The engine: an interpreter in Lisp with an optional compiled tier. A trap is a Lisp condition with the wasm stack still live: look at locals, fix the function, go on. Stepping, breakpoints, fuel, and a running instance saved as ~.wasm~. |
+| [[https://github.com/egao1980/repl-backend-wasm][repl-backend-wasm]] | 0.4.0 | A REPL where you type WAT into a live module. Mostly for tools and LLM agents that already speak repl-protocol. |
+| [[https://github.com/egao1980/asdf-wasm][asdf-wasm]] | 0.1.0 | ~(:wasm-file "name")~ in an ~.asd~: ships a ~.wasm~ with your system, or builds it from WAT, or fetches it by digest. |
+
+Experiments, on GitHub only. They are not on the registry, and I wouldn't build on them:
+
+| Repo | What it tries |
+|------+---------------|
+| [[https://github.com/egao1980/wasm-analysis-tools][wasm-analysis-tools]] | Pull functions out of wasm binaries, compare them, and test whether one can replace another. |
+| [[https://github.com/egao1980/wasm-executable-memory][wasm-executable-memory]] | Keep verified functions in a wasm file as a program's memory, and specialize the busy ones. 27 recorded studies. |
+| [[https://github.com/egao1980/wasm-active-synthesis][wasm-active-synthesis]] | Learn a small function by asking for examples, then emit it as wasm. |
+
+What sets the engine apart is the stop. Wasmtime unwinds the stack and hands you a message and a trap code; here the failed call waits, and a handler can supply the missing value or replace the function and run it again.
+
+Gaps:
+- No binding to a compiled engine in cl-stack. For speed, call Wasmtime (cl-wasmtime above), or run it as a program.
+- No WASI library. Files, clocks and arguments are host functions you write yourself; the [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/wasm][harness/wasm]] demo has enough of them to start CPython.
+- No component model, no threads and nothing else from after the 3.0 core.
+- No compiler from Lisp to wasm: you write WAT, as text or as Lisp forms.
+
+Speed: an interpreter is slow next to a compiler, and here is how slow. A loop adding up 1,000,000 numbers, called from the host, median of five, on a busy Apple silicon Mac, SBCL 2.6.11:
+
+| Engine | Time |
+|--------+------|
+| Wasmtime, from Python | 0.26 ms |
+| wasm-backend-lisp, ~:compiled~ tier, once warm | 4.2 ms |
+| wasm-backend-lisp, ~:compact~ tier | 112 ms |
+| wasm-backend-lisp, default interpreter | 180 ms |
+| pywasm, pure Python, one run | 6,800 ms |
+
+The compiled tier likes small loops like this one. On a big program the gap is far wider: in the demo, CPython running on the Lisp engine's ~:compact~ tier takes about 470 ms for a routing task that takes 0.13 ms under Wasmtime. The ~:compiled~ tier was the slowest of the three there when it was last measured, in 0.20.0.
+
+** Python to CL examples
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+#+begin_src lisp :exports source :results silent
+(asdf:load-system "wasm-backend-lisp")   ; brings wasm-protocol
+(asdf:load-system "repl-backend-wasm")
+
+(defpackage #:wasm-demo
+  (:use #:cl)
+  (:local-nicknames (#:wasm #:wasm-protocol)))
+(in-package #:wasm-demo)
+#+end_src
+
+*** Load a module, call a function
+#+begin_src python
+WAT = """(module
+  (func $avg (export "avg") (param $sum i32) (param $n i32) (result i32)
+    (i32.div_s (local.get $sum) (local.get $n))))"""
+store = Store()
+avg = Instance(store, Module(store.engine, WAT), []).exports(store)["avg"]
+avg(store, 10, 2)   # 5
+#+end_src
+
+Results come back as a list, since a wasm function can return several:
+#+begin_src lisp
+(defparameter *module*
+  (wasm:validate-module
+   (wasm:read-wat "(module
+  ;; mean of n items
+  (func $avg (export \"avg\") (param $sum i32) (param $n i32) (result i32)
+    (i32.div_s (local.get $sum) (local.get $n))))")))
+
+(defparameter *engine* (make-instance 'wasm-backend-lisp:lisp-engine))
+(defparameter *avg* (wasm:instantiate *engine* *module*))
+
+(wasm:invoke *avg* "avg" '(10 2))
+#+end_src
+
+#+RESULTS:
+: (5)
+
+*** Call the host from wasm
+#+begin_src python
+log = Func(store, FuncType([ValType.i32()], []), lambda x: print("wasm says", x))
+count = Instance(store, Module(store.engine, COUNT), [log]).exports(store)["count"]
+count(store, 3)
+#+end_src
+
+#+begin_src lisp
+(let* ((log (wasm:make-host-function '((:i32) ())
+                                     (lambda (x) (format t "wasm says ~d~%" x) (values))))
+       (counter (wasm:instantiate *engine* (wasm:read-wat "(module
+  (import \"host\" \"log\" (func $log (param i32)))
+  (func (export \"count\") (param $n i32)
+    (loop $again
+      (call $log (local.get $n))
+      (local.set $n (i32.sub (local.get $n) (i32.const 1)))
+      (br_if $again (local.get $n)))))")
+                                  :imports `(("host" . (("log" . ,log)))))))
+  (wasm:invoke counter "count" '(3)))
+#+end_src
+
+#+RESULTS:
+#+begin_example
+wasm says 3
+wasm says 2
+wasm says 1
+NIL
+#+end_example
+
+*** A trap, and carrying on
+#+begin_src python
+try:
+    avg(store, 10, 0)
+except Trap as e:
+    print(e.trap_code)   # TrapCode.INTEGER_DIVISION_BY_ZERO
+#+end_src
+
+The same, as a condition:
+#+begin_src lisp
+(handler-case (wasm:invoke *avg* "avg" '(10 0))
+  (wasm:wasm-integer-divide-by-zero (c) (princ-to-string c)))
+#+end_src
+
+#+RESULTS:
+: "integer divide by zero: func 0 $avg, i32.div_s (body 2)"
+
+With ~handler-bind~ the call is still there. ~use-value~ gives the division a result, and the call finishes:
+#+begin_src lisp
+(handler-bind ((wasm:wasm-integer-divide-by-zero
+                 (lambda (c) (declare (ignore c)) (use-value '(-1)))))
+  (wasm:invoke *avg* "avg" '(10 0)))
+#+end_src
+
+#+RESULTS:
+: (-1)
+
+Or look at the frame, replace the function while it is stopped, and run the frame again. The new definition stays:
+#+begin_src lisp
+(list
+ (handler-bind
+     ((wasm:wasm-trap
+        (lambda (c)
+          (let ((frame (first (wasm:call-frames (wasm:wasm-stop-call c)))))
+            (format t "~a, locals ~s~%" (wasm:frame-description frame) (wasm:frame-locals frame))
+            (wasm:redefine-fields (wasm:frame-instance frame)
+              "(func $avg (param $sum i32) (param $n i32) (result i32)
+                 (if (result i32) (i32.eqz (local.get $n))
+                   (then (i32.const 0))
+                   (else (i32.div_s (local.get $sum) (local.get $n)))))")
+            (wasm:restart-frame frame)))))
+   (wasm:invoke *avg* "avg" '(10 0)))
+ (wasm:invoke *avg* "avg" '(10 2)))
+#+end_src
+
+#+RESULTS:
+#+begin_example
+func 0 $avg, i32.div_s (body 2), locals (10 0)
+((0) (5))
+#+end_example
+
+*** Look inside a module and change it
+wasm-tools on PyPI reads a binary into dictionaries:
+#+begin_src python
+r = wasm_tools.parse_wasm_bytes(bytes(wat2wasm(WAT)))
+[(f["name"], [i["opcode"] for i in f["instructions"]]) for f in r["functions"]]
+# [('avg', ['local.get', 'local.get', 'i32.div_s', 'end'])]
+#+end_src
+
+In Lisp a module can be a list, so the usual list functions work on it. Here the binary goes out and comes back, and every signed division becomes an unsigned one:
+#+begin_src lisp
+(let* ((octets (wasm:write-wasm *module*))
+       (forms (wasm:wat-forms (wasm:read-wasm octets)))
+       (unsigned (wasm:read-wat-forms (subst 'i32.div_u 'i32.div_s forms))))
+  (princ (wasm:write-wat unsigned))
+  (list (wasm:invoke (wasm:instantiate *engine* *module*) "avg" '(-10 2))
+        (wasm:invoke (wasm:instantiate *engine* unsigned) "avg" '(-10 2))))
+#+end_src
+
+#+RESULTS:
+#+begin_example
+(module
+  (type (func (param i32) (param i32) (result i32)))
+  ;; mean of n items
+  (func $avg (type 0) (param $sum i32) (param $n i32) (result i32)
+    (i32.div_u
+      (local.get $sum)
+      (local.get $n)
+    )
+  )
+  (export "avg" (func $avg))
+)
+((-5) (2147483643))
+#+end_example
+
+The comment survived the trip: it goes into a custom section that other engines skip.
+
+The validator can report every mistake in one pass, because each error offers a restart that moves on to the next function:
+#+begin_src lisp
+(let ((errors '()))
+  (handler-bind ((wasm:wasm-validation-error
+                   (lambda (c)
+                     (push (princ-to-string c) errors)
+                     (invoke-restart 'wasm:skip-field))))
+    (wasm:validate-module (wasm:read-wat "(module
+  (func $one (result i32) (i64.const 1))
+  (func $two (result i32) (call $one) (f32.const 3)))")))
+  (reverse errors))
+#+end_src
+
+#+RESULTS:
+#+begin_example
+("func 0 $one (body 1): type mismatch: expected [i32], got [i64]"
+ "func 1 $two (body 2): type mismatch: expected [i32], got [i32 f32]")
+#+end_example
+
+*** Save a running instance
+A counter written as Lisp forms, called twice, then saved with its state:
+#+begin_src lisp
+(let ((counter (wasm:instantiate *engine*
+                 (wasm:wat (module
+                            (global $count (mut i32) (i32.const 0))
+                            (func (export "bump") (result i32)
+                              (global.set $count (i32.add (global.get $count) (i32.const 1)))
+                              (global.get $count)))))))
+  (wasm:invoke counter "bump" '())
+  (wasm:invoke counter "bump" '())
+  (wasm:write-wasm (wasm:snapshot-instance counter) :stream #p"/tmp/counter.wasm")
+  (wasm:invoke (wasm:instantiate *engine* (wasm:read-wasm #p"/tmp/counter.wasm")) "bump" '()))
+#+end_src
+
+#+RESULTS:
+: (3)
+
+The file is ordinary wasm, and Wasmtime carries on from the same count:
+#+begin_src python
+store = Store()
+Instance(store, Module.from_file(store.engine, "/tmp/counter.wasm"), []).exports(store)["bump"](store)   # 3
+#+end_src
+
+*** A WebAssembly REPL
+Definitions join the live module and instructions run. A trap leaves you in a debugger, and the restart takes WAT:
+#+begin_src lisp
+(let ((repl (stack-repl:repl-spawn (repl-backend-wasm:make-wasm-backend))))
+  (stack-repl:repl-eval repl "(func $avg (param $sum i32) (param $n i32) (result i32)
+                                (i32.div_s (local.get $sum) (local.get $n)))")
+  (list (stack-repl:eval-result-values
+         (stack-repl:repl-eval repl "(call $avg (i32.const 10) (i32.const 2))"))
+        (mapcar #'stack-repl:restart-info-name
+                (stack-repl:debugger-state-restarts
+                 (stack-repl:repl-eval repl "(call $avg (i32.const 10) (i32.const 0))")))
+        (stack-repl:eval-result-values
+         (stack-repl:repl-invoke-restart repl 1 :arguments '("(i32.const 7)")))))
+#+end_src
+
+#+RESULTS:
+#+begin_example
+(("(i32.const 5)")
+ ("RETRY-INSTRUCTION" "USE-VALUE" "RESTART-FRAME" "RETURN-FROM-FRAME" "ABORT")
+ ("(i32.const 7)"))
+#+end_example
+
+*** cl-wasm
+Not in cl-repo. From its README, not run:
+#+begin_src lisp :eval no
+(let ((instance (cl-wasm:instantiate (cl-wasm:load-module #P"add.wasm"))))
+  (cl-wasm:call-export instance "add" 1 2))   ; 3
+#+end_src
+
+#+RESULTS:
+: not run: cl-wasm is not in cl-repo
+
+Run on SBCL 2.6.11, macOS arm64, with the versions in the table above. Python: wasmtime 51.0.0, wasm-tools 2.2.0. More: [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/wasm][harness/wasm]] (stepping, breakpoints, CPython and Brotli on the Lisp engine), [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/wasm-assets][harness/wasm-assets]] (asdf-wasm) and [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/canvas-wasm][harness/canvas-wasm]] (Lisp writes wasm, the browser runs it).
