@@ -5,6 +5,12 @@
 
 What changed in the libraries these pages review, newest first. Back to the [[file+emacs:alternatives.org][index]].
 
+* 2026-12-26
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+- [[file+emacs:rich.org][Rich / Textual]]: tui-protocol 0.8.0. A coloured status line fills its row on a real terminal, malformed input no longer ends the program, and an error in a background task reaches the caller. An idle program writes nothing; before, it redrew 20 times a second ([[https://github.com/egao1980/tui-protocol/pull/27][tui-protocol PR 27]]). Demo with a video: [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/tui-loop][harness/tui-loop]].
+
 * 2026-12-25
 :PROPERTIES:
 :UNNUMBERED: t
