@@ -75,7 +75,7 @@ The local client works; a remote command needs a host, so the second form is not
 : not run: needs an SSH server
 
 *** cl-ssh
-Not in cl-repo. From its documentation, not run:
+Neither cl-repo nor Quicklisp (dist 2026-01-01) has it. From its documentation:
 #+begin_src lisp :eval no
 (ssh:cmd "deploy@host.example.com" "uname -s" :identity "~/.ssh/id_ed25519")
 
@@ -85,4 +85,4 @@ Not in cl-repo. From its documentation, not run:
 #+end_src
 
 #+RESULTS:
-: not run: cl-ssh is not in cl-repo
+: not run: not in Quicklisp, and needs an SSH server

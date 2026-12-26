@@ -83,18 +83,37 @@ Matrix product by hand:
 : #2A((2.0d0 1.0d0) (4.0d0 3.0d0))
 
 *** MAGICL, numericals, array-operations
-Not in cl-repo. From their documentation, not run:
-#+begin_src lisp :eval no
+From Quicklisp (MAGICL 0.11.0), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+begin_src lisp
+(ql:quickload "magicl" :silent t)
+
 (magicl:@ (magicl:from-list '(1d0 2d0 3d0 4d0) '(2 2))
           (magicl:eye 2 :type 'double-float))
+#+end_src
 
-(numericals:+ (numericals:asarray '((1 2) (3 4))) 1)
+#+RESULTS:
+: #<MAGICL:MATRIX/DOUBLE-FLOAT (2x2):
+:       1.000     2.000
+:       3.000     4.000>
+
+array-operations 1.2.1, the same way:
+#+begin_src lisp
+(ql:quickload "array-operations" :silent t)
 
 (aops:reshape #(0 1 2 3 4 5) '(2 3))
 #+end_src
 
 #+RESULTS:
-: not run: MAGICL, numericals and array-operations are not in cl-repo
+: #2A((0 1 2) (3 4 5))
+
+numericals 2024.12.0 does not load from Quicklisp on an Apple Silicon Mac: cl-bmas under it ships no bindings for that platform and tries to generate them with ~c2ffi~, which is not installed here. From its documentation:
+#+begin_src lisp :eval no
+(ql:quickload "numericals")
+(numericals:+ (numericals:asarray '((1 2) (3 4))) 1)
+#+end_src
+
+#+RESULTS:
+: Couldn't execute "c2ffi": No such file or directory
 
 *** numpy itself, through python-backend-cffi
 numpy goes in the ~.asd~; loading the system installs it and starts CPython:

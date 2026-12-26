@@ -49,26 +49,32 @@ Pydantic is the most widely used data validation library for Python.
 :END:
 https://docs.pydantic.dev/latest/concepts/models/
 
-json-mop (from its README, not in cl-repo, not run):
-#+begin_src lisp :eval no
+json-mop's README example. From Quicklisp (dist 2026-01-01), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+begin_src lisp
+(ql:quickload "json-mop" :silent t)
+
 (defclass book ()
   ((title :initarg :title :json-type :string :json-key "title")
    (year :initarg :year :json-type :number :json-key "year_published"))
   (:metaclass json-mop:json-serializable-class))
 
-(json-mop:json-to-clos "{\"title\":\"Vision\",\"year_published\":2015}" 'book)
+(let ((book (json-mop:json-to-clos "{\"title\":\"Vision\",\"year_published\":2015}" 'book)))
+  (list (slot-value book 'title) (slot-value book 'year)))
 #+end_src
 
 #+RESULTS:
-: not run: json-mop is not in cl-repo
+: ("Vision" 2015)
 
-clavier (from its README, not run):
-#+begin_src lisp :eval no
-(funcall (clavier:&& (clavier:is-a-string) (clavier:len :min 10)) "short")
+clavier, the same way; the second value is the message:
+#+begin_src lisp
+(ql:quickload "clavier" :silent t)
+
+(multiple-value-list
+ (funcall (clavier:&& (clavier:is-a-string) (clavier:len :min 10)) "short"))
 #+end_src
 
 #+RESULTS:
-: not run: clavier is not in cl-repo
+: (NIL "Length of \"short\" is less than 10")
 
 *** cl-stack
 https://github.com/egao1980/cl-stack/blob/main/docs/cookbooks/schema.md

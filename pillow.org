@@ -192,10 +192,12 @@ Resize to 100 × 200 and write a JPEG; the array is height × width × channels:
 : (100 200 3)
 
 *** imago
-Not in cl-repo. From its documentation, not run:
-#+begin_src lisp :eval no
+From Quicklisp (0.11.0), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+begin_src lisp
+(ql:quickload "imago" :silent t)
+
 (imago:write-png (imago:resize (imago:read-image "grad.png") 100 200) "small.png")
 #+end_src
 
 #+RESULTS:
-: not run: imago is not in cl-repo
+: #<IMAGO:RGB-IMAGE (100x200) {8019EFFD03}>

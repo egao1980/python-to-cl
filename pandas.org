@@ -60,16 +60,28 @@ df["age"].tolist(), df[df.age > 30].name.tolist()
 #+end_src
 
 *** Lisp-Stat
-Not in cl-repo. From the Lisp Journey post, not run:
-#+begin_src lisp :eval no
+The example from the Lisp Journey post. From Quicklisp (Lisp-Stat 1.4.2), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+begin_src lisp
+(ql:quickload "lisp-stat" :silent t)
+(in-package :ls-user)
+
 (defdf persons (read-csv #p"persons.csv"))
-persons:age
 (head persons)
-(select persons '(0 1) 'age)
 #+end_src
 
 #+RESULTS:
-: not run: Lisp-Stat is not in cl-repo
+: ;;   NAME  AGE
+: ;; 0 Alice   7
+: ;; 1 Bob    77
+: ;; 2 Carol  42
+
+Each column is a variable in the package ~persons~:
+#+begin_src lisp
+(list persons:age (select persons '(0 1) 'age))
+#+end_src
+
+#+RESULTS:
+: (#(7 77 42) #(7 77))
 
 *** cl-stack
 #+begin_src lisp :exports source :results silent

@@ -139,11 +139,11 @@ doc-extract-protocol reads that file too, since chipz 0.8.1 ([[https://github.co
 : Lisp	100
 
 *** cl-docx
-Not in cl-repo. From its documentation, not run:
+Neither cl-repo nor Quicklisp (dist 2026-01-01) has it. From its documentation:
 #+begin_src lisp :eval no
 (cl-docx:with-open-docx (doc #p"examples/report.docx")
   (map 'vector #'cl-docx:read-value (cl-docx:get-all-texts doc)))
 #+end_src
 
 #+RESULTS:
-: not run: cl-docx is not in cl-repo
+: not run: not in Quicklisp
