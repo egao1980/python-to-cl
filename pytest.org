@@ -33,7 +33,7 @@ The 2024 community survey: FiveAM 28%, Parachute 11%, Rove/Prove 7%, Fiasco 2%, 
 |---------------------------------------------------------------+-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [[https://github.com/lispci/fiveam][FiveAM]]                  | 2024-09     | v1.4.3, in cl-repo. Suites, ~is~ with introspection, fixtures, random testing. Most used. Slow releases.                                                                                                                                                        |
 | [[https://shinmera.com/projects/parachute][Parachute]]        | 2026-07     | 1.5.0, in cl-repo. Moved to Codeberg (2025-08). Extensible reports, fixtures, timing, compatible layers for other frameworks.                                                                                                                                   |
-| [[https://github.com/fukamachi/rove][Rove]]                   | 2026-10     | Prove's successor. ~ok~ / ~ng~ / ~signals~, hooks, reporters. Marks, per-test timeout and sharding merged upstream ([[https://github.com/fukamachi/rove/pull/77][#77]]); parametrize, fixtures, JUnit XML still open PRs.                                       |
+| [[https://github.com/fukamachi/rove][Rove]]                   | 2026-10     | Prove's successor. ~ok~ / ~ng~ / ~signals~, hooks, reporters. Marks, per-test timeout, sharding, failure diffs and JUnit XML merged upstream ([[https://github.com/fukamachi/rove/pull/77][#77]], [[https://github.com/fukamachi/rove/pull/78][#78]]); parametrize is still an open PR.                                       |
 | [[https://github.com/joaotavora/fiasco][Fiasco]]              | 2020-05     | Stefil successor, interactive debugging. Dormant. In cl-repo.                                                                                                                                                                                                   |
 | [[https://github.com/AccelerationNet/lisp-unit2][lisp-unit2]] | 2022-12     | Tags, fixtures via context. Dormant. Not in cl-repo.                                                                                                                                                                                                            |
 | [[https://github.com/fukamachi/prove][Prove]]                 | 2019-12     | Deprecated by its author. Archived.                                                                                                                                                                                                                             |
@@ -42,7 +42,8 @@ The 2024 community survey: FiveAM 28%, Parachute 11%, Rove/Prove 7%, Fiasco 2%, 
 *** cl-stack
 | Library                                             | Version | Verdict                                                                                                                                                                                                                                            |
 |-----------------------------------------------------+---------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/rove][egao1980/rove]] | 0.12.2  | The ~rove~ in cl-repo. Rove plus pytest features: ~deftest-parametrize~, ~deffixture~ (test / suite / session scope), ~:marks~ selection, per-test ~:timeout~, failure diffs, JUnit XML, CI shards; property tests in ~rove/property~ (see [[file:hypothesis.org][Hypothesis]]). Open upstream as fukamachi/rove #76, #78, #79. |
+| [[https://github.com/egao1980/rove][egao1980/rove]] | 0.15.1  | The ~rove~ in cl-repo. Rove plus pytest features: ~deftest-parametrize~, ~:marks~ selection, per-test ~:timeout~, failure diffs, JUnit XML, CI shards; property tests in ~rove/property~ (see [[file:hypothesis.org][Hypothesis]]). Parametrize is open upstream as fukamachi/rove #76. |
+| [[https://github.com/egao1980/rove-fixtures][rove-fixtures]] | 0.1.2 | Named fixtures with a value and a teardown on Rove's hooks: ~deffixture~ with ~yield~, fixtures that depend on fixtures, ~with-fixture~, ~use-fixtures~ per test or per suite. Fixtures left the Rove fork in 0.14.0. |
 
 ** Python to CL examples
 :PROPERTIES:
@@ -140,13 +141,13 @@ was expected to be equal under =.
 *** cl-stack
 https://github.com/egao1980/cl-stack/blob/main/docs/ROVE-GAPS.md
 
-In a project: ~:depends-on ("rove")~ in the ~/tests~ system and ~cl-repo test~ runs it.
+In a project: ~:depends-on ("rove" "rove-fixtures")~ in the ~/tests~ system and ~cl-repo test~ runs it.
 
 #+begin_src lisp :exports source :results silent
-(asdf:load-system "rove")
+(asdf:load-system "rove-fixtures")
 (setf rove:*enable-colors* nil)
 
-(defpackage #:inc-tests (:use #:cl #:rove))
+(defpackage #:inc-tests (:use #:cl #:rove #:rove-fixtures))
 (in-package #:inc-tests)
 #+end_src
 
@@ -179,8 +180,8 @@ def tmp_file(tmp_path):
 (deffixture tmp-file ()
   (let ((p (uiop:tmpize-pathname (uiop:merge-pathnames* "x.txt" (uiop:temporary-directory)))))
     (with-open-file (s p :direction :output :if-exists :supersede) (write-string "hi" s))
-    (unwind-protect (yield p)
-      (uiop:delete-file-if-exists p))))
+    (yield p)
+    (uiop:delete-file-if-exists p)))
 
 (deftest reads-fixture
   (with-fixture (p tmp-file)
@@ -228,5 +229,7 @@ Summary:
   1 test failed.
     - INC-CASES/2
 #+end_example
+
+The output above was recorded on rove 0.12.2, before fixtures moved to rove-fixtures.
 
 For a test system: ~(rove:run :my-app/tests :marks '(not :slow))~ is ~pytest -m "not slow"~; ~:style :junit :junit-file #p"report.xml"~ writes JUnit XML. ~run-suite~ (a package) takes no ~:marks~.

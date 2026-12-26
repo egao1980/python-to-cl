@@ -42,8 +42,8 @@ The [[https://lisp-journey.gitlab.io/blog/csv-parsing-in-common-lisp/][Lisp Jour
 *** cl-stack
 | Library                                                      | Version | Verdict                                                                                                                                                      |
 |--------------------------------------------------------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/csv-protocol][csv-protocol]]   | 0.1.0   | RFC 4180 with dialects (~:rfc4180~ ~:excel~ ~:tsv~ ~:excel-eu~ ~:unix~), header rows as hash tables, record streams and pull events, serdes ~:csv~ / ~:tsv~. |
-| [[https://github.com/egao1980/sql-query-csv][sql-query-csv]] | 0.1.0   | ~SELECT~ with ~JOIN~, ~WHERE~, ~GROUP BY~, aggregates over CSV files, compiled to Lisp.                                                                      |
+| [[https://github.com/egao1980/csv-protocol][csv-protocol]]   | 0.3.0   | RFC 4180 with dialects (~:rfc4180~ ~:excel~ ~:tsv~ ~:excel-eu~ ~:unix~), header rows as hash tables, record streams and pull events, serdes ~:csv~ / ~:tsv~. ~:formula-escape~ writes cells a spreadsheet would run as formulas as text (0.2.0). |
+| [[https://github.com/egao1980/sql-query-csv][sql-query-csv]] | 0.1.2   | ~SELECT~ with ~JOIN~, ~WHERE~, ~GROUP BY~, aggregates over CSV files, compiled to Lisp.                                                                      |
 
 Gaps: no ~Sniffer~; values stay strings (no type inference).
 
