@@ -153,8 +153,10 @@ Kafka 3.9 in Docker (~apache/kafka-native:3.9.0~, one KRaft node on 127.0.0.1:19
 : ("order-1" "customer-7")
 
 *** cl-rdkafka
-Not in cl-repo. From its documentation, not run:
+Loads from Quicklisp (1.2.2) on SBCL 2.6.11; with Homebrew's librdkafka, set ~C_INCLUDE_PATH=/opt/homebrew/include~ first, or the build stops at ~rdkafka.h~. From its documentation:
 #+begin_src lisp :eval no
+(ql:quickload "cl-rdkafka" :silent t)
+
 (let ((producer (make-instance 'kf:producer
                                :conf '("bootstrap.servers" "127.0.0.1:9092")
                                :serde #'babel:string-to-octets)))
@@ -171,4 +173,4 @@ Not in cl-repo. From its documentation, not run:
 #+end_src
 
 #+RESULTS:
-: not run: cl-rdkafka is not in cl-repo
+: not run: needs a Kafka broker

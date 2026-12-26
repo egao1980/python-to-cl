@@ -103,15 +103,35 @@ At run time, under the default safety, the declaration is checked:
 : ("3" FIXNUM)
 
 *** Coalton
-Not in cl-repo. From its documentation, not run:
-#+begin_src lisp :eval no
+From Quicklisp (dist 2026-01-01), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+begin_src lisp
+(ql:quickload "coalton" :silent t)
+
+(defpackage :shout-demo (:use :coalton :coalton-prelude))
+(in-package :shout-demo)
+
 (coalton-toplevel
   (declare shout (String -> String))
   (define (shout s) (<> s "!")))
 
-(coalton-toplevel
-  (define (bad x) (+ x "!")))   ; compile error: no instance for (Num String)
+(coalton (shout "hello"))
 #+end_src
 
 #+RESULTS:
-: not run: Coalton is not in cl-repo
+: hello!
+
+A type error stops the compile:
+#+begin_src lisp
+(coalton-toplevel
+  (declare bad (String -> String))
+  (define (bad x) (+ x "!")))
+#+end_src
+
+#+RESULTS:
+#+begin_example
+error: Unknown instance
+  --> <macroexpansion>:4:5
+   |
+ 4 |      (+ X "!")))
+   |       ^ Unknown instance NUM STRING
+#+end_example

@@ -113,19 +113,37 @@ Save it, then a histogram:
 #+RESULTS:
 : (8770 5620 NIL)
 
-*** Lisp-Stat plot, vgplot
-Not in cl-repo. From their documentation, not run:
+*** Lisp-Stat plot
+From Quicklisp (plot/vega 2.0.0), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+begin_src lisp
+(ql:quickload "statistics" :silent t)
+(uiop:define-package :statistics-1 (:use-reexport :statistics))   ; see below
+(ql:quickload "plot/vega" :silent t)
+
+(vega:defplot squares
+  `(:mark :line
+    :data (:values ,(coerce (loop for x from 0 to 3 collect `(:x ,x :y ,(* x x))) 'vector))
+    :encoding (:x (:field :x :type :quantitative)
+               :y (:field :y :type :quantitative))))
+
+(vega:write-spec squares)
+#+end_src
+
+#+RESULTS:
+#+begin_example
+{"$schema":"https://vega.github.io/schema/vega-lite/v5.json","mark":"line","data":{"values":[{"x":0,"y":0},{"x":1,"y":1},{"x":2,"y":4},{"x":3,"y":9}]},"encoding":{"x":{"field":"x","type":"quantitative"},"y":{"field":"y","type":"quantitative"}}}
+#+end_example
+
+In the 2026-01-01 dist ~plot/vega~ does not load by itself: ~scatterplot.lisp~ imports from a package ~statistics-1~, which statistics 1.3.1 no longer has. The ~define-package~ line puts it back. The rows have to be a vector; a list of them becomes a JSON object and the plot is empty. ~(vega:write-html squares #p"squares.html")~ writes a page with the plot, ~(plot:plot squares)~ opens it in a browser.
+
+*** vgplot
+Loads from Quicklisp (dist 2026-01-01) on SBCL 2.6.11; it draws with gnuplot. From its documentation:
 #+begin_src lisp :eval no
-(plot:plot
- (vega:defplot squares
-   `(:mark :line
-     :data (:values ,(loop for x from 0 to 10 collect `(:x ,x :y ,(* x x))))
-     :encoding (:x (:field :x :type :quantitative)
-                :y (:field :y :type :quantitative)))))
+(ql:quickload "vgplot" :silent t)
 
 (vgplot:plot '(0 1 2 3) '(0 1 4 9) "x²")
 (vgplot:print-plot #p"squares.png")
 #+end_src
 
 #+RESULTS:
-: not run: Lisp-Stat and vgplot are not in cl-repo
+: not run: gnuplot is not installed here

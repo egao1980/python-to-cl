@@ -80,8 +80,8 @@ class Point:
 : <p><b>Point</b>(1, 2)</p><figure data-chart="scatter"><svg id="chart-points" viewBox="0 0 640 360" role="img" aria-la...
 
 *** A Python session from Lisp
-repl-backend-python 0.2.0 (alpha) starts ~python3~ and talks to a small helper in it. From its README, not run here:
-#+begin_src lisp :eval no
+repl-backend-python 0.4.1 (alpha) starts ~python3~ and talks to a small helper in it. Its README example, run on SBCL 2.6.11; the comments are the results:
+#+begin_src lisp
 (asdf:load-system "repl-backend-python")
 (asdf:load-system "process-backend-uiop")
 (process-backend-uiop:use-uiop-process-backend)
@@ -98,7 +98,10 @@ repl-backend-python 0.2.0 (alpha) starts ~python3~ and talks to a small helper i
 ;; → #<PYTHON-DEBUGGER-STATE level 1 thread MainThread: ZeroDivisionError: division by zero>
 ;;   restarts: 0 ABORT, 1 RETRY
 
-(stack-repl:repl-frame-locals *py* 0)       ; a = 1, b = 0
+(mapcar (lambda (local)
+          (list (stack-repl:frame-local-name local) (stack-repl:frame-local-value local)))
+        (stack-repl:repl-frame-locals *py* 0))
+                                         ; → (("a" "1") ("b" "0"))
 
 ;; fix the function while the stop is open
 (stack-repl:repl-compile-string *py* "def ratio(a, b):
@@ -111,7 +114,7 @@ repl-backend-python 0.2.0 (alpha) starts ~python3~ and talks to a small helper i
 The same calls work on a Lisp image, Node.js, a browser page, a shell and PowerShell. Capability table measured on live sessions: [[https://github.com/egao1980/cl-stack/blob/main/docs/capabilities/repl.md][repl brief]].
 
 *** common-lisp-jupyter
-Not in cl-repo. From its documentation, not run:
+In Quicklisp (1.0); it needs Jupyter and the ZeroMQ C library. From its documentation:
 #+begin_src sh
 ros install common-lisp-jupyter
 jupyter console --kernel=common-lisp
@@ -125,4 +128,4 @@ jupyter console --kernel=common-lisp
 #+end_src
 
 #+RESULTS:
-: not run: common-lisp-jupyter is not in cl-repo
+: not run: Jupyter and ZeroMQ are not installed here

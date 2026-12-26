@@ -136,11 +136,14 @@ Printable output, slots chosen per class:
 : ((:PCODE 1 (:OBJECT 1 POINT :COMMON-LISP-USER 3 4)) 3)
 
 *** cl-binary-store
-Not in cl-repo. From its documentation, not run:
-#+begin_src lisp :eval no
+From Quicklisp (dist 2026-01-01), in a Lisp started with ~cl-repo ros -Q run~, on SBCL 2.6.11:
+#+begin_src lisp
+(ql:quickload "cl-binary-store" :silent t)
+
 (cl-binary-store:store "obj.bin" (list (make-instance 'point :x 1 :y 2)))
-(cl-binary-store:restore "obj.bin")
+(let ((p (first (cl-binary-store:restore "obj.bin"))))
+  (list (slot-value p 'x) (slot-value p 'y)))
 #+end_src
 
 #+RESULTS:
-: not run: cl-binary-store is not in cl-repo
+: (1 2)
