@@ -171,4 +171,4 @@ statsmodels: an ordinary least squares fit, ~sm.OLS(y, sm.add_constant(x)).fit()
 #+RESULTS:
 : ((0.03571416650500092d0 1.9976190953027624d0) 0.9988392879621892d0)
 
-Run with Python 3.14.10 from uv, SciPy 1.18.1, statsmodels 0.15.0 and numpy 2.5.5, on SBCL 2.6.11, macOS arm64.
+Run with python-backend-cffi 0.6.3, Python 3.15.2 from uv, SciPy 1.18.1, statsmodels 0.15.0 and numpy 2.5.5, on SBCL 2.6.11, macOS arm64.
