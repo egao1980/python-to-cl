@@ -39,11 +39,11 @@ Diff hunk headers: since Git 2.55.0 the ~scheme~ diff driver matches Lisp defini
 *** cl-stack
 | Library                                                                    | Version | Verdict                                                                                                                                                                                                             |
 |----------------------------------------------------------------------------+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/revision-backend-git][revision-backend-git]] | 0.5.1   | Over the git CLI (git ≥ 2.56): commits as revisions, refs with compare-and-swap updates, walks, state diffs, working-copy drift and capture, a read-only filesystem per commit, worktrees, merges via ~merge-tree~. |
+| [[https://github.com/egao1980/revision-backend-git][revision-backend-git]] | 0.6.0   | Over the git CLI (git ≥ 2.56): commits as revisions, refs with compare-and-swap updates, walks, state diffs, working-copy drift and capture, a read-only filesystem per commit, worktrees, merges via ~merge-tree~; clone, fetch and push. |
 | [[https://github.com/egao1980/revision-protocol][revision-protocol]]       | 0.4.0   | The backend-neutral model: revision DAG, refs, tags, as-of queries, walks. Also ~revision-backend-jj~ (Jujutsu).                                                                                                    |
 | [[https://github.com/egao1980/diff-protocol][diff-protocol]]               | 0.4.0   | Diffs as values: apply, invert, compose, rebase, three-way merge; unified render and git-diff parse.                                                                                                                |
 
-Gaps: no clone, fetch or push; no staging API (use ~git~ for those).
+~push-remote~ signals ~push-rejected~ when the remote refuses; forcing needs your permission and uses ~--force-with-lease~ (demo [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/git-remotes][harness/git-remotes]]). Gap: no staging API (use ~git~ for that).
 
 ** Python to CL examples
 :PROPERTIES:

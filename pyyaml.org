@@ -36,7 +36,7 @@ PyYAML is a YAML parser and emitter for Python.
 *** cl-stack
 | Library                                                      | Version | Verdict                                                                                                                                                                        |
 |--------------------------------------------------------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/egao1980/yaml-protocol][yaml-protocol]] | 0.7.0   | Pure Lisp YAML 1.2 parse and emit. Passes the yaml-test-suite, parsing and emitting. Anchors keep identity, ~<<~ merges. Same Lisp mapping as ~json-protocol~. Custom tags: kept for round-trip, and handlers like PyYAML's ~add_constructor~ / ~add_representer~. |
+| [[https://github.com/egao1980/yaml-protocol][yaml-protocol]] | 0.14.1  | Pure Lisp YAML 1.2 parse and emit. Passes the yaml-test-suite, parsing and emitting. Anchors keep identity, ~<<~ merges. Same Lisp mapping as ~json-protocol~. Custom tags: kept for round-trip, and handlers like PyYAML's ~add_constructor~ / ~add_representer~. ~:duplicate-keys :error~ refuses repeated keys, ~:partial t~ reads YAML that was cut off; UTF-8, 16 and 32 input. |
 
 Output ends with a newline, and strings starting with ~-~, ~?~, ~%~, ~@~ or a backquote, or that YAML 1.1 reads as something else, are quoted, so PyYAML reads them back. The encoder round-trips all 274 yaml-test-suite values. Gaps: none open.
 
