@@ -219,7 +219,9 @@ slow-case
 
 0) INC-CASES/2
    Expect (= (COMMON-LISP-USER::INC X) EXPECTED) to be true.
-       at REPL
+
+         left:  4
+         right: 5
      (= #1=(COMMON-LISP-USER::INC X) EXPECTED)
          X = 3
          #1# = 4
@@ -227,9 +229,9 @@ slow-case
 
 Summary:
   1 test failed.
-    - INC-CASES/2
+    - inc-tests::inc-cases/2
 #+end_example
 
-The output above was recorded on rove 0.12.2, before fixtures moved to rove-fixtures.
+Run on rove 0.15.1 and rove-fixtures 0.1.2, SBCL 2.6.11, macOS arm64.
 
 For a test system: ~(rove:run :my-app/tests :marks '(not :slow))~ is ~pytest -m "not slow"~; ~:style :junit :junit-file #p"report.xml"~ writes JUnit XML. ~run-suite~ (a package) takes no ~:marks~.

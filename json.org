@@ -191,4 +191,4 @@ JSON Lines through serdes:
 #+end_src
 
 #+RESULTS:
-: jzon parse failed: End of input when reading object, expecting key or object close, at line 1, column 1.
+: unexpected end of input

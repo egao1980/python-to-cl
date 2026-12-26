@@ -44,6 +44,10 @@ Output ends with a newline, and strings starting with ~-~, ~?~, ~%~, ~@~ or a ba
 PyYAML loads mappings into ~dict~s, which keep the file's order; ~yaml.dump~ sorts keys unless you pass ~sort_keys=False~.
 
 yaml-protocol decodes to hash-tables and writes their keys sorted. With ~:ordered t~ it decodes to alists, which keep the file's order, and ~encode~ writes any alist in its order, as json-protocol does. Alists can be changed in place, so a mapping that contains itself (~&a {self: *a}~) still decodes. Decoding is about 15% slower that way.
+#+begin_src lisp :exports source :results silent
+(asdf:load-system "yaml-protocol")
+#+end_src
+
 #+begin_src lisp
 (let ((v (yaml-protocol:decode (format nil "zeta: 1~%alpha: 2~%") :ordered t)))
   (list v (yaml-protocol:encode v)))
@@ -65,10 +69,6 @@ yaml.add_representer(Ref, lambda dumper, r: dumper.represent_scalar("!Ref", r.na
 #+end_src
 
 yaml-protocol keeps every tag that isn't a JSON type. Unregistered tags stay as ~yaml-tagged~ values, so a template you didn't write handlers for still comes back the same. ~decode~ returns two values: the tagged graph, and the plain JSON graph with no tags.
-#+begin_src lisp :exports source :results silent
-(asdf:load-system "yaml-protocol")
-#+end_src
-
 #+begin_src lisp
 (multiple-value-bind (typed raw)
     (yaml-protocol:decode (format nil "Bucket: !Ref MyBucket~%Arn: !GetAtt [Role, Arn]"))
@@ -106,11 +106,11 @@ Since 0.5.0 a tagged scalar is written back in the style it was read in (plain, 
 #+begin_src lisp
 (yaml-protocol:encode
  (yaml-protocol:decode
-  (format nil "Name: !Sub |~%  ${AWS::StackName}~%  data~%Id: !Ref 'x: y'~%? !Pt [1, 2]~%: corner~%")))
+  (format nil "Name: !Sub |~%  ${AWS::StackName}~%  data~%Id: !ImportValue 'x: y'~%? !Pt [1, 2]~%: corner~%")))
 #+end_src
 
 #+RESULTS:
-: "Id: !Ref 'x: y'
+: "Id: !ImportValue 'x: y'
 : Name: !Sub |
 :   ${AWS::StackName}
 :   data
@@ -268,4 +268,4 @@ name: Ada
 #+end_src
 
 #+RESULTS:
-: YAML error: expected , or ] in flow sequence (pos 8)
+: YAML error: expected , or ] in flow sequence (line 1, column 8)
