@@ -5,6 +5,12 @@
 
 What changed in the libraries these pages review, newest first. Back to the [[file+emacs:alternatives.org][index]].
 
+* 2026-12-27
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+- [[file+emacs:cryptography.org][cryptography]]: secrets-protocol 0.5.0, 0.6.0. ~totp~ / ~hotp~, ~verify-totp~ and ~otpauth-uri~ do pyotp's job; 89 of 89 codes and URIs agree with pyotp 2.9.0. A code that was used is refused if you pass the last step, which in pyotp you check yourself ([[https://github.com/egao1980/secrets-protocol/pull/33][secrets-protocol PR 33]]). ~make-os-secret-store~ keeps secrets in the macOS Keychain, Windows Credential Manager or libsecret, the role of keyring; it can also list the entries of one service, and it can be told never to open a dialog ([[https://github.com/egao1980/secrets-protocol/pull/35][PR 35]]). ~constant-time-equal~ takes strings, also ones that are not ASCII, which ~compare_digest~ refuses. Demo: [[https://github.com/egao1980/cl-stack-demos/tree/main/harness/secrets][harness/secrets]].
+
 * 2026-12-26
 :PROPERTIES:
 :UNNUMBERED: t
