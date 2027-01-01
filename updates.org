@@ -5,6 +5,12 @@
 
 What changed in the libraries these pages review, newest first. Back to the [[file+emacs:alternatives.org][index]].
 
+* 2027-01-01
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+- [[file+emacs:multiprocessing.org][multiprocessing]], [[file+emacs:asyncio.org][asyncio]]: concurrency-protocol 0.5.0. Threads, locks, semaphores and condition variables now work in Miser's WebAssembly build without threads, where no native thread can be made, and so do thread pools, futures and promises on top of them. In Pyodide ~threading.Thread.start~ raises an error. A thread there is a fiber: it takes turns with the others when it waits, so use ~thread-sleep~, and call ~thread-yield~ in a long computation. JavaScript calls one function, ~run-scheduler~, which says when to call it again ([[https://github.com/egao1980/concurrency-protocol/issues/20][#20]]).
+
 * 2026-12-27
 :PROPERTIES:
 :UNNUMBERED: t
